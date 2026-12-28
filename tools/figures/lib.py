@@ -40,6 +40,10 @@ TEXT_KINDS = {  # size px, weight, family, palette key for color (None: role col
     "count_hot": (13, 600, MONO, "data_ink"),
     "lead": (18, 400, SANS, "ink"),
     "glyph": (46, 400, SANS, "ink"),
+    "letter": (34, 600, SANS, None),  # a large glyph in its role's colour
+    "letter_small": (14, 600, SANS, None),
+    "letter_ink": (34, 600, SANS, "ink"),
+    "letter_small_ink": (14, 600, SANS, "ink"),
     "mono": (13, 500, MONO, "ink"),
     "mono_dec": (13, 600, MONO, "dec_ink"),
     "mono_att": (13, 600, MONO, "att_ink"),
