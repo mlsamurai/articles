@@ -260,7 +260,7 @@ def lora_shapes() -> Figure:
              kind="note")
     top = 76
     fig.rect(14, top, side, side, role="neutral", r=3)
-    fig.text(14 + side / 2, top + side / 2 + 5, "W", kind="block", role="neutral", anchor="middle")
+    fig.text(14 + side / 2, top + side / 2 + 5, "W", kind="title", anchor="middle")
     fig.text(14 + side / 2, top + side + 20, f"frozen: {D * D:,} numbers", kind="small", anchor="middle")
     fig.text(14 + side + 26, top + side / 2 + 7, "+", kind="lead")
     x0 = 14 + side + 56

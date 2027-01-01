@@ -18,14 +18,20 @@ toc:
 <aside class="tldr" markdown="1">
 <p class="tldr-label">In short</p>
 
-After surgery on the lower, middle part of his frontal lobes, Elliot kept a superior IQ and a flawless memory and could no longer run his life; Damasio summed it up as "to know but not to feel". His somatic marker hypothesis puts the missing piece in the body: bodily states that similar situations produced before mark options as bad or good, sometimes below awareness. The Iowa Gambling Task seemed to show such signals guiding healthy players before they knew the rules; later studies found that players knew more than they had been asked, and that people without bodily feedback played normally. The deficit after damage to the ventromedial prefrontal cortex is real; whether the missing ingredient is a signal from, or about, the body is the open question.
+After surgery on the lower, middle part of his frontal lobes, Elliot kept a superior IQ and a flawless memory and could no longer run his life; Damasio summed it up as "to know but not to feel".
+
+His somatic marker hypothesis puts the missing piece in the body: bodily states that similar situations produced before mark options as bad or good, sometimes below awareness.
+
+The Iowa Gambling Task seemed to show such signals guiding healthy players before they knew the rules; later studies found that players knew more than they had been asked, and that people without bodily feedback played normally.
+
+The deficit after damage to the ventromedial prefrontal cortex is real; whether the missing ingredient is a signal from, or about, the body is the open question.
 </aside>
 
 Elliot had been, in Antonio Damasio's words, "a good husband and father, had a job with a business firm, and had been a role model for younger siblings and colleagues." Then a tumour the size of a small orange grew above his eye sockets and pressed on both frontal lobes from below. Surgeons removed it together with the damaged tissue of the lower, middle part of the frontal lobes. Elliot recovered. His IQ was "in the superior range", his scores on a standard personality inventory were normal, and he had "a flawless memory for his life story" ([Damasio, 1994](https://archive.org/details/descarteserrorem00dama), pp. 35–44).
 
 And he could no longer run his life. At work, given documents to sort, "he might spend a whole afternoon deliberating on which principle of categorization should be applied: Should it be date, size of document, pertinence to the case, or another? The flow of work was stopped" (p. 36). He lost his job, then his savings in a doomed business venture, then his marriage; a second marriage, which his family opposed, also ended in divorce (p. 37). In one test, a psychologist on Damasio's team asked him to come up with ways to act in social dilemmas. Elliot produced a long list of reasonable options, smiled, and added: "And after all this, I still wouldn't know what to do!" (p. 49).
 
-Damasio summed up Elliot's condition in six words: "to know but not to feel" (p. 45). His book *Descartes' Error* (1994) built a theory on that phrase. Emotion, it says, is not the enemy of good decisions but part of the machinery that makes them, and the part that was missing in Elliot was a signal from the body. This post goes through the theory, the experiment that made it famous, the experiments that challenged it, and what is left.
+Damasio summed up Elliot's condition in six words: "to know but not to feel" (p. 45). His book *Descartes' Error* (1994) built a theory on that phrase. Emotion, it says, is part of the machinery that makes good decisions, and the part that was missing in Elliot was a signal from the body. This post goes through the theory, the experiment that made it famous, the experiments that challenged it, and what is left.
 
 ## Two patients
 
@@ -39,7 +45,7 @@ Elliot is better documented. In the research literature he is patient EVR, an ac
 
 ## The hypothesis
 
-Damasio's question was what the vmPFC contributes that IQ tests do not measure. His answer is the *somatic marker hypothesis* ([Damasio, 1996](https://doi.org/10.1098/rstb.1996.0125)). When we consider an option, the brain does not only compute its consequences. It also re-evokes the bodily state that similar situations produced in the past: a tightening, a flicker of something like fear or relief. That state *marks* the option. A bad marker works as "an alarm signal", a good one as "an incentive signal", and when the process runs below awareness it is a "biasing signal" that tilts the choice before reasoning finishes.
+Damasio's question was what the vmPFC contributes that IQ tests do not measure. His answer is the *somatic marker hypothesis* ([Damasio, 1996](https://doi.org/10.1098/rstb.1996.0125)). When we consider an option, the brain computes its consequences and also re-evokes the bodily state that similar situations produced in the past: a tightening, a flicker of something like fear or relief. That state *marks* the option. A bad marker works as "an alarm signal", a good one as "an incentive signal", and when the process runs below awareness it is a "biasing signal" that tilts the choice before reasoning finishes.
 
 <div class="callout callout-key" markdown="1">
 <p class="callout-label">Key point</p>
@@ -47,7 +53,7 @@ Damasio's question was what the vmPFC contributes that IQ tests do not measure. 
 The vmPFC, on this view, stores the links between kinds of situations and the bodily states they led to, and without it a person can still reason about options but nothing makes one of them feel worse than another. Elliot's afternoon spent choosing a filing principle is what deciding looks like when every option weighs the same.
 </div>
 
-The word *somatic*, from the Greek *sōma*, body, is literal, but not in the way it is often retold. The signals do not have to travel to the body and back. Damasio describes two routes:
+The word *somatic*, from the Greek *sōma*, body, is literal, though retellings often make the signals travel to the body and back every time. Damasio describes two routes:
 
 [[loops]]
 
@@ -83,7 +89,7 @@ Over the next decade the hypothesis drew careful criticism, most of it about the
 
 *People knew more than they were asked.* Tiago Maia and James McClelland replayed the experiment with a more detailed questionnaire and found that "participants report knowledge of the advantageous strategy more reliably than they behave advantageously" ([Maia & McClelland, 2004](https://doi.org/10.1073/pnas.0406666101)). Conscious knowledge appeared at least as early as good choices, so there was no need to invoke unconscious bodily biases to explain them, though they did not show that such biases are absent.
 
-*The sweating may track risk, not badness.* In the standard game the bad decks are also the ones with the largest swings. Ian Tomb and colleagues built a version in which the good decks had the largest swings, and anticipatory skin responses followed the swings, not the outcome ([Tomb et al., 2002](https://doi.org/10.1038/nn1102-1103)).
+*The sweating may track risk.* In the standard game the bad decks are also the ones with the largest swings. Ian Tomb and colleagues built a version in which the good decks had the largest swings, and there, too, anticipatory skin responses followed the swings ([Tomb et al., 2002](https://doi.org/10.1038/nn1102-1103)).
 
 *People without bodily feedback play normally.* Patients with pure autonomic failure, whose nervous system no longer produces the bodily changes the body loop needs, "were unimpaired" on the gambling task; they did slightly better than controls ([Heims et al., 2004](https://doi.org/10.1016/j.neuropsychologia.2004.06.001)). The as-if loop can absorb this result, but it then becomes hard to say what observation could count against the theory.
 
@@ -95,7 +101,7 @@ Barnaby Dunn and colleagues reviewed the whole literature in 2006. Studies outsi
 
 ## What remains
 
-The criticism hit the mechanism, not the observation. Damage to the vmPFC really does leave people intelligent and unable to run their lives, and the deficit shows up in the lab. What is disputed is the claim that the missing ingredient is a signal from, or about, the body, and that it works below awareness. Elliot's phrase still describes his condition; whether "feel" there means a bodily state, an expectation of value, or the ability to update one, is the open question.
+The observation survived the criticism. Damage to the vmPFC really does leave people intelligent and unable to run their lives, and the deficit shows up in the lab. What is disputed is the claim that the missing ingredient is a signal from, or about, the body, and that it works below awareness. Elliot's phrase still describes his condition; whether "feel" there means a bodily state, an expectation of value, or the ability to update one, is the open question.
 
 Damasio's own work moved on to that question. In his later books, *Self Comes to Mind* (2010), *The Strange Order of Things* (2018) and *Feeling & Knowing* (2021), feelings are the mind's view of *homeostasis*, the body's work of keeping itself within the range where it can live: "Feelings are mental experiences of body states" ([Damasio & Carvalho, 2013](https://doi.org/10.1038/nrn3403)). Other researchers locate that view in the insula, which A. D. Craig described as building a representation of "the material me" ([Craig, 2002](https://doi.org/10.1038/nrn894)); Damasio and colleagues answered with a patient whose insulae were destroyed on both sides and whose feelings were intact, and argued that feelings arise first in the brainstem ([Damasio, Damasio & Tranel, 2013](https://doi.org/10.1093/cercor/bhs077)). Lisa Feldman Barrett proposes a different picture altogether, in which "emotions are constructions of the world, not reactions to it": the brain predicts what its bodily sensations mean and categorizes them with learned concepts ([Barrett, 2017](https://doi.org/10.1093/scan/nsw154)). Measuring how well people perceive their own bodies turns out to be hard in its own right: in the common heartbeat-counting test, accuracy scores mostly reflect people under-reporting, and actual and reported heartbeats correlate at only r = 0.16 ([Zamariola et al., 2018](https://doi.org/10.1016/j.biopsycho.2018.06.006)).
 
@@ -140,6 +146,6 @@ A reinforcement-learning agent maximizes a reward someone wrote down for it. A l
 - Man, K., & Damasio, A. (2019). [Homeostasis and soft robotics in the design of feeling machines](https://doi.org/10.1038/s42256-019-0103-7). *Nature Machine Intelligence*, 1, 446–452.
 - Simonovic, B., Stupple, E., Gale, M., & Sheffield, D. (2019). [Sweating the small stuff: a meta-analysis of skin conductance on the Iowa Gambling Task](https://doi.org/10.3758/s13415-019-00744-w). *Cognitive, Affective, & Behavioral Neuroscience*, 19, 1097–1112.
 
-The figures, with the gambling task's schedule as code: [articles/damasio](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/damasio).
+The figures, with the gambling task's schedule as code: [articles/damasio](https://github.com/mlsamurai/articles/tree/main/damasio).
 
 {% endraw %}

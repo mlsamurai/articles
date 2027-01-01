@@ -47,15 +47,15 @@ Newell spent the next two decades on his own answer. In 1987 he gave the William
 
 His candidate was Soar, a system in which "all tasks, both difficult and routine, are cast as problem spaces" and in which one learning mechanism, chunking, learns "only what SOAR experiences". John Anderson's ACT-R became the other long-running candidate: a set of modules that "explains how these modules are integrated to produce coherent cognition", with "a single production rule" chosen at each moment ([Anderson et al., 2004](https://doi.org/10.1037/0033-295X.111.4.1036)).
 
-What these architectures have in common is not that they predict a lot. It is that they forbid a lot. A group of ACT-R and Soar modellers put it in 2025: "No serious existing theory of cognition, for example, allows episodic memories that become more available as time passes, or the reinforcement of actions that do not result in rewards, or better memory for longer lists of words compared to shorter lists of words" ([Orr et al., 2025](https://arxiv.org/abs/2510.03311)). A theory is useful partly because of the data it could never fit. Newell himself was blunt about where predictions should come from:
+What these architectures have in common is how much they forbid.
+
+A group of ACT-R and Soar modellers put it in 2025: "No serious existing theory of cognition, for example, allows episodic memories that become more available as time passes, or the reinforcement of actions that do not result in rewards, or better memory for longer lists of words compared to shorter lists of words" ([Orr et al., 2025](https://arxiv.org/abs/2510.03311)). A theory is useful partly because of the data it could never fit. Newell himself was blunt about where predictions should come from:
 
 <blockquote class="pull" markdown="1">
 It is important, however, that the theory make predictions, not the theorist.
 
 <cite>Allen Newell</cite>
 </blockquote>
-
-Hold on to that sentence. It is the whole debate in miniature.
 
 ## A Llama that read 160 experiments
 
@@ -73,7 +73,7 @@ The 160 experiments are less varied than the number suggests. The repository lis
 
 According to the paper's supplementary information, 79 of the 160 experiments come from one meta-analytic dataset of decisions from experience. The authors say plainly that the focus "is largely on learning and decision-making" and that the data have "a strong bias towards a Western, educated, industrialized, rich and democratic (WEIRD) population."
 
-The results are real. On participants held out from training, Centaur's negative log-likelihood per response was 0.44, against 0.58 for the untuned Llama and 0.56 for the domain-specific cognitive models the authors fitted for comparison; it beat those models "in all but one experiment". The effect sizes are modest, Cohen's d of 0.20 and 0.18, and significant because there are almost a million test responses. On experiments it had never seen it also held up: on the two-step task retold with magic carpets it scored 0.51 against 0.63 for Llama and 0.61 for the standard cognitive model, and on twenty logical reasoning problems, a domain the authors "purposefully excluded" from training, 1.65 against 1.92.
+The results are real. On participants held out from training, Centaur's negative log-likelihood per response was 0.44, against 0.58 for the untuned Llama and 0.56 for the domain-specific cognitive models the authors fitted for comparison; it beat those models "in all but one experiment". The effect sizes are modest, Cohen's d of 0.20 and 0.18, and significant because there are almost a million test responses. On experiments it had never seen it also held up: on the two-step task retold with magic carpets it scored 0.51 against 0.63 for Llama and 0.61 for the standard cognitive model, and on twenty logical reasoning problems, a domain the authors "purposefully excluded" from training, 1.65 against 1.92. But each of those problems has five options, and a blind guess scores 1.609. Centaur beat Llama and lost to guessing.
 
 The paper also made claims that are harder to check. Its representations predicted fMRI activity better than Llama's, though for sentence reading only in a pooled test, P = 0.045, and "not statistically significant for any individual layer." And the language moved. The first preprint called Centaur "the first real candidate for a unified model of human cognition" and expected "a disruptive impact on the cognitive sciences" ([Binz et al., 2024](https://arxiv.org/abs/2410.20268)). The *Nature* version calls a predictive model "a first step towards such a theory" and leaves "a unified theory of human cognition" to future research. The institute's press release went the other way: "AI That Thinks Like Us" ([Helmholtz Munich, 2025](https://www.helmholtz-munich.de/en/newsroom/news-all/artikel/ai-that-thinks-like-us-and-could-help-explain-how-we-think)).
 
@@ -137,11 +137,12 @@ The classic way to read this task is to ask what a player does the day after a r
 
 It repeated rewarded carpets a little more often, a weak model-free habit, and without the instructions it played the same way. It collected about as many coins per day as the people, 0.51 against 0.52, in a version of the task that pays little for understanding it: the untuned Llama, which barely followed rewards at all, collected 0.49.
 
-This is Minitaur, not Centaur. The paper ran the 70B model on a spaceship version of the task and reported "trajectories in which learning is purely model-free, purely model-based and mixtures thereof", and it says Minitaur "generalizes less robustly". What the test shows is the gap Namazova and colleagues described: a model that predicts each next choice of these 24 people better than the textbook model does, given their history, and that plays the game, given only the instructions, unlike any of them.
+All of this is about Minitaur. The paper ran the 70B model on a spaceship version of the task and reported "trajectories in which learning is purely model-free, purely model-based and mixtures thereof", and it says Minitaur "generalizes less robustly". What the test shows is the gap Namazova and colleagues described: a model that predicts each next choice of these 24 people better than the textbook model does, given their history, and that plays the game, given only the instructions, in a way that resembles very few of them.
 
-## Prediction is not explanation
+## Prediction and explanation in psychology
+{: id="prediction-is-not-explanation"}
 
-None of this means Centaur is useless. It means it is a different kind of object from what Newell asked for, and statisticians have had a name for the difference for a quarter of a century. In 2001 Leo Breiman described "two cultures": one "assumes that the data are generated by a given stochastic data model", the other "uses algorithmic models and treats the data mechanism as unknown", and in the second, "The goal is not interpretability, but accurate information" ([Breiman, 2001](https://doi.org/10.1214/ss/1009213726)). Centaur is the algorithmic culture arriving in psychology.
+Centaur is useful, and it is a different kind of object from what Newell asked for. Statisticians have had a name for the difference for a quarter of a century. In 2001 Leo Breiman described "two cultures": one "assumes that the data are generated by a given stochastic data model", the other "uses algorithmic models and treats the data mechanism as unknown", and in the second, "The goal is not interpretability, but accurate information" ([Breiman, 2001](https://doi.org/10.1214/ss/1009213726)). Centaur is the algorithmic culture arriving in psychology.
 
 Psychology has seen this move before, and it went well. In 2021 Joshua Peterson, Thomas Griffiths and colleagues collected human choices for almost 10,000 gambles and found that an unconstrained neural network predicted them better than any of the classic theories. They did not stop there, because that network "provides limited psychological insight". They used it to find where theories failed, and built a mixture of theories that predicted better than any single classic theory while staying readable ([Peterson et al., 2021](https://doi.org/10.1126/science.abe2629)). Griffiths and Peterson are both co-authors of Centaur, and the paper ends with a small version of the same move: using the model to refine an interpretable account of how people combine expert ratings.
 
@@ -151,9 +152,11 @@ The risk is in skipping that step. Molly Crockett and Lisa Messeri argue that th
 
 Binz and Schulz seem to have reached a similar conclusion. In May 2026 they released Psych-201, with 208,021 participants and 25.9 million responses ([Binz et al., 2026a](https://arxiv.org/abs/2605.07632)). In October 2026 they posted CORE, "COntextual Retrieval and Encoding": "a hierarchy of episodic memories into which prediction errors are written and whose encoding, retrieval, and forgetting depend on context." It has 452,608 parameters. Fitted to 137 experiments, it predicts held-out choices "better than Centaur in 47 of them" out of 62 studies, and when simulated it reproduced "50 of the 67 effects" from the original papers ([Binz & Schulz, 2026](https://arxiv.org/abs/2610.13603)). It is a preprint, two weeks old as I write this, and nobody has replicated it yet.
 
-The authors describe it modestly: "an intermediate step between classical cognitive models and black-box systems." That is, a model with commitments: memories, prediction errors, forgetting. Something that can be wrong in a specific way, built with the help of a model that cannot.
+The authors describe it modestly: "an intermediate step between classical cognitive models and black-box systems." That is, a model with commitments, to memories, prediction errors and forgetting. It can be wrong in a specific way, and it was built with the help of a model that cannot.
 
-Read this way, Centaur did what Newell asked for in his third remedy, a single system that takes the instructions for every task, and showed why the request was not enough. A system can take the instructions and predict the next key press better than any theory, and still not play the game the way the people it predicts do. Newell wanted the theory to make the predictions. Centaur makes them, and nobody, including the model, can say why.
+Read this way, Centaur did what Newell asked for in his third remedy, a single system that takes the instructions for every task, and showed why the request was not enough.
+
+A system can take the instructions and predict the next key press better than any theory, and still not play the game the way the people it predicts do.
 
 ## References
 
@@ -177,6 +180,6 @@ Read this way, Centaur did what Newell asked for in his third remedy, a single s
 - Oh, N., & Gobet, F. (2026). [Small foundation models of human cognition and behaviour](https://arxiv.org/abs/2608.05224). *COLM 2026*.
 - Binz, M., & Schulz, E. (2026). [A small cognitive core explains human behavior at scale](https://arxiv.org/abs/2610.13603). arXiv:2610.13603.
 
-The lab, the analysis and the figures as code: [articles/centaur](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/centaur).
+The lab, the analysis and the figures as code: [articles/centaur](https://github.com/mlsamurai/articles/tree/main/centaur).
 
 {% endraw %}

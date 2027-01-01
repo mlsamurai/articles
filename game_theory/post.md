@@ -2,7 +2,7 @@
 layout: post
 title: "Is it rational to be good? Game theory and the ethics of cooperation"
 date: 2025-12-11 12:00:00
-last_updated: 2026-11-02
+last_updated: 2026-12-30
 permalink: /blog/2026/game-theory-ethics/
 description: "Glaucon's challenge, Hobbes's Foole and Hume's farmers read through the prisoner's dilemma: when cooperation is rational, which virtues the models select, how much forgiveness reason allows, and what game theory cannot settle"
 seo_description: "Plato, Hobbes and Hume read through the prisoner's dilemma: when cooperation is rational, which virtues pay, and what game theory cannot settle."
@@ -26,7 +26,11 @@ Glaucon's challenge in the *Republic*, that people are just only for fear of bei
 
 In the second book of Plato's *Republic*, Glaucon offers Socrates a challenge that moral philosophy has been answering ever since. People, he says, praise justice not for itself but for its consequences. Left to ourselves we would all prefer to wrong others and get away with it; we settle for justice because we fear being wronged more than we enjoy wronging. Justice, on this account, is "a mean or compromise, between the best of all, which is to do injustice and not be punished, and the worst of all, which is to suffer injustice without the power of retaliation" (*Republic* 359a) ([Plato](https://www.gutenberg.org/ebooks/1497)). To make the point he tells the story of Gyges, a shepherd who finds a ring that makes him invisible, and uses it to seduce the queen, kill the king and take the throne. Give such a ring to a just man and to an unjust one, Glaucon says, and they will end up doing the same things, since "no man can be imagined to be of such an iron nature that he would stand fast in justice", and "wherever any one thinks that he can safely be unjust, there he is unjust" (360b–c).
 
-Glaucon's argument has a structure, and the structure has a name. Twenty-three centuries after the *Republic*, the mathematicians of game theory found it in a two-by-two table and called it the prisoner's dilemma. The table turned the old question into a precise one: under which conditions is it rational to be just, and which kind of justice is rational? This essay follows the answers that game theory gives, from Hobbes to evolutionary simulations, and marks the point where they stop. The models are small enough to compute exactly, and every picture below is computed from them.
+Glaucon's argument has a structure, and the structure has a name. Twenty-three centuries after the *Republic*, the mathematicians of game theory found it in a two-by-two table and called it the prisoner's dilemma.
+
+The table turned the old question into a precise one: under which conditions is it rational to be just, and which kind of justice is rational?
+
+This essay follows the answers that game theory gives, from Hobbes to evolutionary simulations, and marks the point where they stop. The models are small enough to compute exactly, and almost every picture below comes from those calculations or from a simulation.
 
 ## 1. The prisoner's dilemma
 
@@ -38,7 +42,7 @@ Only the order of the four outcomes matters. The *temptation* to exploit beats t
 
 $$T > R > P > S, \qquad 2R > T + S.$$
 
-The second condition says that taking turns at exploiting each other is worse than cooperating, so that cooperation, not alternation, is what the two players lose. The numbers in the table, $T = 5$, $R = 3$, $P = 1$, $S = 0$, are the ones Robert Axelrod used, and the rest of this essay uses them too.
+The second condition says that taking turns at exploiting each other is worse than cooperating, so what the two players lose is cooperation. The numbers in the table, $T = 5$, $R = 3$, $P = 1$, $S = 0$, are the ones Robert Axelrod used, and the rest of this essay uses them too.
 
 The reasoning that follows is short and, within its assumptions, impeccable. Whatever the other player does, you do better by defecting: $5 > 3$ if they cooperate, $1 > 0$ if they don't. Defection is a *dominant strategy*, and two players who see this end up with 1 point each, while 3 each was on the table. The outcome is a Nash equilibrium, since neither can gain by changing alone, and it is worse for both than another outcome they could have reached. Individual rationality, applied correctly by both, produces a result that both regard as a failure.
 
@@ -46,15 +50,16 @@ The reasoning that follows is short and, within its assumptions, impeccable. Wha
 
 This is Glaucon's compromise in miniature. Each would most like to wrong the other with impunity; each fears most to be wronged; and justice, mutual cooperation, is an agreement they would both welcome and neither has a reason to keep.
 
-## 2. Hobbes: changing the game
+## 2. Hobbes changes the game
+{: id="2-hobbes-changing-the-game"}
 
 Thomas Hobbes described the same structure as the condition of humanity without government. In the state of nature, where nobody can trust anybody to hold back, everyone has reason to strike first, and the result is a war of all against all, in which there is "no place for Industry; because the fruit thereof is uncertain", and the life of man is "solitary, poore, nasty, brutish, and short" (*Leviathan*, ch. 13) ([Hobbes, 1651](https://www.gutenberg.org/ebooks/3207)).
 
 Hobbes also gave Glaucon's position its sharpest voice. "The Foole hath sayd in his heart, there is no such thing as Justice", and he argues that "to make, or not make; keep, or not keep Covenants, was not against Reason, when it conduced to ones benefit" (ch. 15). The Foole is the player who has noticed that defection dominates.
 
-Hobbes's reply is not that the Foole makes a logical error in the single case. It is that the Foole is not in a single case. A man who breaks his covenant, and declares that he may with reason do so, "cannot be received into any Society, that unite themselves for Peace and defence, but by the errour of them that receive him", and "if he be left, or cast out of Society, he perisheth" (ch. 15). The Foole's defection is a single move, but it tells everyone what kind of player he is, and the rest of the game is played against that knowledge.
+Hobbes leaves the logic of the single case alone. His reply is that the Foole is never in a single case. A man who breaks his covenant, and declares that he may with reason do so, "cannot be received into any Society, that unite themselves for Peace and defence, but by the errour of them that receive him", and "if he be left, or cast out of Society, he perisheth" (ch. 15). The Foole's defection is a single move, but it tells everyone what kind of player he is, and the rest of the game is played against that knowledge.
 
-Hobbes's remedy for the war of all against all, though, is not an argument but an institution:
+Hobbes's remedy for the war of all against all, though, is an institution:
 
 <blockquote class="pull" markdown="1">
 Covenants, without the Sword, are but Words, and of no strength to secure a man at all.
@@ -62,7 +67,7 @@ Covenants, without the Sword, are but Words, and of no strength to secure a man 
 <cite>Thomas Hobbes, *Leviathan*, ch. 17</cite>
 </blockquote>
 
-The sovereign does not persuade the players to cooperate; he changes their payoffs, so that defection no longer pays. In the language of game theory, Hobbes's solution is to make the game stop being a prisoner's dilemma. That works, and modern states, courts and contracts are its descendants. But it leaves Glaucon's question untouched, because it explains why people keep promises when someone watches them, which Glaucon never doubted. His question was about the ring.
+The sovereign has no need to persuade the players; he changes their payoffs, so that defection no longer pays. In the language of game theory, Hobbes's solution is to make the game stop being a prisoner's dilemma. That works, and modern states, courts and contracts are its descendants. But it leaves Glaucon's question untouched, because it explains why people keep promises when someone watches them, which Glaucon never doubted. His question was about the ring.
 
 ## 3. Can cooperation in a single encounter be rational?
 
@@ -84,7 +89,9 @@ David Hume saw the problem in an agricultural setting (*Treatise* 3.2.5.8) ([Hum
 
 > Your corn is ripe to-day; mine will be so to-morrow. 'Tis profitable for us both, that I shou'd labour with you to-day, and that you shou'd aid me to-morrow. I have no kindness for you, and know you have as little for me. I will not, therefore, take any pains upon your account; and should I labour with you upon my own account, in expectation of a return, I know I shou'd be disappointed, and that I shou'd in vain depend upon your gratitude. Here then I leave you to labour alone: You treat me in the same manner. The seasons change; and both of us lose our harvests for want of mutual confidence and security.
 
-The farmers in Hume's example are not wicked; they are prudent, and prudence ruins them both. What saves them is not a sovereign but the expectation of further dealings. "Hence I learn to do a service to another, without bearing him any real kindness; because I forsee, that he will return my service, in expectation of another of the same kind" (3.2.5.9). The promise, on Hume's account, is a convention that makes this expectation public: whoever promises "subjects himself to the penalty of never being trusted again in case of failure" (3.2.5.10).
+The farmers in Hume's example are merely prudent, and prudence ruins them both. What saves them, without any sovereign, is the expectation of further dealings.
+
+"Hence I learn to do a service to another, without bearing him any real kindness; because I forsee, that he will return my service, in expectation of another of the same kind" (3.2.5.9). The promise, on Hume's account, is a convention that makes this expectation public: whoever promises "subjects himself to the penalty of never being trusted again in case of failure" (3.2.5.10).
 
 Game theory makes this precise. Suppose that after each round there is another with probability $w$, so that a relationship lasts $1/(1 - w)$ rounds on average. Now a strategy can depend on what the other player did. The simplest such strategy, *tit for tat*, cooperates first and then copies the other player's previous move. Against it, a defection buys $T$ today and costs a punishment tomorrow, and it pays to cooperate if and only if
 
@@ -96,9 +103,9 @@ The first term guards against always defecting, the second against defecting and
 
 The most striking illustration comes from the First World War. On quiet stretches of the Western Front, British and German battalions faced each other for weeks at a time and, without negotiating anything, stopped trying to kill each other. A British staff officer was "astonished to observe German soldiers walking about within rifle range behind their own line. Our men appeared to take no notice ... These people evidently did not know there was a war on. Both sides apparently believed in the policy of 'live and let live'" ([Ashworth, 1980](https://doi.org/10.1007/978-1-349-04356-9); [Axelrod, 1984](https://gwern.net/doc/economics/1984-axelrod-theevolutionofcooperation-ch4-theliveandletlivesysteminwwi.html)). When a salvo landed by mistake, a German climbed onto his parapet and shouted: "We are very sorry about that; we hope no one was hurt. It is not our fault, it is that damned Prussian artillery." The truce ended when headquarters ordered raids, whose results it could check: "There was no effective way to pretend that a raid had been undertaken when it had not."
 
-Two philosophical lessons follow, and the second is less comfortable than the first. The first is that the rationality of cooperation is a fact about the structure of a relationship as much as about the people in it. The same person has more reason to keep a promise to a neighbour than to a stranger at an airport.
+Two philosophical lessons follow. The first is that the rationality of cooperation is a fact about the structure of a relationship as much as about the people in it. The same person has more reason to keep a promise to a neighbour than to a stranger at an airport.
 
-The second is that the repeated game does not *select* cooperation; it only *permits* it. The theorems that show cooperation can be an equilibrium of a repeated game, known collectively as the folk theorem, also show that almost any pattern of behaviour can be one, including mutual defection forever and many unequal arrangements in between.
+The second is less comfortable: the repeated game *permits* cooperation without *selecting* it. The theorems that show cooperation can be an equilibrium of a repeated game, known collectively as the folk theorem, also show that almost any pattern of behaviour can be one, including mutual defection forever and many unequal arrangements in between.
 
 <div class="callout callout-key" markdown="1">
 <p class="callout-label">Key point</p>
@@ -108,15 +115,17 @@ Rationality alone underdetermines what rational people will do together. Somethi
 
 ## 5. Which character is rational?
 
-If many strategies can sustain cooperation, which ones do well? Axelrod asked game theorists, economists, psychologists and mathematicians to submit programs and played them against each other in a round robin ([Axelrod, 1980a](https://doi.org/10.1177/002200278002400101)). The winner was "the simplest of all strategies submitted", tit for tat, sent by the psychologist Anatol Rapoport ([Axelrod & Hamilton, 1981](https://doi.org/10.1126/science.7466396)). In a second round, 62 entrants who knew this tried to beat it, and it won again ([Axelrod, 1980b](https://doi.org/10.1177/002200278002400301)). A rerun of that second tournament from Axelrod's original code with 25,000 random seeds has since found that tit for tat wins about 63% of them ([Knight et al., 2025](https://arxiv.org/abs/2510.15438)), so the result is a tendency, not a law. Here is a small tournament of the same kind, with twelve classic strategies:
+If many strategies can sustain cooperation, which ones do well? Axelrod asked game theorists, economists, psychologists and mathematicians to submit programs and played them against each other in a round robin ([Axelrod, 1980a](https://doi.org/10.1177/002200278002400101)). The winner was "the simplest of all strategies submitted", tit for tat, sent by the psychologist Anatol Rapoport ([Axelrod & Hamilton, 1981](https://doi.org/10.1126/science.7466396)). In a second round, 62 entrants who knew this tried to beat it, and it won again ([Axelrod, 1980b](https://doi.org/10.1177/002200278002400301)). A rerun of that second tournament from Axelrod's original code with 25,000 random seeds has since found that tit for tat wins about 63% of them ([Knight et al., 2025](https://arxiv.org/abs/2510.15438)), so the result is only a tendency. Here is a small tournament of the same kind, with twelve classic strategies:
 
 [[tournament]]
 
 <p class="takeaway" markdown="1">The six strategies that never defect first take the top six places, while always defect wins nine of its eleven matches and finishes ninth.</p>
 
-Between them, those six win almost no individual matches. The *Extortioner*, one of the zero-determinant strategies that William Press and Freeman Dyson found in 2012, is built never to earn less than its partner ([Press & Dyson, 2012](https://doi.org/10.1073/pnas.1206569109)). It loses no match and finishes eleventh. Its generous twin, built never to earn more than its partner, wins no match and finishes first ([Stewart & Plotkin, 2013](https://doi.org/10.1073/pnas.1306246110)). Axelrod's explanation is that a nice strategy can never get more than its partner in a single game, since it only defects in answer to a defection; it wins the tournament by doing reasonably well with everyone. His advice "Don't be envious" is a point about which comparison is rational: your score is measured against others in your position, not against the person across the table.
+Between them, those six win almost no individual matches. The *Extortioner*, one of the zero-determinant strategies that William Press and Freeman Dyson found in 2012, is built never to earn less than its partner ([Press & Dyson, 2012](https://doi.org/10.1073/pnas.1206569109)). It loses no match and finishes eleventh. Its generous twin, built never to earn more than its partner, wins no match and finishes first ([Stewart & Plotkin, 2013](https://doi.org/10.1073/pnas.1306246110)). Axelrod's explanation is the way tit for tat answers. It can never get more than its partner in a single game, since it returns defections one at a time and always after receiving them; it won his tournaments by doing reasonably well with everyone. In my small one it comes only fourth, behind the two generous strategies and *always cooperate*. Who wins depends on who else is playing.
 
-Axelrod summed up the winning character in four words, "nice, retaliatory, forgiving, and clear" ([Axelrod, 1984](https://gwern.net/doc/economics/1984-axelrod-theevolutionofcooperation-ch4-theliveandletlivesysteminwwi.html)). Each word names something a moral philosopher would recognise: benevolence, a readiness to resent injury, a willingness to let it go, and the transparency that makes a person predictable. What game theory adds is that the four belong together. Niceness without retaliation is exploited, retaliation without forgiveness turns every accident into a feud, and both without clarity are wasted, because the other side cannot learn from them.
+His advice "Don't be envious" is a point about which comparison is rational: your score is measured against others in your position, whatever the person across the table earns.
+
+Axelrod summed up the winning character in four words, "nice, retaliatory, forgiving, and clear" ([Axelrod, 1984](https://gwern.net/doc/economics/1984-axelrod-theevolutionofcooperation-ch4-theliveandletlivesysteminwwi.html)). Each word names something a moral philosopher would recognise: benevolence, a readiness to resent injury, a willingness to let it go, and the transparency that makes a person predictable. What game theory adds is that the four belong together. Niceness without retaliation is easy to exploit, retaliation without forgiveness turns every accident into a feud, and both without clarity are wasted, because the other side cannot learn from them.
 
 The feud is easy to see once mistakes are allowed, as they always are in life:
 
@@ -130,7 +139,7 @@ with these payoffs ([Molander, 1985](https://doi.org/10.1177/0022002785029004004
 
 [[forgiveness]]
 
-It is hard not to read this as a formal version of Aristotle's doctrine of the mean. "Virtue, then, is a state of character concerned with choice, lying in a mean, i.e. the mean relative to us"; to feel anger "at the right times, with reference to the right objects, towards the right people, with the right motive, and in the right way, is what is both intermediate and best" (*Nicomachean Ethics* II.6) ([Aristotle](https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html)). Forgiveness here has an excess and a deficiency, and its mean is not a midpoint but depends on the situation, as Aristotle said it should: as the temptation $T$ grows relative to the reward $R$, the right amount of forgiveness falls.
+It is hard not to read this as a formal version of Aristotle's doctrine of the mean. "Virtue, then, is a state of character concerned with choice, lying in a mean, i.e. the mean relative to us"; to feel anger "at the right times, with reference to the right objects, towards the right people, with the right motive, and in the right way, is what is both intermediate and best" (*Nicomachean Ethics* II.6) ([Aristotle](https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html)). Forgiveness here has an excess and a deficiency, and its mean depends on the situation, as Aristotle said it should: as the temptation $T$ grows relative to the reward $R$, the right amount of forgiveness falls.
 
 ## 6. Evolution and the origin of morality
 
@@ -138,15 +147,32 @@ If cooperative dispositions pay, natural selection and cultural imitation will s
 
 [[cycles]]
 
-With only always defect, tit for tat and unconditional cooperation available, the population never settles. Tit for tat drives out defectors; unconditional cooperators then drift in, since among reciprocators they do just as well; once there are enough of them, defectors return. Lorens Imhof, Drew Fudenberg and Martin Nowak described this cycle in finite populations ([Imhof, Fudenberg & Nowak, 2005](https://doi.org/10.1073/pnas.0502589102)). Over twenty runs of the simulation, defectors held the majority 49% of the time. Unconditional kindness, on this picture, is not a stable state of a society but a phase of it, and what protects a cooperative society is a willingness to punish that erodes exactly when it seems least necessary.
+With only always defect, tit for tat and unconditional cooperation available, the population never settles. Tit for tat drives out defectors; unconditional cooperators then drift in, since among reciprocators they do just as well; once there are enough of them, defectors return. Lorens Imhof, Drew Fudenberg and Martin Nowak described this cycle in finite populations ([Imhof, Fudenberg & Nowak, 2005](https://doi.org/10.1073/pnas.0502589102)). Over twenty runs of the simulation, defectors held the majority 49% of the time. Unconditional kindness, on this picture, is a passing phase of a society, and what protects a cooperative society is a willingness to punish that erodes exactly when it seems least necessary.
 
 <p class="takeaway" markdown="1">When generous tit for tat is available, it takes over and holds the population: defectors held the majority 18% of the time, and the average payoff rose from 1.94 to 2.58 points per round.</p>
+
+So far any player could meet any other. In 1992 Martin Nowak and Robert May stood their players on the squares of a board and let them play only with their neighbours ([Nowak & May, 1992](https://doi.org/10.1038/359826a0)). These players remember nothing and never think twice: some always cooperate, the others always defect. After every round each square goes to the strategy that scored best on it or next to it.
+
+In the film, each player meets the eight neighbours and a copy of itself. Two cooperators earn 10 points each, a defector takes 19 from a cooperator, and every other meeting brings nothing. It all begins with one defector. Red squares defect and green ones cooperate; yellow ones have just gone over to the defectors, and the lines of vivid green have just come back:
+
+<p>
+<video class="tfs-figure tfs-light" src="/assets/posts/game-theory-ethics/carpet-light.mp4" poster="/assets/posts/game-theory-ethics/carpet-light.webp" width="520" height="520" muted loop playsinline preload="none" aria-label="One defector turns a field of cooperators into a carpet. The film begins with a red square that has 152 points among green neighbours with 80 each. In the next generation all eight neighbours defect, the corners go on spreading, and the straight edges return to cooperation. By the sixtieth generation the board holds a symmetric pattern of red squares inside squares with yellow rims and green lines between them"></video>
+<video class="tfs-figure tfs-dark" src="/assets/posts/game-theory-ethics/carpet-dark.mp4" poster="/assets/posts/game-theory-ethics/carpet-dark.webp" width="520" height="520" muted loop playsinline preload="none" aria-label="One defector turns a field of cooperators into a carpet. The film begins with a red square that has 152 points among green neighbours with 80 each. In the next generation all eight neighbours defect, the corners go on spreading, and the straight edges return to cooperation. By the sixtieth generation the board holds a symmetric pattern of red squares inside squares with yellow rims and green lines between them"></video>
+</p>
+
+The lone defector does splendidly: 152 points against 80 for each neighbour, and all eight follow the example. But a defector surrounded by defectors earns nothing, while a cooperator among its own kind can count on 90. So defectors advance at the corners and retreat along straight edges, and out of that quarrel comes a carpet.
+
+<p class="takeaway" markdown="1">On a large board with a random start, nobody wins. On average 32% of the squares cooperate, whether 90% or 50% of them did at the beginning.</p>
+
+The carpet needs a clock, though. Bernardo Huberman and Natalie Glance objected that real players do not all move at the same instant, and that without a common beat the outcome is very different ([Huberman & Glance, 1993](https://doi.org/10.1073/pnas.90.16.7716)). It is: when the squares change one at a time, in a random order, this same game ends with defectors on the whole board.
+
+Nowak, Sebastian Bonhoeffer and May answered that over a wide range of payoffs cooperation survives without the clock as well ([Nowak et al., 1994](https://doi.org/10.1073/pnas.91.11.4877)). In my simulation it was enough to lower the temptation from 19 points to 17.
 
 The evolutionary story raises an old worry in a new form. If our moral dispositions exist because they paid, are they really moral? One answer is that the explanation of a disposition's origin is not an account of its content: a person who keeps a promise because they value honesty is honest, whatever selection did to their ancestors. Another answer comes from the way cooperation among strangers actually works. Richard Alexander argued that "moral systems are systems of indirect reciprocity" (p. 77) ([Alexander, 1987](https://doi.org/10.4324/9780203700976)): I help you, and someone else helps me, because they saw what I did. Reputation then does the work that repetition does between two people, and it requires judging others, which brings normative questions back in. Martin Nowak and Karl Sigmund showed that cooperation can be sustained by a public "image score" that rises when you help and falls when you refuse ([Nowak & Sigmund, 1998](https://doi.org/10.1038/31225)). But a player who refuses to help a known cheat then loses reputation for enforcing the norm, so a rule called *standing*, which looks at whom you refused, works much better ([Leimar & Hammerstein, 2001](https://doi.org/10.1098/rspb.2000.1573)):
 
 [[reputation]]
 
-When Hisashi Ohtsuki and Yoh Iwasa checked all 4096 rules of this kind, only eight kept cooperation stable, and all eight share two features: helping a good person is good and refusing one is bad; refusing a bad person is good, "because it works as sanction" ([Ohtsuki & Iwasa, 2004](https://doi.org/10.1016/j.jtbi.2004.06.005)). The evolution of cooperation selects not only for helping but for a particular moral judgement: that punishing the guilty is just and punishing the punisher is not.
+When Hisashi Ohtsuki and Yoh Iwasa checked all 4096 rules of this kind, only eight kept cooperation stable, and all eight share two features: helping a good person is good and refusing one is bad; refusing a bad person is good, "because it works as sanction" ([Ohtsuki & Iwasa, 2004](https://doi.org/10.1016/j.jtbi.2004.06.005)). The evolution of cooperation selects for helping, and also for a particular moral judgement: that punishing the guilty is just and punishing the punisher is not.
 
 Indirect reciprocity also gives an answer to Hume's *sensible knave*, who reasons: "That honesty is the best policy, may be a good general rule; but is liable to many exceptions: And he, it may, perhaps, be thought, conducts himself with most wisdom, who observes the general rule, and takes advantage of all the exceptions" (*Enquiry* 9.22) ([Hume, 1751](https://davidhume.org/texts/m/9)). Hume admitted that if a man thinks this reasoning requires an answer, "it will be a little difficult to find any, which will to him appear satisfactory and convincing" (9.23). The answer he did give was about the knave's inner life: knaves "are, in the end, the greatest dupes, and have sacrificed the invaluable enjoyment of a character, with themselves at least, for the acquisition of worthless toys and gewgaws" (9.25).
 
@@ -158,13 +184,15 @@ Not every problem of cooperation is a prisoner's dilemma. Rousseau told a story 
 
 [[stag]]
 
-In the stag hunt, mutual cooperation is an equilibrium: nobody wants to leave a successful hunt. But mutual distrust is an equilibrium too, and it is the safer one, what John Harsanyi and Reinhard Selten called *risk-dominant* ([Harsanyi & Selten, 1988](https://openlibrary.org/isbn/0262081733)). With a stag worth 4 to each hunter, a hare worth 3 and nothing for hunting the stag alone, hunting the stag pays only if more than three quarters of the others will hunt it too. The problem is not temptation but trust, and trust here is self-fulfilling: the same people, with the same values, end up in either equilibrium depending on what they expect of each other.
+In the stag hunt, mutual cooperation is an equilibrium: nobody wants to leave a successful hunt. But mutual distrust is an equilibrium too, and it is the safer one, what John Harsanyi and Reinhard Selten called *risk-dominant* ([Harsanyi & Selten, 1988](https://openlibrary.org/isbn/0262081733)). With a stag worth 4 to each hunter, a hare worth 3 and nothing for hunting the stag alone, hunting the stag pays only if more than three quarters of the others will hunt it too. The problem here is trust, and trust is self-fulfilling: the same people, with the same values, end up in either equilibrium depending on what they expect of each other.
 
 This is the structure of what Hume called convention, and his example is the cleanest: "Two men, who pull the oars of a boat, do it by an agreement or convention, tho' they have never given promises to each other" (*Treatise* 3.2.2.10) ([Hume, 1739–40](https://davidhume.org/texts/t/3/2/2)). David Lewis built his analysis of convention on such cases, Hume's rowers among them: a regularity is a convention if everyone conforms to it, everyone expects everyone else to conform, and everyone prefers to conform on condition that the others do (p. 42) ([Lewis, 1969](https://econjwatch.org/articles/convention-a-philosophical-studyintroduction-chapter-i-and-chapter-ii)). On this view, a good deal of what we call morality, the rules of fair division, of turn-taking, of truthfulness in ordinary talk, is less a constraint on self-interest than a way of coordinating on one of many equilibria. Skyrms noted the link with the shadow of the future: "If the probability of repetition is high enough, the stag hunting equilibrium becomes risk dominant."
 
 ## 8. What game theory cannot settle
 
-Every model in this essay takes the payoffs as given and asks only how to play. Amartya Sen argued that this is where the theory is weakest: a person who acts only on their own preferences, with no room for commitment to others or to principles, is not a model of rationality but of a kind of impoverishment. In his words, "The purely economic man is indeed close to being a social moron" (p. 336) ([Sen, 1977](https://www.jstor.org/stable/2264946)). Experiments agree that real players are not like this. In the ultimatum game, where one player proposes how to split a sum and the other can accept or let both get nothing, the narrowly rational offer is the smallest possible one, and typical offers are 40 to 50 percent ([Güth & Kocher, 2014](https://doi.org/10.1016/j.jebo.2014.06.006)). Across fifteen small-scale societies, mean offers ranged from 26 to 58 percent, and "the higher the degree of market integration and the higher the payoffs to cooperation, the greater the level of cooperation in experimental games" ([Henrich et al., 2001](https://doi.org/10.1257/aer.91.2.73)). Even the trench truce has been questioned as an example: Andrew Gelman argued that not shooting simply lowered each side's own risk, so the soldiers may not have faced a prisoner's dilemma at all ([Gelman, 2008](https://francoangeli.it/riviste/articolo/33851)).
+Every model in this essay takes the payoffs as given and asks only how to play. Amartya Sen argued that this is where the theory is weakest: a person who acts only on their own preferences, with no room for commitment to others or to principles, is a model of a kind of impoverishment and a poor model of rationality.
+
+In his words, "The purely economic man is indeed close to being a social moron" (p. 336) ([Sen, 1977](https://www.jstor.org/stable/2264946)). Experiments agree that real players are not like this. In the ultimatum game, where one player proposes how to split a sum and the other can accept or let both get nothing, the narrowly rational offer is the smallest possible one, and typical offers are 40 to 50 percent ([Güth & Kocher, 2014](https://doi.org/10.1016/j.jebo.2014.06.006)). Across fifteen small-scale societies, mean offers ranged from 26 to 58 percent, and "the higher the degree of market integration and the higher the payoffs to cooperation, the greater the level of cooperation in experimental games" ([Henrich et al., 2001](https://doi.org/10.1257/aer.91.2.73)). Even the trench truce has been questioned as an example: Andrew Gelman argued that not shooting simply lowered each side's own risk, so the soldiers may not have faced a prisoner's dilemma at all ([Gelman, 2008](https://francoangeli.it/riviste/articolo/33851)).
 
 This sets the limit of the whole approach. Game theory can show that, given what people want, certain dispositions are rational: niceness, retaliation, a measured forgiveness, attention to reputation, a readiness to trust when trust is likely to be returned.
 
@@ -174,7 +202,9 @@ This sets the limit of the whole approach. Game theory can show that, given what
 Game theory cannot show what people should want. The payoffs are inputs, and the question of what is worth wanting, which is most of ethics, comes before the first row of the table.
 </div>
 
-What, then, of Glaucon? Game theory answers him in part. For people who expect to meet again, who are watched by others, and who cannot be sure that their rings will keep working, justice is very often the rational choice, and the models even say which kind of justice: nice, firm, forgiving within limits, and clear. They do not answer the question Glaucon actually asked, which was whether justice is good in itself, for someone whose ring never fails. That question the models leave where Plato found it.
+What, then, of Glaucon? For people who expect to meet again, who are watched by others, and who cannot be sure that their rings will keep working, the models give him an answer: justice is very often the rational choice.
+
+But Glaucon asked whether justice is good in itself, for someone whose ring never fails. That question the models leave where Plato found it.
 
 ## References
 
@@ -199,6 +229,9 @@ What, then, of Glaucon? Game theory answers him in part. For people who expect t
 - Aristotle. *Nicomachean Ethics*, [book II](https://classics.mit.edu/Aristotle/nicomachaen.2.ii.html). Translated by W. D. Ross.
 - Trivers, R. L. (1971). [The evolution of reciprocal altruism](https://doi.org/10.1086/406755). *Quarterly Review of Biology*, 46(1), 35–57.
 - Imhof, L. A., Fudenberg, D., & Nowak, M. A. (2005). [Evolutionary cycles of cooperation and defection](https://doi.org/10.1073/pnas.0502589102). *PNAS*, 102(31), 10797–10800.
+- Nowak, M. A., & May, R. M. (1992). [Evolutionary games and spatial chaos](https://doi.org/10.1038/359826a0). *Nature*, 359, 826–829.
+- Huberman, B. A., & Glance, N. S. (1993). [Evolutionary games and computer simulations](https://doi.org/10.1073/pnas.90.16.7716). *PNAS*, 90(16), 7716–7718.
+- Nowak, M. A., Bonhoeffer, S., & May, R. M. (1994). [Spatial games and the maintenance of cooperation](https://doi.org/10.1073/pnas.91.11.4877). *PNAS*, 91(11), 4877–4881.
 - Alexander, R. D. (1987). [*The Biology of Moral Systems*](https://doi.org/10.4324/9780203700976). Aldine de Gruyter; reissued by Routledge, 2017.
 - Nowak, M. A., & Sigmund, K. (1998). [Evolution of indirect reciprocity by image scoring](https://doi.org/10.1038/31225). *Nature*, 393, 573–577.
 - Leimar, O., & Hammerstein, P. (2001). [Evolution of cooperation through indirect reciprocity](https://doi.org/10.1098/rspb.2000.1573). *Proceedings of the Royal Society B*, 268, 745–753.
@@ -224,6 +257,6 @@ What, then, of Glaucon? Game theory answers him in part. For people who expect t
 - Skyrms, B. (1996). [*Evolution of the Social Contract*](https://doi.org/10.1017/CBO9780511806308). Cambridge University Press.
 - Binmore, K. (2005). [*Natural Justice*](https://doi.org/10.1093/acprof:oso/9780195178111.001.0001). Oxford University Press.
 
-The models, the simulations and the figures: [articles/game_theory](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/game_theory).
+The models, the simulations and the figures: [articles/game_theory](https://github.com/mlsamurai/articles/tree/main/game_theory). The carpet: [cooperation-carpet](https://github.com/xmarva/xmarva.github.io/tree/main/_art/cooperation-carpet).
 
 {% endraw %}

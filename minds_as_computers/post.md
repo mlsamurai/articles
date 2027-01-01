@@ -50,7 +50,7 @@ What does symbol processing look like in practice? Take a puzzle from *Propositi
 
 [[river]]
 
-The search finds what people find by trial and error: there are only ten safe arrangements, and two shortest solutions that differ in whether the wolf or the cabbage goes over first. Newell and Simon's claim is that this is not an analogy for what you did when you solved the puzzle as a child. It is a description of it, written at a different level of detail.
+The search finds what people find by trial and error: there are only ten safe arrangements, and two shortest solutions that differ in whether the wolf or the cabbage goes over first. Newell and Simon meant this literally: the search is a description of what you did when you solved the puzzle as a child, written at a different level of detail.
 
 ## A language of thought
 
@@ -62,7 +62,9 @@ Here is the idea in the smallest form, in an example from José Luis Bermúdez's
 
 [[derivation]]
 
-The check on the right is the whole point. Over every way the world could be, as far as these sentences can tell, the rules never lead from truths to a falsehood. A rule that is not sound, such as concluding $Gb$ from "someone is tall and red-haired", fails in some world, and a well-built system simply does not have it.
+The check on the right goes over every way the world could be, as far as these sentences can tell, and the rules never lead from truths to a falsehood.
+
+A rule that is not sound, such as concluding $Gb$ from "someone is tall and red-haired", fails in some world, and a well-built system simply does not have it.
 
 Fodor and Zenon Pylyshyn later turned this into an argument against the alternative that was then on the rise, neural networks ([Fodor & Pylyshyn, 1988](https://doi.org/10.1016/0010-0277%2888%2990031-5)). Thought is *systematic*: "you don't find people who can understand the sentence 'John loves the girl' but not the sentence 'the girl loves John'", and the same holds for thinking those thoughts. It is *productive*: from finite means we can think indefinitely many new thoughts. A language with combinatorial syntax explains both for free. A network that learns associations, they argued, either implements such a language, and is then just its hardware ("models of the implementation of a Classical architecture"), or fails to be systematic. Their verdict was blunt: "the mind cannot be, in its general structure, a Connectionist network."
 
@@ -86,11 +88,13 @@ The best-known objection grants the theory everything at the level of behaviour 
 
 The room runs a program for understanding Chinese, Searle says, and nothing in it understands Chinese. So running a program is not sufficient for understanding. He called the claim he was attacking *strong AI*: that an appropriately programmed computer literally has a mind. *Weak AI*, the use of computers to model and test theories of the mind, he had no quarrel with.
 
-Searle listed the replies he had already heard and answered each one in the same paper:
+Searle listed the replies he had already heard and answered each one in the same paper.
 
-- *The systems reply*: you do not understand Chinese, but the whole system, you plus the book plus the paper, does. Searle: then memorize the book and do the lookups in your head. Now you are the whole system, and you still understand nothing.
-- *The robot reply*: put the program in a robot with cameras and arms, so its symbols connect to things. Searle: the man in the room now also receives symbols from cameras and sends symbols to motors. Still shapes.
-- *The brain simulator reply*: make the program simulate the firing of a Chinese speaker's neurons. Searle: simulate it with water pipes and valves, operated by the man. The pipes do not understand Chinese either.
+*The systems reply*: you do not understand Chinese, but the whole system, you plus the book plus the paper, does. Searle: then memorize the book and do the lookups in your head. Now you are the whole system, and you still understand nothing.
+
+*The robot reply*: put the program in a robot with cameras and arms, so its symbols connect to things. Searle: the man in the room now also receives symbols from cameras and sends symbols to motors. Still shapes.
+
+*The brain simulator reply*: make the program simulate the firing of a Chinese speaker's neurons. Searle: simulate it with water pipes and valves, operated by the man. The pipes do not understand Chinese either.
 
 The argument is still argued about. One line of reply, from Paul and Patricia Churchland, is that intuitions about rooms are a poor guide to large systems: a person waving a magnet in a dark room produces electromagnetic waves too slow to see, and would conclude, wrongly, that light is not electromagnetism ([Churchland & Churchland, 1990](https://doi.org/10.1038/scientificamerican0190-32)). Searle had also anticipated neural networks: replace the room with a "Chinese gym", a hall full of English speakers each doing what a unit does, and still nobody understands Chinese ([Searle, 1990](https://doi.org/10.1038/scientificamerican0190-26)).
 
@@ -102,7 +106,7 @@ What Searle established beyond doubt is narrower than his conclusion, and still 
 
 ## Where do symbols get their meaning?
 
-Stevan Harnad sharpened Searle's point into a problem that any theory has to solve, not just computational ones ([Harnad, 1990](https://doi.org/10.1016/0167-2789%2890%2990087-6)). Imagine trying to learn Chinese from a Chinese-Chinese dictionary. Every word is defined by other words, which are defined by other words, and you go round forever without touching anything. This is the *symbol grounding problem*: how do the symbols of a system come to be about things in the world, rather than only about each other? Harnad's own answer was that some symbols must be grounded in perception, in the categories that sensory systems learn to pick out.
+Stevan Harnad sharpened Searle's point into a problem that any theory has to solve, computational or otherwise ([Harnad, 1990](https://doi.org/10.1016/0167-2789%2890%2990087-6)). Imagine trying to learn Chinese from a Chinese-Chinese dictionary. Every word is defined by other words, which are defined by other words, and you go round forever without touching anything. This is the *symbol grounding problem*: how do the symbols of a system come to be about things in the world, rather than only about each other? Harnad's own answer was that some symbols must be grounded in perception, in the categories that sensory systems learn to pick out.
 
 Language models are the dictionary-go-round built at scale. They learn from text alone, and on Harnad's view they should have no grounded meanings at all. Emily Bender and Alexander Koller made the argument with an octopus that taps a telegraph cable between two islands and learns to imitate one of the speakers perfectly, until someone asks it for help against a bear ([Bender & Koller, 2020](https://aclanthology.org/2020.acl-main.463/)). Form, they argue, is not enough to learn meaning.
 
@@ -118,23 +122,29 @@ It is not an accident of one layer either:
 
 [[color-layers]]
 
-The embedding layer knows little; from the sixth layer on, the model's states keep a stable fraction of the colour space. [Abdou et al. (2021)](https://aclanthology.org/2021.conll-1.9/) found a modest but significant alignment of the same kind in several language models, and GPT-4's judgments of how similar two colours are, given only their names, agree with people's at r = 0.79 ([Marjieh et al., 2024](https://doi.org/10.1038/s41598-024-72071-1)). Text is not as cut off from the world as the dictionary image suggests, because people wrote it about the world: about skies that were deep blue, and teal that sits between green and blue. Congenitally blind people show the same from the other side. Asked how similar colour words are, they produce a map that resembles the colour space of sighted people ([Saysani, Corballis & Corballis, 2018](https://doi.org/10.1080/13506285.2018.1465148)), and they share sighted people's understanding of what colours are for, learned from "living among people who talk about color" ([Kim et al., 2021](https://doi.org/10.1073/pnas.2020192118)).
+The embedding layer knows little; from the sixth layer on, the model's states keep a stable fraction of the colour space, and only the last layer loses half of it. [Abdou et al. (2021)](https://aclanthology.org/2021.conll-1.9/) found a modest but significant alignment of the same kind in several language models, and GPT-4's judgments of how similar two colours are, given only their names, agree with people's at r = 0.79 ([Marjieh et al., 2024](https://doi.org/10.1038/s41598-024-72071-1)). Text is not as cut off from the world as the dictionary image suggests, because people wrote it about the world: about skies that were deep blue, and teal that sits between green and blue. Congenitally blind people show the same from the other side. Asked how similar colour words are, they produce a map that resembles the colour space of sighted people ([Saysani, Corballis & Corballis, 2018](https://doi.org/10.1080/13506285.2018.1465148)), and they share sighted people's understanding of what colours are for, learned from "living among people who talk about color" ([Kim et al., 2021](https://doi.org/10.1073/pnas.2020192118)).
 
-None of this answers Searle. A geometry of colour words is not the experience of red, and a system can have the first without the second. What it does change is the shape of the argument. The question is no longer whether meaning can come from symbols alone, yes or no, but how much of it does, and which part can only come from somewhere else.
+None of this answers Searle. A geometry of colour words is not the experience of red, and a system can have the first without the second.
+
+It does turn a yes-or-no question, whether meaning can come from symbols alone, into a question of degree: how much of it does, and which part can only come from somewhere else.
 
 ## Networks, systematicity and language models
 
 Fodor and Pylyshyn's challenge to neural networks became testable. In 2018 Brenden Lake and Marco Baroni built SCAN, a set of commands such as "jump twice and walk left", and trained sequence-to-sequence networks on it ([Lake & Baroni, 2018](https://proceedings.mlr.press/v80/lake18a.html)). On a random split of the data the best network got 99.8% of new commands right. When "jump" appeared in training only on its own and had to be combined with the rest of the grammar at test time, the best network got 1.2%. People do this effortlessly. Five years later the same authors trained a standard transformer on a stream of small composition tasks, each with its own made-up grammar, and on a new task it matched the algebraic answer as often as people did, or more ([Lake & Baroni, 2023](https://doi.org/10.1038/s41586-023-06668-3)). They wrote that they had addressed "Fodor and Pylyshyn's challenge", and in the same paper listed what was left: much longer outputs and new sentence structures still defeated the model. Systematicity was not built in; it was learned from practice at being systematic.
 
-Something similar shows up inside sequence models. A transformer trained only on lists of moves in the board game Othello, never shown a board, develops an internal representation of the board that can be read out and edited: change it, and the model's next moves change as if the board were different ([Li et al., 2023](https://arxiv.org/abs/2210.13382)). Read as "my stones and the opponent's" rather than "black and white", the board can be recovered by a simple linear probe with 99.6% accuracy ([Nanda et al., 2023](https://aclanthology.org/2023.blackboxnlp-1.2/)). Othello is a toy world, fully determined by the moves, so this shows structure rather than reference to anything outside the text. But it does show that such a network is not only associating surface forms. It builds structured states and computes with them, which is closer to what Fodor asked for than either side expected.
+Something similar shows up inside sequence models. A transformer trained only on lists of moves in the board game Othello, never shown a board, develops an internal representation of the board that can be read out and edited: change it, and the model's next moves change as if the board were different ([Li et al., 2023](https://arxiv.org/abs/2210.13382)). Read as "my stones and the opponent's" rather than "black and white", the board can be recovered by a simple linear probe with 99.6% accuracy ([Nanda et al., 2023](https://aclanthology.org/2023.blackboxnlp-1.2/)). Othello is a toy world, fully determined by the moves, so this shows structure rather than reference to anything outside the text.
+
+But it does show a network that builds structured states and computes with them, which is closer to what Fodor asked for than either side expected.
 
 ## What the metaphor leaves out
 
-The computational theory never lacked critics who thought it was looking in the wrong place. Hubert Dreyfus argued from the 1970s that human expertise rests on embodied know-how, not explicit rules ([Dreyfus, 1972](https://archive.org/details/whatcomputerscan00dreyrich)). The enactive tradition of Francisco Varela, Evan Thompson and Eleanor Rosch put the body and its activity at the centre ([Varela, Thompson & Rosch, 1991](https://archive.org/details/embodiedmindcogn0000vare)). More recent *predictive processing* theories describe the brain as a hierarchy that predicts its own sensory input and learns from the errors ([Clark, 2013](https://doi.org/10.1017/S0140525X12000477); [Friston, 2010](https://doi.org/10.1038/nrn2787)). Notice, though, that most of these are still computational at Marr's first two levels. They disagree about what is computed and in what format, not about whether the mind computes.
+The computational theory never lacked critics who thought it was looking in the wrong place. Hubert Dreyfus argued from the 1970s that human expertise rests on embodied know-how that no set of explicit rules captures ([Dreyfus, 1972](https://archive.org/details/whatcomputerscan00dreyrich)). The enactive tradition of Francisco Varela, Evan Thompson and Eleanor Rosch put the body and its activity at the centre ([Varela, Thompson & Rosch, 1991](https://archive.org/details/embodiedmindcogn0000vare)). More recent *predictive processing* theories describe the brain as a hierarchy that predicts its own sensory input and learns from the errors ([Clark, 2013](https://doi.org/10.1017/S0140525X12000477); [Friston, 2010](https://doi.org/10.1038/nrn2787)).
+
+Most of these are still computational at Marr's first two levels: they agree that the mind computes and disagree about what is computed and in what format.
 
 The numbers also remind you how different the hardware is. A human brain has about 86 billion neurons ([Azevedo et al., 2009](https://doi.org/10.1002/cne.21974)), weighs about 2% of the body and uses about 20% of its oxygen ([Raichle & Gusnard, 2002](https://doi.org/10.1073/pnas.172399499)). That comes to roughly 20 watts, "a paltry sum given that the computer on which this article is being typed requires 80 W", as the physicist Vijay Balasubramanian put it ([Balasubramanian, 2021](https://doi.org/10.1073/pnas.2107022118)).
 
-Which brings back the test. The interrogators who picked GPT-4.5 over a person were not wrong about anything they could check: the replies were what a person would write. Turing proposed the game because he found "Can machines think?" "too meaningless to deserve discussion", and behaviour was all anyone could go on. Seventy-five years later that is no longer true. We can open the model, read off the board it keeps for Othello or the geometry it keeps for colour, and ask how much of a mind is in there, piece by piece. Searle's room had no windows. This one does.
+Which brings back the test. The interrogators who picked GPT-4.5 over a person were not wrong about anything they could check: the replies were what a person would write. Turing proposed the game because he found "Can machines think?" "too meaningless to deserve discussion", and behaviour was all anyone could go on. Seventy-five years later that is no longer true. We can open the model, read off the board it keeps for Othello or the geometry it keeps for colour, and ask how much of a mind is in there, piece by piece.
 
 ## References
 
@@ -171,6 +181,6 @@ Which brings back the test. The interrogators who picked GPT-4.5 over a person w
 - Jones, C. R., & Bergen, B. K. (2025). [Large language models pass the Turing test](https://arxiv.org/abs/2503.23674). arXiv:2503.23674.
 - Stanford Encyclopedia of Philosophy: [The Computational Theory of Mind](https://plato.stanford.edu/entries/computational-mind/), [The Chinese Room Argument](https://plato.stanford.edu/entries/chinese-room/), [The Language of Thought Hypothesis](https://plato.stanford.edu/entries/language-thought/), [Connectionism](https://plato.stanford.edu/entries/connectionism/).
 
-The measurement of colour in Qwen2.5-1.5B and the figures: [articles/minds_as_computers](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/minds_as_computers).
+The measurement of colour in Qwen2.5-1.5B and the figures: [articles/minds_as_computers](https://github.com/mlsamurai/articles/tree/main/minds_as_computers).
 
 {% endraw %}

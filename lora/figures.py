@@ -218,7 +218,7 @@ def lora_graph() -> Figure:
         324,
         alt="One LoRA layer. The input x goes through the frozen matrix W0 and, in parallel, through A, which "
         "squeezes it to r numbers z = A x, then through B and the scale alpha over r; the two outputs are added "
-        "into y. Going back, the gradient g with respect to y gives B the gradient (alpha/r) g z-transposed and A "
+        "into h. Going back, the gradient g with respect to h gives B the gradient (alpha/r) g z-transposed and A "
         "the gradient (alpha/r) (B-transposed g) x-transposed",
     )
     fig.text(14, 28, "One LoRA layer, forward and back", kind="title")
@@ -243,14 +243,14 @@ def lora_graph() -> Figure:
     fig.line((520, low), (574, low), (574, 156), role="dec", width=1.4)
     fig.box(556, 121, 36, 34, role="neutral", label="+", r=17)
     fig.arrow((592, 138), (622, 138), width=1.4)
-    fig.box(624, 121, 70, 34, role="data", label="y", r=8)
+    fig.box(624, 121, 70, 34, role="data", label="h", r=8)
     fig.text(659, 190, "d_out", kind="small", anchor="middle")
     # the way back
     fig.line((690, 238), (120, 238), role="dec", width=1.2, dash=True)
     fig.text(694, 232, "back", kind="small", anchor="end")
     fig.text(193, 266, "∂L/∂A = (α/r) (Bᵀg) xᵀ", kind="mono_dec", anchor="middle")
     fig.text(383, 266, "∂L/∂B = (α/r) g zᵀ", kind="mono_dec", anchor="middle")
-    fig.text(659, 266, "g = ∂L/∂y", kind="mono_dec", anchor="middle")
+    fig.text(659, 266, "g = ∂L/∂h", kind="mono_dec", anchor="middle")
     fig.text(14, 306, "B learns from what A lets through (z); A, from what B sends back (Bᵀg)", kind="note")
     return fig
 
@@ -730,7 +730,7 @@ def chart_alts():
         f"{n['phi_seeds']:.2f} between two seeds at rank 64, both falling towards the random baseline i over 768",
         "amplification": "Two dot plots over the 24 adapted matrices. Left: how strongly W acts in the update's top "
         "directions compared with random directions: about 1.2 times for LoRA, 2.3 times for full fine-tuning, "
-        "while W's own top directions carry about 28 times more. Right: the amplification factor, the size of the "
+        "while W's own top directions carry about 30 times more. Right: the amplification factor, the size of the "
         f"update over the size of W in its directions: median {n['amp']['LoRA r = 8']:.1f} for LoRA rank 8, "
         f"{n['amp']['LoRA r = 64']:.1f} for rank 64, {n['amp']['full, top 8']:.1f} for full fine-tuning",
         "spectra": "Singular values on log axes for one value matrix of BERT and three updates to it. The pretrained "

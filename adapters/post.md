@@ -18,7 +18,7 @@ toc:
 <aside class="tldr" markdown="1">
 <p class="tldr-label">In short</p>
 
-Adapting a pretrained transformer to a task changes very little of it, and parameter-efficient fine-tuning trains only that little: the pretrained weights stay frozen, and a small set of added or selected parameters learns the task. On SST-2 with bert-base, LoRA and bottleneck adapters came within half a point of full fine-tuning; BitFit, Compacter and (IA)³, under a tenth of a percent each, lost one to two points. Every method cut the peak memory of full fine-tuning by a third to a half. LoRA works although the update of full fine-tuning is not low-rank: a rank-8 change turns out to be enough for the task.
+Adapting a pretrained transformer to a task changes very little of it, and parameter-efficient fine-tuning trains only that little: the pretrained weights stay frozen, and a small set of added or selected parameters learns the task. On SST-2 with bert-base, LoRA and bottleneck adapters came within about half a point of full fine-tuning; BitFit, Compacter and (IA)³, under a tenth of a percent each, lost one to two points. Every method cut the peak memory of full fine-tuning by a third to a half. LoRA works although the update of full fine-tuning is not low-rank: a rank-8 change turns out to be enough for the task.
 
 <div class="stats">
 <div class="stat"><span class="stat-value">0.27%</span><span class="stat-label">of bert-base's parameters trained by LoRA, half a point short of full fine-tuning</span></div>
@@ -27,9 +27,9 @@ Adapting a pretrained transformer to a task changes very little of it, and param
 </div>
 </aside>
 
-In 2020 Armen Aghajanyan, Luke Zettlemoyer and Sonal Gupta fine-tuned RoBERTa-Large, a model with 355 million parameters, by training about 200 numbers. They chose a random 200-dimensional subspace of the full parameter space, let the optimizer move only inside it, and reached 90% of what full fine-tuning gets on MRPC, a paraphrase task ([Aghajanyan et al., 2021](https://arxiv.org/abs/2012.13255)). Larger models needed even smaller subspaces. Two years later Tim Dettmers and colleagues fine-tuned a 65-billion-parameter model on a single 48 GB GPU, in 24 hours, and got a chatbot that GPT-4, acting as judge, rated at 99.3% of ChatGPT; the authors themselves warn that such benchmarks have wide error bars ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)).
+In 2020 Armen Aghajanyan, Luke Zettlemoyer and Sonal Gupta fine-tuned RoBERTa-Large, a model with 355 million parameters, by training about 200 numbers. They chose a random 200-dimensional subspace of the full parameter space, let the optimizer move only inside it, and reached 90% of what full fine-tuning gets on MRPC, a paraphrase task ([Aghajanyan et al., 2021](https://arxiv.org/abs/2012.13255)). Larger models needed even smaller subspaces. Almost two and a half years later Tim Dettmers and colleagues fine-tuned a 65-billion-parameter model on a single 48 GB GPU, in 24 hours, and got a chatbot that GPT-4, acting as judge, rated at 99.3% of ChatGPT; the authors themselves warn that such benchmarks have wide error bars ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)).
 
-Both results say the same thing: adapting a pretrained model to a task changes very little of it. (If the transformer itself needs a refresher, the course [Transformers: from scratch to production](/teaching/) builds one.) Most of what the model knows stays put, and the change that matters can be written down with a tiny number of parameters. *Parameter-efficient fine-tuning* (PEFT) is the family of methods built on that observation. This post goes through the main ones: what each adds to a transformer, written in a few lines of PyTorch, and how they compare when trained on the same task with the same budget.
+Both results say the same thing: adapting a pretrained model to a task changes very little of it. (If the transformer itself needs a refresher, the course [Transformers from scratch to production](/teaching/transformers-from-scratch/) builds one.) Most of what the model knows stays put, and the change that matters can be written down with a tiny number of parameters. *Parameter-efficient fine-tuning* (PEFT) is the family of methods built on that observation. This post goes through the main ones: what each adds to a transformer, written in a few lines of PyTorch, and how they compare when trained on the same task with the same budget.
 
 ## What full fine-tuning costs
 
@@ -43,7 +43,8 @@ Freeze the base model and train a few million parameters instead, and the gradie
 
 The second cost is storage. Every fully fine-tuned version is a complete copy of the model. A hundred tasks mean a hundred copies; with PEFT they mean one base model and a hundred small files, often a few megabytes each, that can be loaded, swapped and combined at will.
 
-## One idea, many places to put it
+## What the methods have in common
+{: id="one-idea-many-places-to-put-it"}
 
 Every method below follows the same recipe. Freeze the pretrained weights. Add, or select, a small set of parameters. Train only those, together with a task head if there is one. Junxian He and colleagues showed that most PEFT methods can be written as one operation on a hidden state ([He et al., 2022](https://arxiv.org/abs/2110.04366)):
 
@@ -56,7 +57,7 @@ where $h$ is some hidden representation inside the model and $\Delta h$ is a sma
 <div class="callout callout-key" markdown="1">
 <p class="callout-label">Key point</p>
 
-The methods differ in three choices: *where* $\Delta h$ is added, *what* it is computed from, and *how* the function that computes it is parameterized. Keep those three questions in mind; each section below answers them for one method.
+The methods differ in three choices: *where* $\Delta h$ is added, *what* it is computed from, and *how* the function that computes it is parameterized. Each section below answers the three questions for one method.
 </div>
 
 The survey by Vladislav Lialin and colleagues sorts the methods into families: those that add new parameters, those that select a subset of existing ones, and those that reparameterize the weight update ([Lialin et al., 2023](https://arxiv.org/abs/2303.15647)):
@@ -65,7 +66,7 @@ The survey by Vladislav Lialin and colleagues sorts the methods into families: t
 
 <p class="tfs-caption">Figure 2 of <a href="https://arxiv.org/abs/2303.15647">Lialin, Deshpande, Yao and Rumshisky, "Scaling Down to Scale Up: A Guide to Parameter-Efficient Fine-Tuning"</a> (version 2, 2024).</p>
 
-To compare the methods on equal terms, I wrote each of them in plain PyTorch, as small modules attached to a pretrained `bert-base-uncased`, and trained all of them on the same task: SST-2, deciding whether a sentence from a film review is positive or negative ([Socher et al., 2013](https://aclanthology.org/D13-1170/)). Every run uses the same 10,000 training sentences, three epochs, a learning rate chosen per method from its paper's range, and three random seeds; every method also trains the classification head on top of BERT, about 592 thousand parameters. The code is the code you will see below, and it ran on a Kaggle T4 ([experiment.py](https://github.com/xmarva/transformers-from-scratch/blob/main/articles/adapters/experiment.py)).
+To compare the methods on equal terms, I wrote each of them in plain PyTorch, as small modules attached to a pretrained `bert-base-uncased`, and trained all of them on the same task: SST-2, deciding whether a sentence from a film review is positive or negative ([Socher et al., 2013](https://aclanthology.org/D13-1170/)). Every run uses the same 10,000 training sentences, three epochs, a learning rate chosen per method from its paper's range, and three random seeds; every method also trains the classification head on top of BERT, about 592 thousand parameters. The code is the code you will see below, and it ran on a Kaggle T4 ([experiment.py](https://github.com/mlsamurai/articles/tree/main/adapters/experiment.py)).
 
 ## Adapters
 
@@ -81,7 +82,7 @@ with $W_{\text{down}}$ of shape $b \times d$ and $W_{\text{up}}$ of shape $d \ti
 
 [[bottleneck]]
 
-Two details decide whether this works. The first is the skip connection: the adapter computes a *correction* to $h$, not a replacement for it. The second is the initialization. If $W_{\text{up}}$ starts at zero, the adapter's output is exactly $h$, so at the first step of training the model computes exactly what the pretrained model computed, and the optimizer starts from there. Houlsby et al. initialize near the identity for this reason, and warn that "if the initialization deviates too far from the identity function, the model may fail to train." Start from random weights instead, and every layer's output is distorted before training even begins.
+Two details decide whether this works. The first is the skip connection: the adapter only computes a *correction* to $h$. The second is the initialization. If $W_{\text{up}}$ starts at zero, the adapter's output is exactly $h$, so at the first step of training the model computes exactly what the pretrained model computed, and the optimizer starts from there. Houlsby et al. initialize near the identity for this reason, and warn that "if the initialization deviates too far from the identity function, the model may fail to train." Start from random weights instead, and every layer's output is distorted before training even begins.
 
 ```python
 class Adapter(nn.Module):
@@ -213,7 +214,8 @@ The update is far from random. Its top 8 directions hold a median of 37% of it, 
 
 QLoRA keeps LoRA's adapters in 16 bits but stores the frozen base model in 4 bits ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)). The base weights are only read, never updated, so the quantization error enters the forward pass but not the optimizer. Three ideas make it work: *NF4*, a 4-bit format whose levels are placed at the quantiles of a normal distribution, which suits trained weights; *double quantization*, which quantizes the scaling constants as well and saves about 0.37 bits per parameter; and *paged optimizers*, which use NVIDIA's unified memory to move optimizer state to the CPU when a spike would otherwise run the GPU out of memory. The paper also found that "LoRA on all linear transformer block layers are required to match full finetuning performance", while the rank $r$ mattered little.
 
-## (IA)³: rescaling instead of adding
+## (IA)³ rescales activations
+{: id="ia-rescaling-instead-of-adding"}
 
 The smallest addition that can still change a model's behaviour is a multiplication. (IA)³, "Infused Adapter by Inhibiting and Amplifying Inner Activations", learns three vectors per layer and multiplies, element by element, the keys, the values and the hidden activations of the feed-forward block ([Liu et al., 2022](https://arxiv.org/abs/2205.05638)):
 
@@ -247,7 +249,8 @@ def add_ia3(model):
 
 In bert-base that is $768 + 768 + 3072 = 4{,}608$ numbers per layer, 55,296 in all, about 0.05% of the model. Like LoRA, the vectors can be folded into the weights after training, since $l \odot (W x) = (l \odot W) x$.
 
-## BitFit: train the biases
+## BitFit trains only the biases
+{: id="bitfit-train-the-biases"}
 
 BitFit adds nothing. It trains a subset of what is already there: the bias vectors of every linear layer and layer norm ([Ben Zaken et al., 2022](https://arxiv.org/abs/2106.10199)). A bias shifts a layer's output by the same vector for every token, so BitFit can move representations but cannot change how a layer mixes its inputs.
 
@@ -338,7 +341,8 @@ A custom attention function also needs a rule for building the padding mask, reg
 
 Li and Liang trained the prefix through a small MLP rather than directly, because optimizing the raw vectors was unstable; after training the MLP is thrown away and only the prefix kept.
 
-## Compacter: adapters built from Kronecker products
+## Compacter builds adapters from Kronecker products
+{: id="compacter-adapters-built-from-kronecker-products"}
 
 Compacter shrinks the adapter's two matrices further ([Karimi Mahabadi et al., 2021](https://arxiv.org/abs/2106.04647)). It builds each of them as a sum of *Kronecker products*. The Kronecker product $A \otimes B$ of an $m \times n$ matrix and a $p \times q$ one is an $mp \times nq$ matrix made of blocks: block $(i, j)$ is $B$ multiplied by the entry $a_{ij}$.
 
@@ -375,7 +379,8 @@ class PHMLinear(nn.Module):
 
 The adapter itself is unchanged; only its two `nn.Linear` layers become `PHMLinear`, with the up-projection's $s_i$ starting at zero so that, once again, the adapter starts as the identity.
 
-## The same task, ten ways
+## Ten methods on the same task
+{: id="the-same-task-ten-ways"}
 
 Here is how the methods compare on SST-2, against the number of parameters each trains besides the classification head:
 
@@ -394,13 +399,13 @@ Here is how the methods compare on SST-2, against the number of parameters each 
 | task head only | none | 85.9 (84.7–86.7) | 22 s | 0.53 GiB |
 | prompt tuning | 15,360 (0.01%) | 85.5 (84.7–86.0) | 60 s | 1.35 GiB |
 
-<p class="takeaway" markdown="1">Three methods come within half a point of full fine-tuning: LoRA with 0.27% of the model's parameters, and adapters in both arrangements with 1 to 2%.</p>
+<p class="takeaway" markdown="1">Three methods come within about half a point of full fine-tuning: LoRA with 0.27% of the model's parameters, and adapters in both arrangements with 1 to 2%.</p>
 
 BitFit, Compacter and (IA)³, each with less than a tenth of a percent, lose about one to two points. Prefix tuning loses three. Prompt tuning learned nothing that the task head alone did not, as Lester et al.'s results predict for a model this small.
 
 The memory column shows a smaller saving than the chart at the top of this post, because bert-base is small: at 110 million parameters the activations of a batch take about as much memory as the optimizer state, and the activations remain. Still, every method cut the peak memory of full fine-tuning by a third to a half, and most of them halved the time. Compacter is the exception in time: it rebuilds its matrices from Kronecker products at every step, which the other methods do not have to do.
 
-A caution about reading too much into the ranking. This is one model, one task and three seeds, with learning rates taken from the papers rather than tuned for each method, and the ranges of the top four overlap. What the table shows reliably is the shape of the trade-off, not a winner.
+Don't read too much into the ranking. This is one model, one task and three seeds, with learning rates taken from the papers rather than tuned for each method, and the ranges of the top four almost all overlap. What the table shows reliably is the shape of the trade-off.
 
 ## In practice
 
@@ -434,11 +439,13 @@ model.train_adapter("sst2")  # freezes everything but the adapter and the head
 model.save_adapter("./sst2_adapter", "sst2")
 ```
 
-A few things are worth knowing before you start:
+A few things are worth knowing before you start.
 
-- *Where to put LoRA.* The original paper adapted the query and value projections. QLoRA found that adapting every linear layer of the blocks is what closes the gap with full fine-tuning, and `peft` accepts `target_modules="all-linear"` for that.
-- *What LoRA does not learn.* Dan Biderman and colleagues compared LoRA with full fine-tuning of Llama-2-7B on code and mathematics: in the usual low-rank settings LoRA learned less of the new domain and forgot less of the old one, and full fine-tuning made weight changes of "a rank that is 10-100× greater than typical LoRA configurations" ([Biderman et al., 2024](https://arxiv.org/abs/2405.09673)). For instruction tuning on a narrow task the trade is usually welcome; for teaching a model a new field through continued pre-training, it may not be.
-- *Many adapters, one model.* Because adapters are small and the base is shared, one server can hold many of them at once and apply a different one to each request. S-LoRA serves thousands of LoRA adapters on a single GPU ([Sheng et al., 2023](https://arxiv.org/abs/2311.03285)), and [vLLM](https://docs.vllm.ai/en/latest/features/lora.html) applies adapters per request.
+*Where to put LoRA.* The original paper adapted the query and value projections. QLoRA found that adapting every linear layer of the blocks is what closes the gap with full fine-tuning, and `peft` accepts `target_modules="all-linear"` for that.
+
+*What LoRA does not learn.* Dan Biderman and colleagues compared LoRA with full fine-tuning of Llama-2-7B on code and mathematics: in the usual low-rank settings LoRA learned less of the new domain and forgot less of the old one, and full fine-tuning made weight changes of "a rank that is 10-100× greater than typical LoRA configurations" ([Biderman et al., 2024](https://arxiv.org/abs/2405.09673)). For instruction tuning on a narrow task the trade is usually welcome; for teaching a model a new field through continued pre-training, it may not be.
+
+*Many adapters, one model.* Because adapters are small and the base is shared, one server can hold many of them at once and apply a different one to each request. S-LoRA serves thousands of LoRA adapters on a single GPU ([Sheng et al., 2023](https://arxiv.org/abs/2311.03285)), and [vLLM](https://docs.vllm.ai/en/latest/features/lora.html) applies adapters per request.
 
 ## References
 
@@ -460,6 +467,6 @@ A few things are worth knowing before you start:
 - Biderman, D., et al. (2024). [LoRA learns less and forgets less](https://arxiv.org/abs/2405.09673). *TMLR*.
 - Libraries: [Hugging Face peft](https://huggingface.co/docs/peft), [AdapterHub adapters](https://docs.adapterhub.ml), [vLLM LoRA adapters](https://docs.vllm.ai/en/latest/features/lora.html).
 
-The experiment, with every method above, and the figures: [articles/adapters](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/adapters).
+The experiment, with every method above, and the figures: [articles/adapters](https://github.com/mlsamurai/articles/tree/main/adapters).
 
 {% endraw %}

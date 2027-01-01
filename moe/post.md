@@ -61,7 +61,7 @@ A mixture-of-experts layer replaces the one feed-forward network with $E$ smalle
 
 $$p = \mathrm{softmax}(W_r\, x), \qquad \mathcal{T} = \text{the } k \text{ largest of } p_1, \dots, p_E, \qquad y = \sum_{i \in \mathcal{T}} \frac{p_i}{\sum_{j \in \mathcal{T}} p_j}\, E_i(x).$$
 
-Term by term: $W_r$ is an $E \times d$ matrix, so the router is a single linear layer, tiny next to the experts. $p_i$ is how much the router trusts expert $i$ with this token. $\mathcal{T}$ is the set of the $k$ chosen experts; the others are not computed at all, which is the whole point. The weights are the chosen probabilities divided by their sum, so they add up to one, and each $E_i$ is an ordinary SwiGLU network, only narrower than the dense one.
+Term by term: $W_r$ is an $E \times d$ matrix, so the router is a single linear layer, tiny next to the experts. $p_i$ is how much the router trusts expert $i$ with this token. $\mathcal{T}$ is the set of the $k$ chosen experts; the others are not computed at all, and that is where the saving comes from. The weights are the chosen probabilities divided by their sum, so they add up to one, and each $E_i$ is an ordinary SwiGLU network, only narrower than the dense one.
 
 [[moe-layer]]
 
@@ -69,7 +69,7 @@ The models trained below have experts of width 384 and send every token to 2 of 
 
 [[router]]
 
-The router hesitates over this token. Experts 5 and 6 get 0.36 and 0.32 of the probability, and the other six share the remaining third, expert 4 most of it with 0.10. The two largest probabilities are kept and divided by their sum, 0.68, which turns them into weights 0.53 and 0.47, so the token's output is roughly half of what expert 5 computes and half of what expert 6 computes. Experts 1, 2, 3, 4, 7 and 8 never see the token at all.
+The router hesitates over this token. Experts 5 and 6 get 0.36 and 0.32 of the probability, and the other six share the remaining third, led by expert 4 with 0.10. The two largest probabilities are kept and divided by their sum, 0.68, which turns them into weights 0.53 and 0.47, so the token's output is roughly half of what expert 5 computes and half of what expert 6 computes. Experts 1, 2, 3, 4, 7 and 8 never see the token at all.
 
 The router learns with the rest of the model. Its gradient comes through the weights $p_i / \sum_j p_j$: if expert 3's output would have lowered the loss more than expert 7's, the gradient raises $p_3$ relative to $p_7$, and the next similar token is more likely to go to expert 3. Nothing tells the router what an expert should be good at. Specialisation, if any, appears because sending similar tokens to the same expert makes that expert better at them.
 
@@ -99,7 +99,7 @@ My version pads every expert's queue to the length of the longest, rounded up to
 
 ## Same compute, more parameters
 
-What does a mixture buy? To see it on a small scale, I trained four models on a corpus of three kinds of text: English Wikipedia, Russian Wikipedia and the Python standard library, 8 million tokens of each, with a tokenizer of 8,192 tokens trained on the same mix ([code](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/moe)). All four have 6 layers of width 256 with 4 attention heads, rotary positions and RMSNorm, and differ only in the feed-forward layers.
+What does a mixture buy? To see it on a small scale, I trained four models on a corpus of three kinds of text: English Wikipedia, Russian Wikipedia and the Python standard library, 8 million tokens of each, with a tokenizer of 8,192 tokens trained on the same mix ([code](https://github.com/mlsamurai/articles/tree/main/moe)). All four have 6 layers of width 256 with 4 attention heads, rotary positions and RMSNorm, and differ only in the feed-forward layers.
 
 The dense model has SwiGLU networks of width 768 and 7.2 million parameters in all. The mixture with 8 experts sends every token to 2 experts of width 384: it does the same work per token as the dense model, with 7.2 million active parameters, but holds 17.8 million. The mixture with 32 experts cuts the same budget finer, 8 of 32 experts of width 96. The fourth model is dense with networks of width 3,072: as many parameters as the mixtures, every one of them used for every token, at about two and a half times the compute.
 
@@ -107,7 +107,7 @@ Each model trained three times, with different seeds, for 3,000 steps of 32 sequ
 
 [[loss]]
 
-At the same compute per token, the mixture with 8 experts ends with a validation loss of 2.985 on average over the three seeds, against 3.062 for the dense model. The three seeds of the dense model end within 0.024 of each other and those of the mixture within 0.008, so a gap of 0.077 is not noise, and the mixture is better on each kind of text: by 0.08 on English, 0.10 on Russian and 0.06 on Python. The dense model with networks four times wider, as many parameters as the mixture and all of them working on every token, reaches 2.948, and until about step 1,750 the mixtures are even ahead of it.
+At the same compute per token, the mixture with 8 experts ends with a validation loss of 2.985 on average over the three seeds, against 3.062 for the dense model. The three seeds of the dense model end within 0.024 of each other and those of the mixture within 0.008, so a gap of 0.077 is not noise, and the mixture is better on each kind of text: by 0.08 on English, 0.10 on Russian and 0.06 on Python. The dense model with networks four times wider, as many parameters as the mixture and all of them working on every token, reaches 2.948, and for a stretch, roughly between steps 1,000 and 1,750, the mixtures are even ahead of it.
 
 <p class="takeaway" markdown="1">The mixture with 8 experts gets two thirds of the way from the small dense model to the large one while computing as much as the small one.</p>
 
@@ -215,7 +215,7 @@ The shared expert did not convince everyone. DeepSeek, Moonshot, Zhipu and the n
 
 The first cost of a mixture is memory. Every expert has to be at hand, because any token may need any of them, so DeepSeek-V3 needs room for all 671 billion parameters, about 671 GB at one byte per parameter in FP8, more than the 640 GB of a server with eight 80 GB GPUs. OpenAI made gpt-oss-120b fit on one GPU by storing the experts, which hold "90+% of the total parameter count", in a 4-bit format, MXFP4: "quantizing these to MXFP4 enables the larger model to fit on a single 80GB GPU" ([OpenAI, 2025](https://arxiv.org/abs/2508.10925)).
 
-A model with all its experts in memory reads only a few of them for each token. At a batch of one, the case of a chatbot on a laptop, a decoding step reads the attention weights and $k$ experts per layer and nothing else. Decoding is limited by how fast weights come from memory, not by arithmetic, so the step costs about as much as in a dense model of the active size. This is why models like Qwen3-30B-A3B are popular on laptops: they need the memory of a 30-billion-parameter model but read only about 3 billion parameters per token. llama.cpp even has options to keep the experts in the computer's main memory while the rest of the model sits on the GPU, `--cpu-moe` for all of them and `--n-cpu-moe N` for the first N layers ([llama.cpp, 2025](https://github.com/ggml-org/llama.cpp/pull/15077)); the GPU then holds what every token needs, and each token reads only its few experts from the slower memory.
+A model with all its experts in memory reads only a few of them for each token. At a batch of one, the case of a chatbot on a laptop, a decoding step reads the attention weights and $k$ experts per layer and nothing else. Decoding is limited by how fast weights come from memory, so the step costs about as much as in a dense model of the active size. This is why models like Qwen3-30B-A3B are popular on laptops: they need the memory of a 30-billion-parameter model but read only about 3 billion parameters per token. llama.cpp even has options to keep the experts in the computer's main memory while the rest of the model sits on the GPU, `--cpu-moe` for all of them and `--n-cpu-moe N` for the first N layers ([llama.cpp, 2025](https://github.com/ggml-org/llama.cpp/pull/15077)); the GPU then holds what every token needs, and each token reads only its few experts from the slower memory.
 
 A server decodes many conversations at once, and every conversation's token picks its own experts. If the router spreads tokens evenly, a given expert is skipped by one token with probability $1 - k/E$, and by all $B$ tokens of a batch with probability $(1 - k/E)^B$. The expected share of experts a decoding step has to read is therefore
 

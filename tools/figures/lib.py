@@ -9,8 +9,13 @@ the canvas and text labels that overlap each other.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from html import escape
+from pathlib import Path
+
+from PIL import ImageFont
 
 from tfs.viz.palette import palette
 
@@ -106,6 +111,60 @@ class Text:
     upright: bool = False  # turned 90° to read bottom to top, its end at (x, y): labels under a grid's columns
 
 
+FORMULA_PIECE = re.compile(r"([_^])\{([^}]*)\}|([_^])(.)|([^_^]+)")
+FONT_FILE = Path(__file__).resolve().parents[2] / "src" / "tfs" / "viz" / "fonts" / "IBMPlexSans-Regular.ttf"
+
+
+@lru_cache
+def _font(size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT_FILE), size)
+
+
+@dataclass
+class Formula:
+    """A line of mathematics with subscripts and superscripts: "M_t = μ M_{t−1} + G_t", "x^2"."""
+
+    x: float
+    y: float
+    s: str
+    size: int = 20
+    role: str | None = None  # a concept color; the ink of the theme by default
+    anchor: str = "start"
+
+    def pieces(self) -> list[tuple[str, int, float, float]]:
+        """(text, font size, distance from the left edge, shift down from the baseline) of every run of characters.
+        A subscript right after a superscript stands under it, as in S^h_{max}."""
+        small = round(self.size * 0.66)
+        out, x, stack = [], 0.0, None  # stack: where a pair of indices starts, while it can still get its second one
+        for mark, group, mark1, letter, plain in FORMULA_PIECE.findall(self.s):
+            if plain:
+                out.append((plain, self.size, x, 0.0))
+                x, stack = x + _font(self.size).getlength(plain), None
+                continue
+            down = self.size * (0.24 if (mark or mark1) == "_" else -0.42)
+            start = x if stack is None else stack
+            out.append((group or letter, small, start, down))
+            stack = x if stack is None else None
+            x = max(x, start + _font(small).getlength(group or letter))
+        return out
+
+    def width(self) -> float:
+        return max(x + _font(size).getlength(text) for text, size, x, _ in self.pieces())
+
+    def bbox(self) -> tuple[float, float, float, float]:
+        w = self.width()
+        x0 = {"start": self.x, "middle": self.x - w / 2, "end": self.x - w}[self.anchor]
+        return x0, self.y - self.size * 0.8, x0 + w, self.y + self.size * 0.3
+
+    def svg(self, color: str) -> str:
+        left = self.bbox()[0]
+        parts = []
+        for text, size, x, down in self.pieces():
+            parts.append(f'<text x="{left + x:.1f}" y="{self.y + down:.1f}" font-family="{SANS}" font-size="{size}" '
+                         f'fill="{color}" xml:space="preserve">{escape(text)}</text>')
+        return "".join(parts)
+
+
 @dataclass
 class Figure:
     w: int
@@ -150,8 +209,15 @@ class Figure:
             raise ValueError("upright text is anchored at its end")
         self.els.append(Text(x, y, s, kind, role, anchor, upright))
 
+    def formula(self, x, y, s, size=20, role=None, anchor="start") -> float:
+        """Returns the right edge, so that a label can follow the formula."""
+        self.els.append(Formula(x, y, s, size, role, anchor))
+        return self.els[-1].bbox()[2]
+
     # ---- checking ----
-    def _text_bbox(self, t: Text) -> tuple[float, float, float, float]:
+    def _text_bbox(self, t: Text | Formula) -> tuple[float, float, float, float]:
+        if isinstance(t, Formula):
+            return t.bbox()
         size, _, family, _ = TEXT_KINDS[t.kind]
         width = len(t.s) * size * (MONO_ADVANCE if family == MONO else SANS_ADVANCE)
         if t.upright:  # the text runs down from (x, y), glyphs to the left of x
@@ -171,7 +237,7 @@ class Figure:
                 x0, y0, x1, y1 = self._text_bbox(e)
             if x0 < margin or y0 < margin or x1 > self.w - margin or y1 > self.h - margin:
                 out.append(f"outside canvas: {e}")
-        texts = [e for e in self.els if isinstance(e, Text)]
+        texts = [e for e in self.els if isinstance(e, (Text, Formula))]
         boxes = [e for e in self.els if isinstance(e, Box)]
         for b in boxes:  # exact for monospace; for Sans, lowercase labels run narrower than the average advance
             if b.label:
@@ -248,6 +314,8 @@ class Figure:
                     f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="{e.width}"{dash} '
                     'stroke-linecap="round" stroke-linejoin="round"/>'
                 )
+            elif isinstance(e, Formula):
+                parts.append(e.svg(c[ROLES[e.role][2]] if e.role else c["ink"]))
             else:
                 size, weight, family, key = TEXT_KINDS[e.kind]
                 color = c[key] if key else c[ROLES[e.role or "neutral"][0]]

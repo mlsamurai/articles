@@ -231,8 +231,9 @@ def tokens() -> Figure:
         + "; ".join(f"layer {layer + 1}: " + ", ".join(f"{own(kind, layer)} of {counts[kind]} {KINDS[kind]}"
                                                        for kind in snippets) for layer in TOKEN_LAYERS)
         + ". In the first layer the Russian expert takes mostly the Cyrillic pieces of names, the English one short "
-        "words, and a third expert Python's symbols and newlines; in the last, almost every token goes to an expert of "
-        "its language",
+        "words, and a third expert Python's symbols and newlines; in the last, "
+        f"{sum(own(kind, TOKEN_LAYERS[-1]) for kind in snippets)} of the {sum(counts[kind] for kind in snippets)} "
+        "tokens go to an expert of their own kind",
     )
     fig.text(14, 28, "The first expert of every token, in the first layer and the last", kind="title")
     fig.text(14, 50, f"colour: the kind of text that makes up ≥{LEANING:.0%} of the expert's tokens; grey: none does",
@@ -796,7 +797,7 @@ def chart_alts():
     finals = {name: run(name)["validation"][-1] for name in LOSS_STYLE}
     alts["loss"] = (
         f"Validation loss during {runs()[0]['steps']:,} training steps, mean over English, Russian and Python, and "
-        "the final loss on each: "
+        "the first seed's final loss on each: "
         + "; ".join(f"{name} {mean_validation(v):.3f} (" + ", ".join(f"{KINDS[k]} {v[k]:.2f}" for k in KINDS) + ")"
                     for name, v in finals.items())
     )

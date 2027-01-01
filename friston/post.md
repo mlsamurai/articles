@@ -45,14 +45,16 @@ Start with a definition. If a creature's model of the world assigns probability 
 
 $$\Im(o) = -\ln p(o).$$
 
-An observation the model expects, with probability near 1, has surprisal near 0; an improbable one has large surprisal. Surprisal is a property of the observation relative to a model, not a feeling. A fish's model of its world assigns high probability to being wet, so being on dry land is highly surprising, in this technical sense and in every other.
+An observation the model expects, with probability near 1, has surprisal near 0; an improbable one has large surprisal. Surprisal is a property of the observation relative to a model, and nobody has to feel anything.
+
+A fish's model of its world assigns high probability to being wet, so being on dry land is highly surprising, in this technical sense and in every other.
 
 Friston's argument for why living things should keep surprisal low runs as follows. Anything that stays the kind of thing it is spends its time in a limited set of states. The probability distribution over its states is therefore concentrated, which means it has low entropy. Entropy is average surprisal, and if the system is *ergodic*, if averaging over time gives the same answer as averaging over all the states it could be in, then keeping surprisal low moment to moment keeps entropy low over a lifetime ([Friston, 2012](https://doi.org/10.3390/e14112100)). "Biological agents must therefore minimize the long-term average of surprise to ensure that their sensory entropy remains low" ([Friston, 2010](https://doi.org/10.1038/nrn2787)).
 
 <div class="callout callout-warn" markdown="1">
 <p class="callout-label">Two traps</p>
 
-This entropy is the Shannon entropy of a probability distribution, not the entropy of thermodynamics; living things don't violate the second law, they keep their own states ordered while exporting disorder to their surroundings. And ergodicity is an assumption, not a fact about organisms, which do grow, age and die.
+This entropy is the Shannon entropy of a probability distribution. It is easy to confuse with the entropy of thermodynamics; living things don't violate the second law, they keep their own states ordered while exporting disorder to their surroundings. And ergodicity is only an assumption about organisms, which do grow, age and die.
 </div>
 
 ## Variational free energy and the ELBO
@@ -95,7 +97,7 @@ The formula has the same shape as the Helmholtz free energy of statistical physi
 
 ## Predictive coding and precision
 
-Free energy says what perception optimises, not how a brain could do it. To get a mechanism, Friston assumes that the generative model is Gaussian: an observation is a prediction from the hidden cause plus noise, and the cause has a bell-shaped prior. Then free energy turns, up to constants, into a sum of squared *prediction errors*, each weighted by its *precision*, the inverse of its variance ([Bogacz, 2017](https://doi.org/10.1016/j.jmp.2015.11.003)):
+Free energy says what perception optimises and leaves open how a brain could do it. To get a mechanism, Friston assumes that the generative model is Gaussian: an observation is a prediction from the hidden cause plus noise, and the cause has a bell-shaped prior. Then free energy turns, up to constants, into a sum of squared *prediction errors*, each weighted by its *precision*, the inverse of its variance ([Bogacz, 2017](https://doi.org/10.1016/j.jmp.2015.11.003)):
 
 $$\begin{aligned} F(\mu) &\approx \tfrac12\,\Pi_o\,\big(o - g(\mu)\big)^2 \\ &\quad {}+ \tfrac12\,\Pi_x\,\big(\mu - \eta\big)^2 + \text{const}. \end{aligned}$$
 
@@ -105,12 +107,12 @@ Rafal Bogacz's tutorial makes this concrete with a creature that has one light r
 
 [[bogacz]]
 
-The left panel is the exact answer, computed by Bayes' rule on a grid. The right panel is the creature's guess following the gradient of free energy from its prior expectation, computed here exactly as in Bogacz's exercises. It settles near 1.57, at the peak of the exact posterior. Bogacz's text: "it rapidly converges to the value of ϕ≈1.6, which is also the value that maximizes the exact posterior probability." The guess finds the most probable size, not the average one, which is about 1.48 for this lopsided posterior; a single number cannot carry uncertainty, which is one of the approximations the scheme pays for its simplicity.
+The left panel is the exact answer, computed by Bayes' rule on a grid. The right panel is the creature's guess following the gradient of free energy from its prior expectation, computed here exactly as in Bogacz's exercises. It settles near 1.57, at the peak of the exact posterior. Bogacz's text: "it rapidly converges to the value of ϕ≈1.6, which is also the value that maximizes the exact posterior probability." The guess finds the most probable size. The average one is about 1.48, because this posterior is lopsided; a single number cannot carry uncertainty, which is one of the approximations the scheme pays for its simplicity.
 
 <details class="method" markdown="1">
 <summary>How the charts in this post are computed</summary>
 
-They come from the formulas above, not from the papers' figures. For the bound, the joint probability of Bogacz's example, a normal prior on the size with mean 3 and variance 1 times a normal likelihood of the light with mean $$v^2$$ and variance 1, is evaluated on a fine grid of sizes. Surprisal is minus the log of its integral, and free energy is the integral of $$q(v)\,[\ln q(v) - \ln p(u, v)]$$ for each Gaussian belief $$q$$.
+They are computed from the formulas above. For the bound, the joint probability of Bogacz's example, a normal prior on the size with mean 3 and variance 1 times a normal likelihood of the light with mean $$v^2$$ and variance 1, is evaluated on a fine grid of sizes. Surprisal is minus the log of its integral, and free energy is the integral of $$q(v)\,[\ln q(v) - \ln p(u, v)]$$ for each Gaussian belief $$q$$.
 
 The guess follows Bogacz's second exercise: small Euler steps along the gradient of $$\ln p(v) + \ln p(u \mid v)$$, starting at the prior mean. The thinner line is his third exercise, where the same descent runs through two prediction-error units, one for the prior and one for the senses. The risk and ambiguity bars further down use the two-state examples of Smith, Friston and Whyte's tutorial, combined by the formula for $$G$$.
 </details>
@@ -121,7 +123,7 @@ Put many such units in a hierarchy and you get *predictive coding*. Each level s
 
 Precision is the most interesting knob in the scheme. It sets how loudly each error is heard. Turn up the precision of the senses and the guess follows the data; turn up the precision of the prior and the guess follows expectations. In Friston's account attention *is* precision: attending to something means trusting its prediction errors more.
 
-<p class="takeaway" markdown="1">With Gaussian assumptions, minimising free energy is gradient descent on prediction errors weighted by precision. It finds the most probable cause, not a full posterior.</p>
+<p class="takeaway" markdown="1">With Gaussian assumptions, minimising free energy is gradient descent on prediction errors weighted by precision. It finds the most probable cause and leaves out the rest of the posterior.</p>
 
 ## Active inference and expected free energy
 
@@ -141,7 +143,7 @@ It also answers the oldest objection to the principle, the *dark room problem*. 
 
 ## Markov blankets
 
-The principle's most ambitious version starts from physics, not brains. It asks: what does it take for anything to exist as something separate from its surroundings?
+The principle's most ambitious version starts from physics and asks: what does it take for anything to exist as something separate from its surroundings?
 
 In probability, a *Markov blanket* of a variable is a set of other variables that, once known, makes everything else irrelevant to it. In a Bayesian network it is the variable's parents, children and its children's other parents, a notion due to Judea Pearl. Friston carries it into dynamics: a thing is a set of *internal* states separated from *external* states by a blanket of *sensory* states, which the outside affects and the inside doesn't, and *active* states, which the inside affects and the outside doesn't ([Friston, 2013](https://doi.org/10.1098/rsif.2013.0475)). A cell's membrane is the obvious example; a candle flame, Friston notes, isn't one, because its molecules are swept away almost instantly.
 
@@ -157,7 +159,9 @@ The principle itself makes no prediction that could fail; we'll come back to tha
 
 *Neurons in a dish.* The most direct test of the principle itself came in 2023. Isomura, Friston and colleagues grew rat cortical neurons on a grid of 64 electrodes and stimulated them with mixtures of two hidden signals. The networks learned to separate the sources, and a model derived from free-energy minimisation, set up from the first 10 training sessions alone, predicted how the networks' connections would change over the next 90 with an error under 4% ([Isomura et al., 2023](https://doi.org/10.1038/s41467-023-40141-z)). The authors are careful about what that shows: the principle "is sometimes considered to be experimentally irrefutable", so they framed this as a test of predictive power, and "showing the existence of such a mapping alone is insufficient as an empirical validation."
 
-*Pong.* A year earlier, the company Cortical Labs and Friston's group taught neurons in a dish to play the video game Pong. Missing the ball triggered unpredictable stimulation; the cultures learned to rally longer within five minutes, which the authors explained as acting to avoid unpredictable input ([Kagan et al., 2022](https://doi.org/10.1016/j.neuron.2022.09.001)). The paper's title said the neurons "exhibit sentience", in the minimal sense of being "responsive to sensory impressions", and thirty neuroscientists wrote to the journal to object ([Balci et al., 2023](https://doi.org/10.1016/j.neuron.2023.02.009)). A detail matters more than the word: cultures that got no stimulation at all after a miss also learned, less well, which weakens the reading that unpredictability was what taught them.
+*Pong.* A year earlier, the company Cortical Labs and Friston's group taught neurons in a dish to play the video game Pong. Missing the ball triggered unpredictable stimulation; the cultures learned to rally longer within five minutes, which the authors explained as acting to avoid unpredictable input ([Kagan et al., 2022](https://doi.org/10.1016/j.neuron.2022.09.001)). The paper's title said the neurons "exhibit sentience", in the minimal sense of being "responsive to sensory impressions", and thirty neuroscientists wrote to the journal to object ([Balci et al., 2023](https://doi.org/10.1016/j.neuron.2023.02.009)).
+
+A detail matters more than the word. Rallies grew significantly longer only in the cultures that got the unpredictable stimulation, but those that got no stimulation at all after a miss also ended the session ahead of cultures that were told nothing about the game, by a smaller margin. That weakens the reading that unpredictability was what taught them.
 
 *Psychiatry.* The idea that some symptoms reflect aberrant precision, trusting the senses too little or too much relative to expectations, has been applied to psychosis ([Adams et al., 2013](https://doi.org/10.3389/fpsyt.2013.00047)) and autism ([Lawson et al., 2014](https://doi.org/10.3389/fnhum.2014.00302)). Adults with autism were found to be "less surprised than neurotypical adults when their expectations are violated" in a volatile task ([Lawson et al., 2017](https://doi.org/10.1038/nn.4615)). For psychosis the direction is disputed: "some studies implicate weakened prior beliefs in psychosis, and others find stronger priors" ([Sterzer et al., 2018](https://doi.org/10.1016/j.biopsych.2018.05.015)).
 
@@ -173,7 +177,7 @@ The principle itself makes no prediction that could fail; we'll come back to tha
 
 *The physics holds only in special cases.* Aguilera, Millidge, Tschantz and Buckley checked the 2019 derivations on the simplest systems where they can be checked, linear stochastic ones, and found the required conditions "are only valid for a very narrow space of parameters"; a central step, equating the dynamics of average states with the average of the dynamics, "does not hold in general even for linear stochastic systems" ([Aguilera et al., 2022](https://doi.org/10.1016/j.plrev.2021.11.001)). Biehl, Pollock and Kanai showed by counterexample that the original "free energy lemma, when taken at face value, is wrong", while noting that this doesn't settle whether the general idea is worth pursuing ([Biehl et al., 2021](https://doi.org/10.3390/e23030293)).
 
-*Curiosity is put in, not derived.* Millidge, Tschantz and Buckley showed that the natural extension of free energy into the future discourages exploration rather than encouraging it: "exploration does not directly follow from free energy minimization into the future" ([Millidge et al., 2021](https://doi.org/10.1162/neco_a_01354)). Expected free energy is a choice, not a consequence.
+*Curiosity is put in by hand.* Millidge, Tschantz and Buckley showed that the natural extension of free energy into the future discourages exploration rather than encouraging it: "exploration does not directly follow from free energy minimization into the future" ([Millidge et al., 2021](https://doi.org/10.1162/neco_a_01354)). Expected free energy is a separate choice.
 
 *In AI, it hasn't yet won anything.* Comparisons of active-inference agents with reinforcement learning are mostly on small problems, and one careful study found that among deep active-inference models, "the models able to solve the dSprites environment are the ones that maximize rewards" ([Champion et al., 2024](https://doi.org/10.1162/neco_a_01697)). The machine-learning connection runs the other way: predictive coding networks, it turns out, can approximate backpropagation, "converges asymptotically (and in practice, rapidly) to exact backprop gradients on arbitrary computation graphs" ([Millidge et al., 2022](https://doi.org/10.1162/neco_a_01497)).
 
@@ -189,6 +193,6 @@ At the top are the grand claims: that every living thing, by virtue of existing,
 
 If you take one thing from it, take the middle layer: the brain as a machine that predicts, weighs its errors by how much it trusts them, and acts to make its predictions come true. Unlike the principle, that picture makes predictions an experiment can refute.
 
-The calculations and the figures as code: [articles/friston](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/friston).
+The calculations and the figures as code: [articles/friston](https://github.com/mlsamurai/articles/tree/main/friston).
 
 {% endraw %}

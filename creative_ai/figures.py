@@ -109,11 +109,11 @@ def chart_olo(theme):
     ax.plot([0], [0], "D", color=c["dec"], markersize=9, zorder=4)
     ax.annotate("only M cones signal:\nwhere olo sits", (0, 0), xytext=(0.06, 0.32), fontsize=10, color=c["dec_ink"],
                 arrowprops={"arrowstyle": "-", "color": c["dec"], "lw": 1})
-    ax.text(0.86, 0.6, "every colour a light\ncan make", fontsize=10, color=c["att_ink"], ha="center")
+    ax.text(0.86, 0.6, "every colour ordinary\nlight can make", fontsize=10, color=c["att_ink"], ha="center")
     ax.set_xlim(-0.04, 1.02)
     ax.set_ylim(-0.04, 1.05)
-    ax.set_xlabel("l_axis = L / (L + M)")
-    ax.set_ylabel("s_axis = S / (L + M), scaled")
+    ax.set_xlabel("l = L / (L + M)")
+    ax.set_ylabel("s = S / (L + M), scaled")
     _caption(fig, "A colour outside the map",
              "MacLeod-Boynton diagram, CIE 2015 2° observer: the spectral colours and the purples (dashed)", c)
     return fig
@@ -368,7 +368,7 @@ def variation() -> Figure:
         alt=f"Eight continuations of \"{d['prompt']}\" at each of three temperatures. "
         + "; ".join(f"at {r['temperature']}: {len(first_words(r))} different first words, mean log-probability "
                     f"{np.mean(r['mean_logprob']):.1f} per token" for r in rows)
-        + ". Low temperature repeats one idea, high temperature produces new and mostly broken text",
+        + ". Low temperature repeats one idea, high temperature produces varied and mostly broken text",
     )
     fig.text(14, 28, "Variation without selection", kind="title")
     fig.text(14, 50, f"eight samples from {d['model'].split('/')[1].split('-Instruct')[0]} at each temperature, "
@@ -377,7 +377,7 @@ def variation() -> Figure:
     for k, row in enumerate(rows):
         y0 = 106 + k * 142
         fig.text(14, y0, f"temperature {row['temperature']}", kind="subtitle")
-        fig.text(746, y0, f"{len(first_words(row))} distinct ideas · log-prob {np.mean(row['mean_logprob']):.1f} "
+        fig.text(746, y0, f"{len(first_words(row))} distinct first words · log-prob {np.mean(row['mean_logprob']):.1f} "
                  "per token", kind="count_hot" if k == len(rows) - 1 else "count", anchor="end")
         for j, sample in enumerate(row["samples"]):
             x = 14 + (j % 2) * 368
@@ -405,9 +405,9 @@ def chart_alts():
         "coloured: the default mode network on the medial prefrontal and posterior cingulate cortex, the angular "
         "gyrus and the lateral temporal lobe; the executive control network on the lateral prefrontal and parietal "
         "cortex; the salience network on the insula and the anterior cingulate",
-        "olo": "The MacLeod-Boynton chromaticity diagram. Every colour a light can produce lies inside the spectral "
-        "locus, which runs from l of about 0.6 at short wavelengths to nearly 1 at long ones; a signal from the M "
-        "cones alone sits at l = 0, far outside it",
+        "olo": "The MacLeod-Boynton chromaticity diagram. Every colour ordinary light can produce lies inside the "
+        "spectral locus, where l runs from about 0.52 to 0.97; a signal from the M cones "
+        "alone sits at l = 0, far outside it",
     }
 
 

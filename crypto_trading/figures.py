@@ -245,14 +245,15 @@ def chart_growth(theme):
         if placed and placed[-1] - y < 1.1:
             y = placed[-1] - 1.1
         placed.append(y)
-        ax.text(days[-1], 10**y, "  " + label, color=c[color], fontsize=8.5, va="center")
+        ax.text(days[-1], 10**y, "  " + label.replace("\n", "\n  "), color=c[color], fontsize=8.5, va="center")
     ax.set_yscale("log")
     ax.axhline(1, color=c["muted"], lw=0.8)
     ax.set_ylabel("value of 1 dollar, log scale")
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     _caption(fig, "Trading the model's forecasts for Bitcoin, hour by hour",
-             "long when the next hour is more likely up, short otherwise; fees are paid on every change of side", c)
+             "long when the next hour is more likely up, short otherwise; "
+             "a change of side is two trades, both pay the fee", c)
     return fig
 
 
@@ -272,7 +273,7 @@ def chart_fees(theme):
             ax.plot(changes, values, color=c[key], lw=2, marker="o", ms=4, label=label)
         ax.axhline(0, color=c["muted"], lw=0.8)
         ax.set_title(COIN_NAMES[symbol], fontsize=10.5, color=c["ink"])
-        ax.set_xlabel("changes of side per day")
+        ax.set_xlabel("trades per day")
         ax.set_xlim(0, 17)
     axes[0].set_ylim(-260, 150)
     axes[0].set_ylabel("return per year, %")
@@ -881,7 +882,7 @@ def chart_alts():
         f"deviations; a normal law expects {m['tails']['normal_beyond_6'] * m['hours']:.1g}"
     )
     alts["acf"] = (
-        f"Autocorrelation of Bitcoin's hourly returns stays within noise at every lag up to a week (lag 1: "
+        f"Autocorrelation of Bitcoin's hourly returns stays very close to zero at every lag up to a week (lag 1: "
         f"{m['acf_returns'][0]:.3f}), while that of absolute returns starts at {m['acf_absolute'][0]:.2f} and is "
         f"still {m['acf_absolute'][167]:.2f} after a week, with bumps at whole days"
     )
@@ -895,7 +896,7 @@ def chart_alts():
     )
     sol = v["SOLUSDT"]["targeting"]
     alts["targeting"] = (
-        f"Volatility over 30 days of holding Solana, swinging from about 40 to over 150 percent a year, and of a "
+        f"Volatility over 30 days of holding Solana, swinging from 30 to almost 250 percent a year, and of a "
         f"position sized by the forecast, which stays near the target of {100 * sol['target']:.0f} percent. "
         f"Realized volatility {100 * sol['hold']['volatility']:.0f}% against "
         f"{100 * sol['targeted']['volatility']:.0f}%, largest drawdown {100 * sol['hold']['max_drawdown']:.0f}% "
@@ -913,7 +914,7 @@ def chart_alts():
     m_all = load("market")["coins"]
     alts["reversal"] = (
         "Share of hours that move in the same direction as the previous hour, by year, for BTC, ETH and SOL. Every "
-        "bar is below 50%, lowest in 2022 and 2023: " + "; ".join(
+        "bar is below 50%, and each coin's lowest is 2023: " + "; ".join(
             f"{COIN_NAMES[s]} " + ", ".join(f"{y} {100 * v['same_sign']:.1f}%" for y, v in m_all[s]["reversal_by_year"]
                                             .items()) for s in COIN_NAMES)
     )
@@ -928,9 +929,9 @@ def chart_alts():
     for symbol in ("BTCUSDT", "SOLUSDT"):
         for st in d[symbol]["strategies"].values():
             gross, net = st["fees"]["0"]["annual_return"], st["fees"]["5"]["annual_return"]
-            rows.append(f"{COIN_NAMES[symbol]} {st['position_changes_per_day']:.1f} changes a day: no fees "
+            rows.append(f"{COIN_NAMES[symbol]} {st['position_changes_per_day']:.1f} trades a day: no fees "
                         f"{100 * gross:.0f}%, 5 bp {100 * net:.0f}%")
-    alts["fees"] = ("Return per year against how often the strategy changes side, for four fee levels. "
+    alts["fees"] = ("Return per year against how many trades the strategy makes a day, for four fee levels. "
                     + "; ".join(rows))
     dp = load("depth")
     alts["depth"] = (

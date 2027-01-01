@@ -20,7 +20,7 @@ toc:
 <aside class="tldr" markdown="1">
 <p class="tldr-label">In short</p>
 
-In Qwen3-Next, Kimi Linear and the other hybrids, most layers are recurrent: they read the text into a state of fixed size, keep no cache and write every token at the same cost. The price is exact recall, because a $d \times d$ state holds at most $d$ key-value pairs exactly. A few layers of full attention bring the lookups back, though where they sit matters: in a small recall test the same four layers recalled every value with attention second and far fewer with it last. What a hybrid saves is the cache, four to ten times over, and that pays off where contexts are long and many conversations share a GPU.
+In Qwen3-Next, Kimi Linear and the other hybrids, most layers are recurrent: they read the text into a state of fixed size, keep no cache and write every token at the same cost. The price is exact recall, because a $d \times d$ state holds at most $d$ key-value pairs exactly. A few layers of full attention bring the lookups back, though where they sit matters: in a small recall test the same four layers recalled every value with attention second and far fewer with it last. What a hybrid saves is the cache: it shrinks fourfold if every fourth layer keeps full attention, eightfold if every eighth does. That pays off where contexts are long and many conversations share a GPU.
 
 <div class="stats">
 <div class="stat"><span class="stat-value">3 GiB</span><span class="stat-label">cache of Qwen3-Next for one 128K-token conversation, against 32 GiB for Qwen3-32B</span></div>
@@ -139,7 +139,8 @@ A recurrence over positions is awkward to train on a GPU, which is fast at large
 
 The chunked form is exact. My plain-PyTorch version of it agrees with the token-by-token loop to $1.4 \times 10^{-15}$ in double precision, with the gate or without it, and it is what the experiments below train with. Production models use the Triton kernels of [flash-linear-attention](https://github.com/fla-org/flash-linear-attention), which do the same thing much faster.
 
-## A test of memory: associative recall
+## Testing memory with associative recall
+{: id="a-test-of-memory-associative-recall"}
 
 The language modelling loss says little about memory, because much of predicting the next word needs little of it. A more direct test asks a model to remember what it was told. In multi-query associative recall, a sequence lists key-value pairs and then asks for the values of the keys in a shuffled order ([Arora et al., 2023](https://arxiv.org/abs/2312.04927)):
 
@@ -149,7 +150,7 @@ k1 v1  k2 v2  ...  kN vN   |   q1 a1  q2 a2  ...  qN aN
 
 Each $q_i$ is one of the keys, and the model must put the right value after it. It is the skill behind answering a question about a long document, using a name defined forty pages earlier, or calling a function with the arguments described at the top of a prompt.
 
-I trained six small models on it, each with four layers of width 64 and two heads, the same in everything except how their layers mix tokens: softmax attention in all four, linear attention, DeltaNet, Gated DeltaNet, and two hybrids with three Gated DeltaNet layers and one softmax attention layer. In one hybrid the attention layer is second; in the other it is on top, the place it has in each block of four in Qwen3-Next. Every layer, attention included, first passes its queries, keys and values through a short convolution over the last four positions, as Mamba and DeltaNet do, so that a value can carry its key with it. Each model saw 64 fresh random sequences at each of 4,000 steps and was scored on held-out ones. The models with Gated DeltaNet layers trained on an Apple M2, the others on a T4 ([code](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/hybrid_attention)).
+I trained six small models on it, each with four layers of width 64 and two heads, the same in everything except how their layers mix tokens: softmax attention in all four, linear attention, DeltaNet, Gated DeltaNet, and two hybrids with three Gated DeltaNet layers and one softmax attention layer. In one hybrid the attention layer is second; in the other it is on top, the place it has in each block of four in Qwen3-Next. Every layer, attention included, first passes its queries, keys and values through a short convolution over the last four positions, as Mamba and DeltaNet do, so that a value can carry its key with it. Each model saw 64 fresh random sequences at each of 4,000 steps and was scored on held-out ones. The models with Gated DeltaNet layers trained on an Apple M2, the others on a T4 ([code](https://github.com/mlsamurai/articles/tree/main/hybrid_attention)).
 
 [[mqar]]
 
@@ -203,7 +204,7 @@ Here is where each model keeps its full attention, read from the config files th
 
 Drawn to scale, the designs differ more than their headline ratios. Jamba and MiniMax-Text-01 keep one attention layer in eight, Nemotron-H-8B 4 of its 28 token-mixing layers, the Qwen and Kimi models one in four. Kimi Linear's released model has 27 layers, so its 3:1 turns into 20 recurrent layers and 7 attention layers, the last one attention. Kimi K3, 93 layers deep, adds an extra attention layer at the top, "ensuring that the final layer always performs global attention" ([Kimi Team, 2026](https://arxiv.org/abs/2607.24653)). All of them spread the attention layers evenly through the depth.
 
-The second group shrinks the cache in another way. gpt-oss and Gemma use softmax attention in every layer, but most of their layers see only a sliding window of recent tokens: 128 in gpt-oss, where windowed and full layers alternate ([OpenAI, 2025](https://arxiv.org/abs/2508.10925)), and 1,024 in Gemma 3, with five windowed layers for every full one ([Gemma Team, 2025](https://arxiv.org/abs/2503.19786)). Gemma 4 kept the ratio. A window is the opposite trade to a recurrent state: it keeps recent tokens exactly and forgets older ones completely, while a state keeps a blurred summary of everything.
+The second group shrinks the cache in another way. gpt-oss and Gemma use softmax attention in every layer, but many of their layers see only a sliding window of recent tokens: 128 in gpt-oss, where windowed and full layers alternate ([OpenAI, 2025](https://arxiv.org/abs/2508.10925)), and 1,024 in Gemma 3, with five windowed layers for every full one ([Gemma Team, 2025](https://arxiv.org/abs/2503.19786)). Gemma 4 kept the ratio. A window is the opposite trade to a recurrent state: it keeps recent tokens exactly and forgets older ones completely, while a state keeps a blurred summary of everything.
 
 The last row is MiniMax-M2, the successor of MiniMax-Text-01, with full attention in all 62 layers. The team explained why in a blog post. Small hybrids had matched full attention on the leaderboards, but "the price paid became obvious at a larger scale: the model had clear deficits in complex, multi-hop reasoning tasks" ([MiniMax, 2025](https://huggingface.co/blog/MiniMax-AI/why-did-m2-end-up-as-a-full-attention-model)). The Qwen and Kimi hybrids keep more attention than MiniMax-Text-01 did, one layer in four rather than one in eight, and use the delta rule, which lightning attention lacks. Still, the episode is a fair warning that parity on small models and leaderboards doesn't settle the question.
 
@@ -221,9 +222,9 @@ At long context, the cache rather than the weights decides how many conversation
 
 ## What it costs on a GPU
 
-The recurrent layer pays off only where the cache grows large, and a single layer on one GPU shows where that starts. I timed one layer with 16 heads of 128 dimensions, about the size of a Gated DeltaNet layer in Qwen3-Next, in two situations: reading a prompt of $n$ tokens at once, and writing one new token after $n$ tokens.
+The recurrent layer pays off only where the cache grows large, and a single layer on one GPU shows where that starts. I timed one layer with 16 heads of 128 dimensions, with about half the state of a Gated DeltaNet layer in Qwen3-Next, in two situations: reading a prompt of $n$ tokens at once, and writing one new token after $n$ tokens.
 
-Softmax attention runs through PyTorch's fused attention kernel in half precision. Gated DeltaNet runs my plain-PyTorch chunked version in single precision, a Python loop over chunks of 64. The comparison is tilted against the recurrent layer on purpose: if it wins anyway, it wins on arithmetic, not on engineering.
+Softmax attention runs through PyTorch's fused attention kernel in half precision. Gated DeltaNet runs my plain-PyTorch chunked version in single precision, a Python loop over chunks of 64. The comparison is tilted against the recurrent layer on purpose: if it wins anyway, it wins on arithmetic alone.
 
 [[prefill]]
 
@@ -231,7 +232,7 @@ Softmax attention runs through PyTorch's fused attention kernel in half precisio
 
 Reading a prompt, softmax attention is faster up to 8K tokens, which is no surprise: its kernel is one fused program, and mine is a loop. The slopes differ, though. From 512 to 65,536 tokens, a sequence 128 times longer, the attention layer gets 8,600 times slower and the recurrent one 124 times slower. The curves cross between 8K and 16K tokens, and at 65K the recurrent layer is 4.2 times faster.
 
-Writing a token is where the cache costs most. Attention reads the keys and values of every earlier token, 512 MiB at 65K tokens in this one layer, and its time grows in proportion, from 0.08 ms to 3.7 ms. The recurrent layer updates a state of 1 MiB and takes 0.2 ms at any length; at that size the time is mostly the overhead of launching a few small GPU kernels. From about 2K tokens on, the recurrent step is faster, and at 65K it is 16 times faster.
+Writing a token is where the cache costs most. Attention reads the keys and values of every earlier token, 512 MiB at 65K tokens in this one layer, and its time grows with them, from 0.08 ms to 3.7 ms. The recurrent layer updates a state of 1 MiB and takes 0.2 ms at any length; at that size the time is mostly the overhead of launching a few small GPU kernels. From about 2K tokens on, the recurrent step is faster, and at 65K it is 16 times faster.
 
 <p class="takeaway" markdown="1">On one GPU the recurrent layer overtakes attention from about 2K tokens when writing a token, and between 8K and 16K tokens when reading a prompt.</p>
 
@@ -239,7 +240,7 @@ One layer and one sequence understate the difference in a real server. There, th
 
 ## When a hybrid is the right choice
 
-A hybrid pays off when contexts are long and there are many of them: agents that carry long transcripts of tool calls, reasoning models that write tens of thousands of tokens, questions over long documents, a server holding hundreds of such conversations at once. There the cache is most of the memory and reading it is most of the decoding time, and cutting it by a factor of four to ten changes how many users one GPU can serve.
+A hybrid pays off when contexts are long and there are many of them: agents that carry long transcripts of tool calls, reasoning models that write tens of thousands of tokens, questions over long documents, a server holding hundreds of such conversations at once. There the cache is most of the memory and reading it is most of the decoding time, and cutting it by a factor of four to eight changes how many users one GPU can serve.
 
 At short contexts the gain is smaller than the headlines suggest. According to Qwen, the decoding throughput of Qwen3-Next is nearly 4 times that of Qwen3-32B at 4K tokens and over 10 times beyond 32K ([Qwen Team, 2025](https://www.alibabacloud.com/blog/602580)). But Qwen3-Next activates 3 billion parameters per token and Qwen3-32B all 32 billion, so the comparison mixes two savings, the mixture of experts and the hybrid, and the blog doesn't separate them. The hybrid's share is the part that grows with the context.
 

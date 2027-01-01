@@ -18,7 +18,9 @@ toc:
 <aside class="tldr" markdown="1">
 <p class="tldr-label">In short</p>
 
-Neural networks trained only to do a task, never fitted to brains, turn out to predict the brain's responses better than any model neuroscientists built by hand: language models for the language network, vision models for the visual cortex, a reinforcement-learning rule for dopamine. The match is real and also narrower than the headlines. Better models stopped becoming more brain-like years ago, much of the measured similarity comes from word meaning and from loose statistics, and a language model is a model of one network in the brain, not of a mind. The brain wins on energy and data by orders of magnitude, the models win on speed and breadth, and the largest gaps are lifelong learning, a body and knowing what one doesn't know.
+Neural networks trained only to do a task, never fitted to brains, turn out to predict the brain's responses better than any model neuroscientists built by hand: language models for the language network, vision models for the visual cortex, a reinforcement-learning rule for dopamine. The match is real and also narrower than the headlines. Better models stopped becoming more brain-like years ago, much of the measured similarity comes from word meaning and from loose statistics, and a language model is a model of a single network in the brain.
+
+The brain wins on energy and data by orders of magnitude, the models win on speed and breadth, and the largest gaps are lifelong learning, a body and knowing what one doesn't know.
 
 <div class="stats">
 <div class="stat"><span class="stat-value">−97.5%</span><span class="stat-label">drop in the language network's response to sentences a GPT-based model chose to silence it</span></div>
@@ -30,7 +32,7 @@ Neural networks trained only to do a task, never fitted to brains, turn out to p
 
 In 2023 a team at MIT trained a model on one thing: how strongly the language areas of five people's brains responded, in a scanner, to a thousand ordinary sentences. The model read each sentence through GPT-2 and predicted the response from GPT-2's internal activity. Then the researchers turned it around. They let the model search 1.8 million sentences for the ones it expected to drive the language network as hard as possible, and the ones it expected to silence it.
 
-The winners to drive were odd: "People on Insta Be Like, "Gross!"" and "Turin loves me not, nor will." The winners to silence were the dullest sentences imaginable: "We were sitting on the couch." Played to new people the model had never seen, the drive sentences raised the response of the language network by 85.7% over ordinary sentences and the suppress sentences lowered it by 97.5%, on a standardised scale ([Tuckute et al., 2024](https://doi.org/10.1038/s41562-023-01783-7)). A language model had learned enough about one part of the human brain to steer it with the choice of words alone.
+The winners to drive were odd: "People on Insta Be Like, "Gross!"" and "Turin loves me not, nor will." The winners to silence were the dullest sentences imaginable: "We were sitting on the couch." Read by new people the model had never seen, the drive sentences raised the response of the language network by 85.7% over ordinary sentences and the suppress sentences lowered it by 97.5% ([Tuckute et al., 2024](https://doi.org/10.1038/s41562-023-01783-7)). A language model had learned enough about one part of the human brain to steer it with the choice of words alone.
 
 [[drive]]
 
@@ -42,12 +44,12 @@ A brain and a neural network don't share units. A voxel in an fMRI scan averages
 
 [[encoding]]
 
-The prediction is scored as a correlation, and since the brain itself is noisy, the correlation is compared with a *noise ceiling*: how well one recording of the same person, or other people, predicts another. "The model explains 80% of the explainable variance" means its correlation is 80% of that ceiling. The other common method, *representational similarity analysis*, skips the map: it compares which stimuli the brain treats as similar with which ones the network treats as similar ([Khaligh-Razavi & Kriegeskorte, 2014](https://doi.org/10.1371/journal.pcbi.1003915)).
+The prediction is scored as a correlation, and since the brain itself is noisy, the correlation is compared with a *noise ceiling*: how well one recording of the same person, or other people, predicts another. "The model explains 80% of the explainable variance" means that its squared correlation is 80% of that ceiling squared, though some papers report the ratio without squaring it. The other common method, *representational similarity analysis*, skips the map: it compares which stimuli the brain treats as similar with which ones the network treats as similar ([Khaligh-Razavi & Kriegeskorte, 2014](https://doi.org/10.1371/journal.pcbi.1003915)).
 
-Both methods answer a narrower question than it seems. They show that two systems carry overlapping information about the stimuli, not that they compute it the same way. A linear map is flexible enough to find shared information in very different machinery. And the details of the test matter enormously, as we will see.
+Both methods answer a narrower question than it seems. They show that two systems carry overlapping information about the stimuli, and leave open whether they compute it the same way. A linear map is flexible enough to find shared information in very different machinery. And the details of the test matter enormously, as we will see.
 
 <details class="method" markdown="1">
-<summary>Three numbers to keep in mind when reading these studies</summary>
+<summary>Three cautions for reading these studies</summary>
 
 Raw correlations are small. In one of the best-known language studies the best models reached a correlation of about 0.05 with single fMRI voxels, against a ceiling of 0.06 ([Caucheteux & King, 2022](https://doi.org/10.1038/s42003-022-03036-1)). "Close to the ceiling" can mean that both numbers are close to zero.
 
@@ -67,7 +69,7 @@ Since 2021 one result has been replicated with fMRI, magnetoencephalography and 
 
 The fit also scales. Training encoding models on about twenty hours of fMRI per person, Antonello, Vaidya and Huth found that predictions improved roughly logarithmically with model size, by about 15% from 125 million to 30 billion parameters, and then levelled off ([Antonello et al., 2023](https://arxiv.org/abs/2305.11863)). In some regions the best models came close to the ceiling. And it doesn't take an internet of text: GPT-2 trained on 100 million words, about what a child hears in ten years, predicted the brain as well as GPT-2 trained on billions ([Hosseini et al., 2024](https://doi.org/10.1162/nol_a_00137)).
 
-Here the honest part starts. What is the network actually matching? Kauf and colleagues scrambled the word order of sentences and lost only 8 to 24% of the predictivity; removing the content words lost up to 83% ([Kauf et al., 2024](https://doi.org/10.1162/nol_a_00116)). What the models share with the language network is mostly the meaning of words, plus some of how words combine, and much less syntax than the word "language model" suggests. The 2026 re-analysis went further: on the classic datasets, a sentence's position, the rate of words and static word embeddings together accounted for over 80% of GPT-2-XL's predictivity ([Hadidi et al., 2026](https://doi.org/10.1038/s41467-026-72253-7)).
+What is the network actually matching? Kauf and colleagues scrambled the word order of sentences and lost only 8 to 24% of the predictivity; removing the content words lost up to 83% ([Kauf et al., 2024](https://doi.org/10.1162/nol_a_00116)). What the models share with the language network is mostly the meaning of words, plus some of how words combine, and much less syntax than the word "language model" suggests. The 2026 re-analysis went further: on the classic datasets, a sentence's position, the rate of words and static word embeddings together accounted for over 80% of GPT-2-XL's predictivity ([Hadidi et al., 2026](https://doi.org/10.1038/s41467-026-72253-7)).
 
 The most attractive story in the field, that the brain is a next-word predictor because next-word predictors fit it best, has been pulled from both sides. Goldstein and colleagues recorded from 1,339 electrodes while nine patients listened to a podcast and found information about the upcoming word up to 800 milliseconds before it was heard, and surprise after it, much as a language model would show ([Goldstein et al., 2022](https://doi.org/10.1038/s41593-022-01026-4)). In 2026 Schönmann and colleagues showed that the same signature appears when the analysis is run on the speech sound itself, or on word embeddings that cannot predict anything, because words in natural speech are statistically dependent on their neighbours ([Schönmann et al., 2026](https://doi.org/10.7554/eLife.106543)). Goldstein's team had warned about this themselves: "These shared computational principles, however, do not imply that the human brain and DLMs implement these computations in a similar way."
 
@@ -83,9 +85,9 @@ So a large language model is two things at once. Part of it is a good model of t
 
 ### Decoding language from brain scans
 
-The same models made it possible to decode language from brain activity. Tang, LeBel, Jain and Huth decoded the gist of stories that people heard or imagined, and of silent films they watched, from fMRI alone, using a GPT model to propose candidate word sequences and an encoding model to pick the one that best explained the scan ([Tang et al., 2023](https://doi.org/10.1038/s41593-023-01304-9)). The output is paraphrase, not transcript: most words come out wrong, and the meaning comes through. The decoder had to be trained on about 16 hours of each person's own scans, didn't work across people, and failed when the person resisted by thinking of something else.
+The same models made it possible to decode language from brain activity. Tang, LeBel, Jain and Huth decoded the gist of stories that people heard or imagined, and of silent films they watched, from fMRI alone, using a GPT model to propose candidate word sequences and an encoding model to pick the one that best explained the scan ([Tang et al., 2023](https://doi.org/10.1038/s41593-023-01304-9)). The output is a paraphrase: most words come out wrong, and the meaning comes through. The decoder had to be trained on about 16 hours of each person's own scans, didn't work across people, and failed when the person resisted by thinking of something else.
 
-The most practical use is in medicine. Electrodes implanted in the speech-motor cortex of a man with ALS let him speak through a computer at about 32 words a minute with 97.5% accuracy, over 248 hours of everyday use ([Card et al., 2024](https://doi.org/10.1056/NEJMoa2314132)). A language model corrects the raw output into likely sentences. The signal is the attempt to move the mouth, not the language network and not thought.
+The most practical use is in medicine. Electrodes implanted in the speech-motor cortex of a man with ALS let him speak through a computer at about 32 words a minute with 97.5% accuracy, over 248 hours of everyday use ([Card et al., 2024](https://doi.org/10.1056/NEJMoa2314132)). A language model corrects the raw output into likely sentences. The signal is the attempt to move the mouth; the device reads neither the language network nor thought.
 
 ## Vision models and the visual cortex
 
@@ -113,7 +115,7 @@ One difference turned out smaller than it looked. Tiny, invisible changes to an 
 
 ### Reconstructing images from brain activity
 
-If you have seen images "reconstructed from brain scans", they came from the Natural Scenes Dataset: eight people, each lying in a 7-tesla scanner for 30 to 40 sessions over a year and looking at 9,000 to 10,000 photographs ([Allen et al., 2022](https://doi.org/10.1038/s41593-021-00962-x)). Pipelines like MindEye2 map the scans into the input space of an image generator. Asked to pick which of 300 photographs a person saw, MindEye2 is right 98.3% of the time; with only one hour of a new person's data, on top of 40 hours each from seven others, 57.4% ([Scotti et al., 2024](https://arxiv.org/abs/2403.11207)).
+If you have seen images "reconstructed from brain scans", they came from the Natural Scenes Dataset: eight people, each lying in a 7-tesla scanner for 30 to 40 sessions over a year and looking at 9,000 to 10,000 photographs ([Allen et al., 2022](https://doi.org/10.1038/s41593-021-00962-x)). Pipelines like MindEye2 map the scans into the input space of an image generator. Asked to pick which of 300 photographs a person saw, MindEye2 is right 98.8% of the time; with only one hour of a new person's data, on top of 40 hours each from seven others, 79.0% ([Scotti et al., 2024](https://arxiv.org/abs/2403.11207)).
 
 Retrieval is real. Reconstruction is mostly the generator's. On a dataset built so that test images come from categories absent from training, the same methods produced realistic pictures of the training categories instead of what people saw; geometric shapes came out as photographs. The authors call what these methods do "a combination of 'classification' and 'hallucination'" ([Shirakawa et al., 2025](https://arxiv.org/abs/2405.10078)). The brain supplies a rough steer, and a model trained on billions of images supplies the picture.
 
@@ -135,7 +137,7 @@ The brain has several memory systems, and a language model has several stores, a
 
 The weights of a model hold what it absorbed slowly in training, distributed and not individually addressable, which is loosely like *semantic memory*: knowing that Paris is in France without remembering when you learned it. The context window holds the current conversation, available all at once and lost when it ends, which is loosely like *working memory*. Retrieval systems that search a database and paste documents into the context are loosely like recalling an *episode*.
 
-Each analogy breaks somewhere instructive. Human working memory holds about four chunks of meaning at a time ([Cowan, 2001](https://doi.org/10.1017/S0140525X01003922)); a context window holds a hundred thousand tokens and more. But models use long contexts unevenly: information in the middle is used worse than at the beginning or the end, a U-shaped curve that resembles the human serial-position effect ([Liu et al., 2024](https://doi.org/10.1162/tacl_a_00638)). Retrieval brings back documents, not the system's own experiences. And attention itself is, mathematically, one update of an associative memory, the kind of network neuroscientists have long used as a model of memory recall ([Ramsauer et al., 2021](https://arxiv.org/abs/2008.02217)); that is a statement about equations, not about the hippocampus.
+Each analogy breaks somewhere instructive. Human working memory holds about four chunks of meaning at a time ([Cowan, 2001](https://doi.org/10.1017/S0140525X01003922)); a context window holds a hundred thousand tokens and more. But models use long contexts unevenly: information in the middle is used worse than at the beginning or the end, a U-shaped curve that resembles the human serial-position effect ([Liu et al., 2024](https://doi.org/10.1162/tacl_a_00638)). Retrieval brings back documents that the system never experienced. And attention itself is, mathematically, one update of an associative memory, the kind of network neuroscientists have long used as a model of memory recall ([Ramsauer et al., 2021](https://arxiv.org/abs/2008.02217)); that is a statement about equations and doesn't settle how the hippocampus works.
 
 The deepest difference is consolidation. In the brain, what happens during the day is replayed during sleep: cells that fired together during a task fire together again, in sequences compressed about twentyfold ([Lee & Wilson, 2002](https://doi.org/10.1016/S0896-6273(02)01096-6)). Suppressing the ripples that carry this replay impairs memory, and prolonging them improves it ([Girardeau et al., 2009](https://doi.org/10.1038/nn.2384); [Fernández-Ruiz et al., 2019](https://doi.org/10.1126/science.aax0758)). A deployed language model has no such step: nothing it learns in a conversation is written back into its weights. Training it further on new facts erases old ones, and standard deep networks trained continually slowly lose the ability to learn at all ([Dohare et al., 2024](https://doi.org/10.1038/s41586-024-07711-7)). Brains keep learning for a lifetime.
 
@@ -145,7 +147,7 @@ The cleanest case of a match runs in an unexpected direction. In the 1980s, rein
 
 [[dopamine]]
 
-The chart above is not a recording. It is a temporal-difference model computed for this post, and it reproduces all three patterns that the monkeys' neurons showed.
+The chart above comes from a temporal-difference model computed for this post, and it reproduces all three patterns that the monkeys' neurons showed.
 
 The story went further. In AI, *distributional* reinforcement learning predicts the whole range of possible rewards rather than their average, with some predictors optimistic and some pessimistic. Dabney and colleagues predicted that dopamine neurons would show the same diversity, and found it in recordings from mice: different neurons flipped from silence to firing at different reward sizes ([Dabney et al., 2020](https://doi.org/10.1038/s41586-019-1924-6)). In 2025 two more papers found dopamine neurons working at many timescales at once and encoding a map of both when and how much reward to expect ([Masset et al., 2025](https://doi.org/10.1038/s41586-025-08929-9); [Sousa et al., 2025](https://doi.org/10.1038/s41586-025-09089-6)).
 
@@ -161,7 +163,7 @@ Video models trained to predict the hidden parts of natural videos learn some in
 
 [[physics]]
 
-Robots now borrow knowledge from the web. RT-2, a vision-language model fine-tuned to output robot actions, doubled the success of its predecessor on objects and settings it hadn't seen, from 32% to 62%, and could follow instructions like "pick up the object that could be used as an improvised hammer". Its authors were clear about the limit: "the robot does not acquire any ability to perform new motions" ([Brohan et al., 2023](https://arxiv.org/abs/2307.15818)). V-JEPA 2, used as a world model to plan a robot arm's movements, grasped a cup 65% of the time and a box 25%, spending 16 seconds planning each move ([Assran et al., 2025](https://arxiv.org/abs/2506.09985)). No benchmark measures human and robot dexterity on the same tasks, which says something by itself.
+Robots now borrow knowledge from the web. RT-2, a vision-language model fine-tuned to output robot actions, nearly doubled the success of its predecessor on objects and settings it hadn't seen, from 32% to 62%, and could follow instructions like "pick up the object that could be used as an improvised hammer". Its authors were clear about the limit: "the robot does not acquire any ability to perform new motions" ([Brohan et al., 2023](https://arxiv.org/abs/2307.15818)). V-JEPA 2, used as a world model to plan a robot arm's movements, grasped a cup 65% of the time and a box 25%, spending 16 seconds planning each move ([Assran et al., 2025](https://arxiv.org/abs/2506.09985)). No benchmark measures human and robot dexterity on the same tasks, which says something by itself.
 
 The brain-model link holds in motor control too, for a body simulated in detail. A network trained to drive a realistic virtual rat, imitating the movements of real rats, produced activity that predicted the neurons of real rats' motor cortex and striatum better than any measured feature of their movements did ([Aldarondo et al., 2024](https://doi.org/10.1038/s41586-024-07633-4)).
 
@@ -211,7 +213,9 @@ The models win where machines always win. A neuron fires at most a few hundred t
 
 A list of what the brain has and AI models don't would be long. Five items on it come up again and again in the evidence.
 
-*Learning that never stops.* People learn from one example and keep learning for decades without forgetting what they knew. Models learn from millions of examples, in a separate training phase, and forget when trained further ([Dohare et al., 2024](https://doi.org/10.1038/s41586-024-07711-7)). The brain's solution seems to involve two learning systems, a fast hippocampus and a slow cortex, and sleep to move memories between them ([Kumaran et al., 2016](https://doi.org/10.1016/j.tics.2016.05.004)); nothing like that runs in a deployed model.
+*Learning that never stops.* People learn from one example and keep learning for decades. They forget too, only slowly, and a new skill rarely wipes out an old one. Models learn from millions of examples, in a separate training phase, and forget when trained further ([Dohare et al., 2024](https://doi.org/10.1038/s41586-024-07711-7)).
+
+The brain's solution seems to involve two learning systems, a fast hippocampus and a slow cortex, and sleep to move memories between them ([Kumaran et al., 2016](https://doi.org/10.1016/j.tics.2016.05.004)); nothing like that runs in a deployed model.
 
 *A body.* The systems that the models match best, language and vision, are the ones that can be trained from data on the internet. The ones they match worst, movement, intuitive physics and space, are the ones a body learns by acting.
 
@@ -227,16 +231,18 @@ Whether there is something it is like to be a model, the question of consciousne
 
 Five conclusions seem safe.
 
-First, the convergence is real. Networks trained only to do what the brain does, recognise objects, predict words, predict reward, have repeatedly turned out to resemble the brain more than models designed to resemble it. The likeliest reason is not that engineers copied the brain, but that the same problem, solved from the same kind of data, pushes any good solution toward similar representations.
+First, the convergence is real. Networks trained only to do what the brain does, recognise objects, predict words, predict reward, have repeatedly turned out to resemble the brain more than models designed to resemble it.
 
-Second, the resemblance is mostly in *what* is represented, not *how* it is computed. A transformer reads a whole sentence at once; the brain hears it one word after another. Linear maps find shared information in very different machinery.
+The likeliest reason is that the same problem, solved from the same kind of data, pushes any good solution toward similar representations.
+
+Second, the resemblance is mostly in *what* is represented; *how* it is computed is another matter. A transformer reads a whole sentence at once; the brain hears it one word after another. Linear maps find shared information in very different machinery.
 
 Third, the similarity scores have saturated, and our methods are part of the reason. Better models stopped becoming more brain-like in vision, and in language much of the measured similarity is word meaning and statistics of the experiment.
 
 Fourth, a language model is a model of one part of the brain. It matches the language network, which in people is not where thinking happens, and everything else it does has to be compared with other systems, one at a time.
 
-Fifth, the brain is not a slower GPU. It learns from far less, on less energy, all its life, inside a body, and the systems where models are furthest from it are the ones that make that possible.
+Fifth, the brain learns from far less, on less energy, all its life, inside a body, and the systems where models are furthest from it are the ones that make that possible.
 
-The figures, the TD-learning model behind the dopamine chart and the preparation of the language atlas as code: [articles/brain_ai](https://github.com/xmarva/transformers-from-scratch/tree/main/articles/brain_ai).
+The figures, the TD-learning model behind the dopamine chart and the preparation of the language atlas as code: [articles/brain_ai](https://github.com/mlsamurai/articles/tree/main/brain_ai).
 
 {% endraw %}
