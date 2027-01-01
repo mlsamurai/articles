@@ -7,7 +7,7 @@ doi: 10.5281/zenodo.24114942
 doi_date: 2026-11-10
 description: "Polymarket's prices checked against what happened across almost three million resolved markets: how well calibrated they are, what accuracy figures hide, where longshots and favourites are mispriced, insiders, oracles and the cost of trading"
 tags: [prediction-markets, polymarket, calibration, forecasting, trading]
-categories: [finance, crypto]
+categories: [finance]
 featured: true
 pin_order: 3
 thumbnail: /assets/posts/polymarket-accuracy/cover.png
@@ -21,7 +21,7 @@ toc:
 <aside class="tldr" markdown="1">
 <p class="tldr-label">In short</p>
 
-Polymarket's prices are good probabilities where people actually trade. A week before the close, markets with real trading are off by under two percentage points on average, and a day before the close they remove 82% of the error of a forecaster who knows only the base rate. The famous accuracy figures say less than they seem, because most questions resolve No. What mispricing is left sits at the tails, cheap longshots a little too dear and near-certain favourites a little too cheap, and it is about the size of the spread.
+Polymarket's prices are good probabilities where people actually trade. A week before the close, markets with real trading are off by under two percentage points on average, and a day before the close, those active for at least a month remove 82% of the error of a forecaster who knows only the base rate. The famous accuracy figures say less than they seem, because most questions resolve No. What mispricing is left sits at the tails, cheap longshots a little too dear and near-certain favourites a little too cheap, and it is about the size of the spread.
 
 <div class="stats">
 <div class="stat"><span class="stat-value">1.8</span><span class="stat-label">points between price and outcome, on average, a week before the close</span></div>
@@ -32,7 +32,7 @@ Polymarket's prices are good probabilities where people actually trade. A week b
 
 On the last evening of October I opened Polymarket to look at one number. The US midterm elections were three days away, and the market on which party would control the Senate had taken &#36;13.5 million of bets. A share that pays a dollar if Democrats win the Senate cost 71.5 cents. The House was hardly a contest by the market's account: 94.5 cents for Democrats.
 
-A week earlier the same kind of number had been wrong in public. Going into Brazil's presidential runoff on 25 October, Polymarket and Kalshi gave Flávio Bolsonaro about an 80% chance of beating Lula, and Lula won ([CNBC, 2026](https://www.cnbc.com/2026/10/26/lula-brazil-election-prediction-markets.html)). Semafor's headline that week was that prediction markets had "blown three big elections" ([Semafor, 2026](https://www.semafor.com/article/10/30/2026/prediction-markets-flop-on-recent-elections)).
+A week earlier the same kind of number had been wrong in public. Going into Brazil's presidential runoff on 25 October, Polymarket and Kalshi gave Flávio Bolsonaro about an 80% chance of beating Lula, and Lula won ([CNBC, 2026](https://www.cnbc.com/2026/10/26/lula-brazil-election-prediction-markets.html)). Semafor wrote that week that prediction markets had "blown three big elections" ([Semafor, 2026](https://www.semafor.com/article/10/30/2026/prediction-markets-flop-on-recent-elections)).
 
 By the time you read this you probably know how the Senate went, and I don't. Suppose Republicans keep it. Was 71.5 wrong? Suppose they lose it. Was it right? Neither follows, and Brazil does not prove the 80% wrong either. A forecast of 71.5% claims something only about *many situations like this one*: that roughly seven in ten of them end the way the market leaned, and three in ten don't.
 
@@ -48,7 +48,9 @@ Shares trade in an order book, as on a stock exchange: buyers post bids, sellers
 
 Why should that price be a probability? Because of a simple argument about money. If you believe Democrats win the Senate with probability $q$, a Yes share bought at price $p$ is worth $q \cdot 1 + (1 - q) \cdot 0 = q$ to you on average. You buy when $q > p$ and sell when $q < p$. The price stops moving where nobody with money left is willing to push it either way.
 
-That argument has holes, and economists have spent twenty years mapping them. The price is a compromise between traders, not anyone's belief. With logarithmic utility it equals the traders' average belief, and for other reasonable preferences it stays close to it between about 20 and 80 cents ([Wolfers & Zitzewitz, 2006](https://www.nber.org/papers/w12200)); for risk-neutral traders with different beliefs, a price of 75 cents is compatible with an average belief anywhere from 56% to 94% ([Manski, 2006](https://doi.org/10.1016/j.econlet.2006.01.004)). Money tied up in a bet until December could have earned interest. Since March 2026 most categories charge the taker a fee ([Polymarket, 2026](https://docs.polymarket.com/trading/fees)). And the dollar arrives only if the event is resolved the way you expect, by a process with its own failures. Whether the price works as a probability despite all that is an empirical question, and the rest of this post answers it with data.
+That argument has holes, and economists have spent twenty years mapping them. The price is a compromise between traders, and nobody in particular has to believe it.
+
+With logarithmic utility it equals the traders' average belief, and for other reasonable preferences it stays close to it between about 20 and 80 cents ([Wolfers & Zitzewitz, 2006](https://www.nber.org/papers/w12200)); for risk-neutral traders with different beliefs, a price of 75 cents is compatible with an average belief anywhere from 56% to 94% ([Manski, 2006](https://doi.org/10.1016/j.econlet.2006.01.004)). Money tied up in a bet until December could have earned interest. Since March 2026 most categories charge the taker a fee ([Polymarket, 2026](https://docs.polymarket.com/trading/fees)). And the dollar arrives only if the event is resolved the way you expect, by a process with its own failures. Whether the price works as a probability despite all that is an empirical question, and the rest of this post answers it with data.
 
 ## How to check a forecaster
 
@@ -58,7 +60,9 @@ A forecaster who said 70% is not wrong when the event fails to happen, but a for
 
 The picture that shows calibration is the *reliability diagram*. Take all the forecasts, group them by value (all forecasts between 60% and 70%, say), and for each group plot the average forecast against the share of events that happened. A calibrated forecaster's points fall on the diagonal. If you have ever trained a classifier and checked whether its predicted probabilities can be trusted, you have drawn this picture already; modern neural networks are famously overconfident on it ([Guo et al., 2017](https://proceedings.mlr.press/v70/guo17a.html)), and how to bin the forecasts is a small science of its own ([Dimitriadis et al., 2021](https://doi.org/10.1073/pnas.2016191118)).
 
-Calibration is not enough. A forecaster who always announces the *base rate*, the share of all events that happen, is perfectly calibrated and perfectly useless. About 34% of Polymarket's markets resolve Yes, so saying "34%" about every market is calibrated: of all the markets you said it about, 34% happened. What a good forecaster adds is *resolution*, forecasts that move away from the base rate in the right direction, high for the events that happen and low for those that don't.
+Calibration is not enough. A forecaster who always announces the *base rate*, the share of all events that happen, is perfectly calibrated and perfectly useless. On about 34% of Polymarket's markets the first of the two outcomes wins, so giving it "34%" every time is calibrated: of all the markets you said it about, 34% went that way.
+
+What a good forecaster adds is *resolution*, forecasts that move away from the base rate in the right direction, high for the events that happen and low for those that don't.
 
 ### The Brier score
 
@@ -81,7 +85,7 @@ $$
 \mathrm{BS} \approx \underbrace{\sum_k \frac{n_k}{N} (\bar p_k - \bar y_k)^2}_{\text{reliability}} \;-\; \underbrace{\sum_k \frac{n_k}{N} (\bar y_k - \bar y)^2}_{\text{resolution}} \;+\; \underbrace{\bar y (1 - \bar y)}_{\text{uncertainty}} .
 $$
 
-Reliability is the calibration error, the squared distance of the points from the diagonal, and should be small. Resolution is how far the groups' outcomes spread away from the base rate, and should be large. Uncertainty belongs to the questions, not the forecaster: it is the score of the base-rate forecaster. The skill score $1 - \mathrm{BS} / \bar y(1 - \bar y)$ says what share of that score a forecaster removes.
+Reliability is the calibration error, the squared distance of the points from the diagonal, and should be small. Resolution is how far the groups' outcomes spread away from the base rate, and should be large. Uncertainty belongs to the questions alone: it is the score of the base-rate forecaster. The skill score $1 - \mathrm{BS} / \bar y(1 - \bar y)$ says what share of that score a forecaster removes.
 </details>
 
 ### Three forecasters on the same markets
@@ -90,7 +94,9 @@ The three charts below put this on real data. All three forecasters see the same
 
 [[forecasters]]
 
-The market's own prices score 0.079. Both copies score worse, 0.084 for the bold one and 0.089 for the timid one, and they fail in opposite ways. The bold copy's points lie above the diagonal on the left and below it on the right: when it says 5%, the event happens more often than that, because it took a modest forecast and inflated its confidence. The timid copy bends the other way. Neither copy knows anything the market didn't, and that is the point of the exercise. Distorting a calibrated forecaster in either direction only makes its score worse. The base-rate forecaster says 25% about everything, the share of these markets that resolved Yes, and scores 0.186, more than twice the market's error.
+The market's own prices score 0.079. Both copies score worse, 0.084 for the bold one and 0.089 for the timid one, and they fail in opposite ways. The bold copy's points lie above the diagonal on the left and below it on the right: when it says 5%, the event happens more often than that, because it took a modest forecast and inflated its confidence. The timid copy bends the other way. Neither copy knows anything the market didn't: distorting a calibrated forecaster in either direction only makes its score worse.
+
+The base-rate forecaster says 25% about everything, the share of these markets that resolved Yes, and scores 0.186, more than twice the market's error.
 
 ## Why one election proves nothing
 
@@ -100,19 +106,23 @@ The case people quote as proof is the 2024 US presidential election. On the eve 
 
 The market's best-known trader that year, a Frenchman the press called Théo, had bet more than &#36;30 million on Trump across several accounts. He told the Wall Street Journal he had "absolutely no political agenda" ([WSJ, 2024](https://tovima.com/wsj/the-trump-betting-whale-speaks-out-i-have-absolutely-no-political-agenda)), and later turned out to have commissioned his own polls, asking people not whom they would vote for but whom their neighbours would ([CBS News, 2025](https://www.cbsnews.com/news/french-whale-made-over-80-million-on-polymarket-betting-on-trump-election-win-60-minutes/)). He made tens of millions of dollars, and he was right.
 
-Think about what that shows. A forecaster who put 59% on the winner scores $0.41^2 \approx 0.17$ for that election; one who put 50% scores $0.25$. A single draw from a coin that lands heads 59% of the time says almost nothing about the coin, and the same arithmetic run on Brazil a week ago says almost nothing in the other direction. One outcome cannot separate a good forecaster from a lucky one.
-
-Thousands can.
+A forecaster who put 59% on the winner scores $0.41^2 \approx 0.17$ for that election; one who put 50% scores $0.25$. A single draw from a coin that lands heads 59% of the time says almost nothing about the coin, and the same arithmetic run on Brazil a week ago says almost nothing in the other direction. One outcome cannot separate a good forecaster from a lucky one; thousands can.
 
 ## Three million markets, and which of them are forecasts
 
-Polymarket publishes everything needed to check it. Its Gamma API lists every event and market with its question, its tags, the dollars traded and the final outcome; its order-book API returns the price history of every outcome token. I took every event that closed from 2024 to the end of October 2026 with at least &#36;1,000 traded: 2,959,534 binary markets that resolved cleanly to Yes or No. (The API records only a few thousand markets before 2024, and I leave them out of the counts.) About 0.4% of markets with more than &#36;10,000 traded resolved 50-50, the platform's answer to a question that turned out ambiguous, and I set those aside.
+Polymarket publishes everything needed to check it. Its Gamma API lists every event and market with its question, its tags, the dollars traded and the final outcome; its order-book API returns the price history of every outcome token. I took every event that closed from 2024 to the end of October 2026 with at least &#36;1,000 traded: 2,959,534 markets that resolved cleanly to one of their two outcomes. (The API records only a few thousand markets before 2024, and I leave them out of the counts.)
+
+About 0.4% of markets with more than &#36;10,000 traded resolved 50-50, the platform's answer to a question that turned out ambiguous, and I set those aside.
 
 ### What Polymarket has become
 
 [[population]]
 
-Polymarket in 2026 is mostly a sports book. One football match can carry a dozen markets (the winner, the handicap, the total goals), and sports make up 73% of all the markets that closed this year. Next come the short crypto markets that ask whether Bitcoin will be higher at the end of the next fifteen minutes, hour or day, 11%, and science and weather questions, 6%. Politics, the subject of nearly every article about prediction markets, is 2% of the count.
+Polymarket in 2026 is mostly a sports book. One football match can carry a dozen markets (the winner, the handicap, the total goals), and sports make up 73% of all the markets that closed this year.
+
+This also explains the "34% resolved Yes" in the chart. Yes there means the first of the two outcomes, and almost two thirds of the markets ask which of two teams will win, whether there will be many goals or few, whether Bitcoin will go up or down. Where the answers really are Yes and No, Yes wins only 23% of the time.
+
+Next come the short crypto markets that ask whether Bitcoin will be higher at the end of the next fifteen minutes, hour or day, 11%, and science and weather questions, 6%. Politics, the subject of nearly every article about prediction markets, is 2% of the count.
 
 Downloading the price history of three million markets is not practical, so I sampled about 150,000 of them, and how to sample turned out to matter more than anything else in this study. Big markets were drawn more often than small ones, and every pooled figure is weighted back to the whole population; <a class="arrow-link" href="#the-volume-trap-why-big-markets-seem-to-underprice-longshots">a later section</a> shows what goes wrong without that.
 
@@ -132,7 +142,8 @@ The forecast I score is the price of a market's first outcome (Yes, in a Yes/No 
 
 A market counts as a forecast only if at least &#36;1,000 had been traded in it in the week before. This matters more than it sounds. Most markets on Polymarket are created, barely traded and resolved, and the price history of such a market is the middle of an almost empty order book. One football market in my sample, on whether a Bundesliga match would have five goals or more, stood at 48 cents a week before the game; most matches end with fewer, this one did too, and over its whole life the market traded &#36;134. That price is not a forecast of a high-scoring game. A bid at one cent and an ask at 95 cents would give it. The test uses only what was known at the time, the trades of that week, which I took from Polymarket's public trades API.
 
-## Calibration: a week out, prices are off by 1.8 points
+## A week out, prices are off by 1.8 points on average
+{: id="calibration-a-week-out-prices-are-off-by-18-points"}
 
 Here is the main result.
 
@@ -161,7 +172,7 @@ The honest comparison is skill: the market removes 48% of the base-rate forecast
 <div class="callout callout-key" markdown="1">
 <p class="callout-label">Key point</p>
 
-Accuracy flatters any forecaster whose questions mostly resolve one way. Ask for skill: the share of the base-rate forecaster's error that is gone. On Polymarket it is 70% a week before the close, and 54% on the questions still in doubt.
+Accuracy flatters any forecaster whose questions mostly resolve one way. Ask for skill: the share of the base-rate forecaster's error that is gone. On these Polymarket markets it is 70% a week before the close, and 54% on the questions still in doubt.
 </div>
 
 Those are the numbers to keep in mind the next time anyone, a platform or a pundit, advertises 90% accuracy.
@@ -172,9 +183,10 @@ Information arrives over time. The Brier score of markets that lived at least tw
 
 [[convergence]]
 
-Sixty days before the close, the 3,492 markets that lived that long and were traded a month out already score 0.084, well below the base rate's 0.150. The score falls steadily, to 0.056 a month out and 0.033 a week out, and drops again in the last days, when scheduled events (a vote, a match, a data release) take place. The lower panel counts the markets already priced at the extremes, below a cent or above 99 cents: a quarter of them at sixty days, more than half a week out, three quarters at the end. A market at 99.5 cents is not a forecast any more; it is a receipt waiting to be cashed.
+Sixty days before the close, the 3,492 markets that lived that long and were traded a month out already score 0.084, well below the base rate's 0.150. The score falls steadily, to 0.056 a month out and 0.033 a week out, and drops again in the last days, when scheduled events (a vote, a match, a data release) take place. The lower panel counts the markets already priced at the extremes, below a cent or above 99 cents: a quarter of them at sixty days, more than half a week out, three quarters at the end. A market at 99.5 cents is a receipt waiting to be cashed.
 
-## The volume trap: why big markets seem to underprice longshots
+## Why big markets seem to underprice longshots
+{: id="the-volume-trap-why-big-markets-seem-to-underprice-longshots"}
 
 The obvious next question is whether big markets forecast better than small ones, and the obvious way to answer it is to group markets by the dollars traded. Polymarket's accuracy page does exactly this. It is a trap, and I walked into it first.
 
@@ -182,7 +194,7 @@ My first sample took every market with more than &#36;100,000 traded and a share
 
 [[trap]]
 
-On the left, grouped by the dollars a market traded over its whole life, contracts priced 2 to 20 cents won about half as often as priced in markets under &#36;1,000 (a ratio of 0.49) and twice as often in markets of &#36;1–10 million (2.14). On the right, the same contracts grouped by the dollars traded in the week before the forecast show *nothing of the kind*: 0.72 in the thinnest markets, 0.87 and 0.96 as trading grows. Favourites mirror it, from 1.05 to 0.88 on the left and flat at about 1.0 on the right.
+On the left, grouped by the dollars a market traded over its whole life, contracts priced 2 to 20 cents won about half as often as priced in markets under &#36;1,000 (a ratio of 0.49) and twice as often in markets of &#36;1–10 million (2.14). On the right, the same contracts grouped by the dollars traded in the week before the forecast show *nothing of the kind*: 0.72 in the thinnest markets, 0.87 and 0.96 as trading grows, and 0.81 in the last group, which holds only 133 contracts and has a very wide interval. Favourites mirror it, from 1.05 to 0.88 on the left and flat at about 1.0 on the right.
 
 The left panel is an artefact, and the reason is in what volume counts. A market's total volume includes all the trading after the forecast, and nothing makes people trade like a surprise. When a 10-cent candidate starts winning, the market fills with buyers, sellers, hedgers and spectators, and its volume jumps; when the favourite wins as expected, the market stays quiet and small.
 
@@ -196,11 +208,13 @@ So sorting markets by total volume quietly sorts them by whether the unlikely ha
 Never filter, group or weight markets by their total volume, or by anything else that is counted after the forecast. Use what was known when the price was set: the dollars traded in the week before, the order book at the time, the topic.
 </div>
 
-The right panel is the honest version, because *the week before a forecast is over when the forecast is made*. It says something useful. In thin markets longshots are overpriced, and the more a market trades, the closer to fair they become. That is why the rest of this post, like the calibration above, uses the test of &#36;1,000 traded in the week before and never groups markets by their total volume.
+The right panel is the honest version, because *the week before a forecast is over when the forecast is made*.
+
+In thin markets longshots are overpriced, and with more trading the price moves closer to fair, at least up to the last group, which is too small to tell. That is why the rest of this post, like the calibration above, uses the test of &#36;1,000 traded in the week before and never groups markets by their total volume.
 
 ## Longshots lose, favourites earn a little
 
-Calibration is an average, and averages hide the tails. The tails are where traders make or lose money, and economists have known for seventy years where to look: at the racetrack, bettors overpay for longshots and underpay for favourites ([Griffith, 1949](https://doi.org/10.2307/1418469)). In six million American horse races, betting on horses at 100 to 1 or longer lost about 61% of the stake, while betting on the favourite in every race lost only 5.5% ([Snowberg & Wolfers, 2010](https://doi.org/10.1086/655844)). On Kalshi, contracts bought below 10 cents lost over 60% of the money put into them ([Bürgi et al., 2026](https://www2.gwu.edu/~forcpgm/2026-001.pdf)).
+Calibration is an average, and averages hide the tails. The tails are where traders make or lose money, and economists have known for seventy years where to look: at the racetrack, bettors overpay for longshots and underpay for favourites ([Griffith, 1949](https://doi.org/10.2307/1418469)). In more than six million starts in American horse races, each horse in each race counted once, betting on horses at 100 to 1 or longer lost about 61% of the stake, while betting on the favourite in every race lost only 5.5% ([Snowberg & Wolfers, 2010](https://doi.org/10.1086/655844)). On Kalshi, contracts bought below 10 cents lost over 60% of the money put into them ([Bürgi et al., 2026](https://www2.gwu.edu/~forcpgm/2026-001.pdf)).
 
 To look for it on Polymarket, I treated both sides of every market as a contract: a Yes at the price $p$ and a No at $1 - p$. Buying a contract at price $p$ that pays $y \in \{0, 1\}$ returns $y / p - 1$ on the stake. If prices were exact probabilities, the average return in every price band would be zero.
 
@@ -208,7 +222,7 @@ To look for it on Polymarket, I treated both sides of every market as a contract
 
 The bias is there, and it lives at the extremes. Contracts priced between 2 and 5 cents a week before the close won 2.1% of the time while costing 3.2 cents on average, so buying them lost 39% of the stake, with a 95% interval from −53% to −22%. The cheapest band, under 2 cents, lost 22%, with an interval wide enough to include zero. At the other end, contracts at 95 to 98 cents won 97.8% of the time and returned 1.15% in the week, and those at 98 to 99.5 cents returned 0.35%; both intervals stay above zero. Between 5 and 95 cents the averages cannot be told apart from zero.
 
-<p class="takeaway" markdown="1">Longshots under 5 cents lose a quarter to two fifths of the stake; favourites above 95 cents earn a fraction of a percent a week, before costs.</p>
+<p class="takeaway" markdown="1">Longshots under 5 cents lose a quarter to two fifths of the stake; favourites above 95 cents earn between a third of a percent and a little over one percent a week, before costs.</p>
 
 <details class="method" markdown="1">
 <summary>How the returns are counted, and why the weighting matters</summary>
@@ -222,7 +236,7 @@ A favourite at 97 cents that earns a percent in a week sounds like free money, a
 
 ## What the spread and the fees take
 
-The price shown is the middle of the order book, but a buyer pays the ask. On the last night of October I recorded the best bid and ask of all 124,068 open markets, 57,468 of them with orders on both sides, and measured what buying at the ask costs above the middle, as a share of the price paid.
+The price shown is the middle of the order book, but a buyer pays the ask. On the last night of October I recorded the best bid and ask of all 124,068 open markets, 57,468 of them with orders on both sides at most twenty cents apart, and for those measured what buying at the ask costs above the middle, as a share of the middle.
 
 [[spread]]
 
@@ -230,7 +244,7 @@ For contracts between 40 and 95 cents the median cost is about 2% of the price. 
 
 On top of the spread comes the fee. Since 30 March 2026 a taker on most categories pays $r \cdot p(1 - p)$ per share, where $p$ is the price and the rate $r$ is 0.04 for politics, 0.05 for sports and most other categories and 0.07 for crypto; makers pay nothing, and geopolitical markets are free ([Polymarket, 2026](https://docs.polymarket.com/trading/fees)). As a share of the money paid that is $r(1 - p)$: about 5% of the stake for a 5-cent sports contract, a quarter of a percent for a 95-cent one. Many of the busiest markets ran with the fee switched off on the day I looked, so the rate has to be checked market by market.
 
-Put together, a longshot buyer who crosses the spread gives up between a tenth and two thirds of the stake before the event even happens. A favourite buyer gives up a couple of percent, more than the whole edge the previous chart found: after half the spread the 95–98 cent band goes from +1.15% to −0.9% a week, and the 98–99.5 cent band from +0.35% to −0.3%. The diamonds on that chart show it.
+Put together, a longshot buyer who crosses the spread gives up between a tenth and two fifths of the stake, not counting the fee, before the event even happens. A favourite buyer gives up a couple of percent, more than the whole edge the previous chart found: after half the spread the 95–98 cent band goes from +1.15% to −0.9% a week, and the 98–99.5 cent band from +0.35% to −0.3%. The diamonds on that chart show it.
 
 <div class="callout" markdown="1">
 <p class="callout-label">For traders</p>
@@ -238,7 +252,8 @@ Put together, a longshot buyer who crosses the spread gives up between a tenth a
 The longshot discount and the favourite premium are real, but they are about the size of what it costs to trade them, which is why they survive. Selling longshots and buying near-certainties works only for those who post limit orders and let others cross the spread.
 </div>
 
-## Topics: politics is calibrated best
+## Politics is calibrated best
+{: id="topics-politics-is-calibrated-best"}
 
 [[topics]]
 
@@ -252,7 +267,7 @@ Crypto deserves a chart of its own, because its errors have a cause that has not
 
 Most crypto markets ask about one number, the price of Bitcoin or Ether on a date. Take the close calls, markets priced between 30 and 70 cents a week out, and orient each so that Yes means the price went up. In the months when Bitcoin rose, the bet on rising prices won 63% of the time; in the months when it fell, 32%. Its price a week before was about 50 cents in both. Across fifteen months, the share of winning bullish bets and Bitcoin's monthly return have a correlation of 0.78.
 
-The market was not wrong in any useful sense: a week before the close nobody knew which way Bitcoin would go, and 50 cents was a fair price for a coin toss. But a dozen such markets in one month are not a dozen tosses. They are one toss recorded a dozen times. A calibration chart of crypto markets mostly shows whether the period studied was a good one for Bitcoin. Calibration needs independent questions, which is why I resample whole events rather than markets, and why even that understates the uncertainty for crypto.
+The market was not wrong in any useful sense: a week before the close nobody knew which way Bitcoin would go, and 50 cents was a fair price for a coin toss. But a dozen such markets in one month are one toss recorded a dozen times. A calibration chart of crypto markets mostly shows whether the period studied was a good one for Bitcoin. Calibration needs independent questions, which is why I resample whole events rather than markets, and why even that understates the uncertainty for crypto.
 
 ## Long-dated favourites and the price of waiting
 
@@ -264,7 +279,7 @@ Polymarket noticed. Since September 2025 it has paid interest on positions in a 
 
 Polymarket shows the same thing. Contracts priced between 90 and 95 cents a month before the close won 94.3% of the time against a price of 92.6, and those at 95 to 98 cents won 98.4% against 96.6. Held to the end, both earned about 1.8% in a month, which compounds to roughly 25% a year, six times what a Treasury bill paid. Three months out, the same two bands earned 6 to 9% a year and the most expensive band lost money; six months out the samples are small and the results noisy.
 
-<p class="takeaway" markdown="1">A month before the close, favourites at 90 to 98 cents paid about 25% a year at mid prices: the price of waiting, not of ignorance.</p>
+<p class="takeaway" markdown="1">A month before the close, favourites at 90 to 98 cents paid about 25% a year at mid prices, which is the price of waiting.</p>
 
 The pattern fits Page and Clemen: near-certain long-dated contracts are a little too cheap, and the discount is about what impatient money charges. It is not free money either. These are mid prices, a single failure costs the whole stake, and a trader who buys favourites a month out is lending to the market at a rate that has to cover the risk that the near-certain doesn't happen.
 
@@ -280,7 +295,7 @@ fits the outcomes better. With $b = 0$, a slope $a > 1$ means the prices should 
 
 [[recalibration]]
 
-Fitted on the markets that closed before July 2025, the correction has a slope of 1.12 a week before the close and 1.18 a month before: the prices should have been a little bolder, the same compression the calibration chart showed, and close to Walker's 1.112. Applied to the 13,618 markets that closed later, it changes the Brier score a week out by −0.0001, with a 95% interval from −0.0009 to +0.0008, and a month out by −0.0003. In other words, *nothing*.
+Fitted on the markets that closed before July 2025, the correction has a slope of 1.12 a week before the close and 1.18 a month before: the prices should have been a little bolder, the same compression the calibration chart showed, and close to Walker's 1.112. Applied to the 13,618 markets that closed later, it makes the Brier score a week out worse by 0.0001, with a 95% interval from 0.0009 worse to 0.0008 better, and a month out worse by 0.0003. In other words, it does *nothing*.
 
 The bias is real on average, but too small and too unstable over time for a formula to turn it into a better forecast, let alone a profit after the spread.
 
@@ -290,7 +305,8 @@ The bias is real on average, but too small and too unstable over time for a form
 The same discipline applies to any recalibration of a model: fit it on the past, score it on the future, and report the difference with its interval. Here a correction that every in-sample diagnostic recommends turns out to be worth nothing.
 </div>
 
-## Insiders: when the market knows too early
+## Insiders move prices before the news
+{: id="insiders-when-the-market-knows-too-early"}
 
 The most impressive forecasts on Polymarket are sometimes not forecasts at all.
 
@@ -316,9 +332,10 @@ Insiders having an edge to the market is a good thing.
 <cite>Shayne Coplan, chief executive of Polymarket</cite>
 </blockquote>
 
-For accuracy, in a narrow sense, he is right: the price moved to the truth before the public knew it. It is not prediction, though, and it is no use to an ordinary trader, who is the one on the other side of each of those trades. The company now says it referred the Maduro trader to the Justice Department itself. In Congress, one bill would bar officials and their staff from trading on government decisions ([Torres, 2026](https://ritchietorres.house.gov/posts/in-response-to-suspicious-polymarket-trade-preceding-maduro-operation-rep-ritchie-torres-introduces-legislation-to-crack-down-on-insider-trading-on-prediction-markets)), and another would ban markets on elections, sports and military action altogether ([Raskin, 2026](https://raskin.house.gov/2026/3/raskin-merkley-legislation-would-ban-prediction-market-gambling-on-elections-sports-war-and-government-activity)).
+For accuracy, in a narrow sense, he is right: the price moved to the truth before the public knew it. It is not prediction, though, and it is no use to an ordinary trader, who is the one on the other side of each of those trades. The company now says it referred the Maduro trader to the Justice Department itself. In Congress, one bill would bar officials and their staff from trading on government decisions ([U.S. House of Representatives, 2026](https://www.govinfo.gov/content/pkg/BILLS-119hr7004ih/html/BILLS-119hr7004ih.htm)), and another would ban markets on elections, sports and military action altogether ([Raskin, 2026](https://raskin.house.gov/2026/3/raskin-merkley-legislation-would-ban-prediction-market-gambling-on-elections-sports-war-and-government-activity)).
 
-## Resolution: when the truth is decided by a vote
+## How a vote decides what happened
+{: id="resolution-when-the-truth-is-decided-by-a-vote"}
 
 A share pays a dollar if the event happens, but someone has to say whether it happened. On Polymarket that someone is usually UMA's *optimistic oracle*. A proposer posts an outcome with a bond, typically &#36;750, and from there it is a chain of deadlines ([Polymarket, 2026](https://docs.polymarket.com/concepts/resolution)):
 
@@ -334,7 +351,8 @@ In May 2026 Bloomberg found that nine wallets held about half of the UMA votes c
 
 The platform has been narrowing the problem: since September 2025 only whitelisted proposers can propose outcomes, which cut disputes by two thirds in the first month ([UMA, 2025](https://blog.uma.xyz/articles/managed-proposers-update)), crypto price markets now settle from Chainlink prices without a vote, and a new contract system that can combine several oracles is due to switch on for new markets this week ([The Block, 2026](https://www.theblock.co/news/business/2026-10-06-polymarket-rolls-out-v2-upgrade-with-single-erc-1155-positions-contract-pusd-collateral-417804)). For a trader, resolution risk is a cost like the spread, small on most markets and large on exactly the ones with ambiguous wording.
 
-## Wash trading: volume that isn't
+## Wash trading inflates the volume
+{: id="wash-trading-volume-that-isnt"}
 
 Volume is the number every article about Polymarket leads with, and it is the least reliable number on the platform.
 
@@ -342,17 +360,17 @@ Researchers at Columbia classified nearly 25% of Polymarket's historical volume 
 
 Separately, Paradigm showed in December 2025 that most dashboards counted every trade twice, once for each side ([Paradigm, 2025](https://www.paradigm.xyz/2025/12/polymarket-volume-is-being-double-counted)).
 
-Neither changes the prices this post studies: a wash trade moves money in a circle, not the price. But together with the trap above, they are good reasons not to read a market's volume as a measure of how much it knows.
+Neither changes the prices this post studies: a wash trade moves money in a circle and leaves the price where it was. But together with the trap above, they are good reasons not to read a market's volume as a measure of how much it knows.
 
 ## What a Polymarket price is worth
 
 As a probability, a Polymarket price on a market people actually trade is about as good as public forecasts get. A week before the close the prices were calibrated to within 1.8 percentage points on average, and on the markets open for at least a month they removed 70% of the base-rate forecaster's error a week out and 82% a day out. When a liquid market says 70%, the honest reading is "about 70%", give or take a few points.
 
-That is a statement about many markets, not about one. The Senate at 71.5 cents is a single draw, and so was Brazil at 80. A calibrated price is still wrong three times in ten when it says 70, which is what 70 means.
+That is a statement about many markets. The Senate at 71.5 cents is a single draw, and so was Brazil at 80. A calibrated price is still wrong three times in ten when it says 70, which is what 70 means.
 
 The weak spots are where theory and the data agree they should be. Thin markets are not forecasts at all, and in them longshots are overpriced. Prices months before the close drift toward 50 cents, because waiting costs money and Polymarket pays for the wait on only a handful of markets. Crypto price markets share one driver and resolve together, so a bad month for Bitcoin looks like miscalibration. Insiders sometimes move prices before the news, which makes the forecast *right* and the trade *unfair*. And the dollar arrives only if the oracle agrees that the event happened.
 
-For a trader the useful findings are modest and specific. The mispricing that survives is at the tails: contracts under 5 cents lose a quarter to two fifths of the stake on average, and near-certain favourites earn a fraction of a percent a week, more when they are bought a month or more before the close. It is about the size of the spread and the fee, which is why it survives. Nothing in the data suggests a general bias that a formula could exploit, and a two-number correction fitted on the past made the future no better. The people who make money on Polymarket, according to a study of 588 million trades, are mostly the ones who post limit orders and let others cross the spread; the top 1% of profitable accounts took 76.5% of the profits ([Akey et al., 2026](https://ideas.repec.org/p/cpr/ceprdp/21615.html)).
+For a trader the useful findings are modest and specific. The mispricing that survives is at the tails: contracts under 5 cents lose a quarter to two fifths of the stake on average, and near-certain favourites earn a little over one percent a week at best; bought a month before the close and held to the end, they make somewhat more in total. It is about the size of the spread and the fee, which is why it survives. Nothing in the data suggests a general bias that a formula could exploit, and a two-number correction fitted on the past made the future no better. The people who make money on Polymarket, according to a study of 588 million trades, are mostly the ones who post limit orders and let others cross the spread; the top 1% of profitable accounts took 76.5% of the profits ([Akey et al., 2026](https://ideas.repec.org/p/cpr/ceprdp/21615.html)).
 
 For an engineer the lessons are the ones from evaluating any model, sharpened by a market's habits. Accuracy flatters when the classes are unbalanced, and most questions resolve No. Comparisons across horizons are confounded by which questions exist at each horizon, so they have to be made on the same questions. And a filter on anything that depends on the outcome, a market's total volume included, manufactures effects that aren't there. The trap that caught my first sample is the most transferable thing in this post.
 
@@ -392,7 +410,7 @@ For an engineer the lessons are the ones from evaluating any model, sharpened by
 - CBS News (2026). [Google employee charged with insider trading on Polymarket](https://www.cbsnews.com/news/polymarket-google-employee-insider-trading-charges-spagnuolo-d4vd/). 28 May 2026.
 - The Block (2026). [Fresh accounts netted &#36;1 million on Polymarket hours before US airstrikes on Iran](https://www.theblock.co/post/391650/fresh-accounts-netted-1-million-on-polymarket-hours-before-us-airstrikes-on-iran-bubblemaps). 28 February 2026.
 - CBS News (2026). [Polymarket trader made &#36;400,000 on Maduro's capture](https://www.cbsnews.com/news/polymarket-maduro-capture-bet-400000). 6 January 2026.
-- Torres, R. (2026). [Rep. Ritchie Torres introduces legislation to crack down on insider trading on prediction markets](https://ritchietorres.house.gov/posts/in-response-to-suspicious-polymarket-trade-preceding-maduro-operation-rep-ritchie-torres-introduces-legislation-to-crack-down-on-insider-trading-on-prediction-markets). Press release.
+- U.S. House of Representatives (2026). [H.R. 7004, Public Integrity in Financial Prediction Markets Act of 2026](https://www.govinfo.gov/content/pkg/BILLS-119hr7004ih/html/BILLS-119hr7004ih.htm). Bill introduced by Rep. Ritchie Torres, 9 January 2026.
 - Raskin, J. (2026). [Raskin, Merkley legislation would ban prediction market gambling on elections, sports, war and government activity](https://raskin.house.gov/2026/3/raskin-merkley-legislation-would-ban-prediction-market-gambling-on-elections-sports-war-and-government-activity). Press release, 26 March 2026.
 - Polymarket (2026). [Resolution](https://docs.polymarket.com/concepts/resolution). Documentation.
 - The Block (2025). [Polymarket says governance attack by UMA whale to hijack a bet's resolution is "unprecedented"](https://www.theblock.co/post/348171/polymarket-says-governance-attack-by-uma-whale-to-hijack-a-bets-resolution-is-unprecedented). 26 March 2025.

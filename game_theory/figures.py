@@ -223,7 +223,7 @@ def echo() -> Figure:
         "win-stay, lose-shift players defect together once and are back to cooperating in round 6",
     )
     fig.text(14, 28, "One mistake between two players of the same strategy", kind="title")
-    fig.text(14, 50, "player one means to cooperate in round 4 and defects; red: defect, pale: cooperate",
+    fig.text(14, 50, "player one means to cooperate in round 4 and defects; red squares defect, the rest cooperate",
              kind="note")
     x0, cell, gap = 236, 26, 5
     fig.text(x0 - 10, 84, "round", kind="small", anchor="end")
@@ -409,8 +409,9 @@ def chart_alts():
         "Cooperating earns 3. Always defecting earns 5 - 4w and wins below w = 1/2; defecting and making up in "
         "turns earns 5/(1 + w) and wins below w = 2/3. Above 2/3 cooperating is the best reply",
         "tournament": f"Matches won against mean points per round for twelve strategies. {best['name']} scores "
-        f"highest, {best['score']:.2f}, winning {best['wins']} matches; the nice strategies take the top places "
-        f"without winning any. Always defect wins {defect['wins']} of 11 matches and scores {defect['score']:.2f}; "
+        f"highest, {best['score']:.2f}, winning {best['wins']} matches; the six strategies that never defect "
+        f"first take the top six places and win almost no matches. Always defect wins {defect['wins']} of 11 matches "
+        f"and scores {defect['score']:.2f}; "
         f"{worst['name']} is last with {worst['score']:.2f}",
         "forgiveness": "Left: residents who forgive a defection with probability q earn 3; an invader who "
         "defects every other round earns more once q passes 1/3, one who always defects once q passes 1/2. "

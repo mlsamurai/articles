@@ -373,7 +373,8 @@ def chart_alts():
         f"{lg['minitaur/no questions']['mean']:.2f} without them, Llama {lg['llama/full']['mean']:.2f} and "
         f"{lg['llama/no questions']['mean']:.2f}, against {lg['chance']:.2f} for a random pick among five. "
         "Per question, "
-        "Minitaur's score with the question falls where more people agree on one answer; without the question it stays "
+        "Minitaur's score with the question tends to be lower where more people agree on one answer, though the points "
+        "are scattered; without the question it stays "
         "near chance",
         "stays": "Probability of taking the same carpet the day after a reward or no reward, after a common or a rare "
         "flight. " + "; ".join(f"{title}: model-based index {st[key]['model-based index']:+.2f}"
@@ -382,5 +383,5 @@ def chart_alts():
         "psych101": f"The {len(rows)} training datasets of Psych-101 by number of choices, "
         f"{total / 1e6:.1f} million in "
         "all with the held-out participants. The largest are the THINGS odd-one-out task, the balloon analogue risk "
-        "task, choices13k and decisions from experience; together the four largest hold about half of all choices",
+        "task, choices13k and decisions from experience; together the four largest hold 58% of all choices",
     }

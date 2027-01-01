@@ -99,7 +99,7 @@ def delta_step() -> Figure:
         760,
         320,
         alt="One write of the delta rule, drawn in the space of values. The memory returns an old value for the "
-        "key; the new value is elsewhere; the error is the arrow between them. A write of strength 0.5 moves the "
+        "key; the new value is elsewhere; the error is the dashed line between them. A write of strength 0.5 moves the "
         "memory's answer halfway along the error, a write of strength 1 lands on the new value exactly. Plain "
         "addition would instead add the new value to the old one",
     )
@@ -409,7 +409,7 @@ def chart_memory(theme):
     right.set_ylim(0, 1.05)
     right.set_title(f"{m['stored']} pairs, then new values", fontsize=11)
     right.set_xlabel("keys given a new value")
-    left.legend(loc="lower left", fontsize=9.5)
+    right.legend(loc="upper left", bbox_to_anchor=(0.0, 0.93), fontsize=9.5)
     _caption(fig, f"A {D_STATE} × {D_STATE} memory: how much it holds, and whether it can be corrected",
              "random unit keys and values; a value counts as recalled when it is the nearest to what the memory "
              "returns", c)

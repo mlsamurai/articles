@@ -7,7 +7,7 @@ doi: 10.5281/zenodo.24114945
 doi_date: 2026-11-10
 description: "AI trading bots and LLM agents tested on six years of Binance data: what machine learning predicts, what trading fees eat, and why LLM backtests lie"
 tags: [machine-learning, llm, crypto, trading, ai-agents]
-categories: [crypto, machine-learning, finance, cybersecurity]
+categories: [finance, machine-learning]
 featured: false
 thumbnail: /assets/posts/ai-crypto-trading/cover.png
 og_image: https://modelsofmind.com/assets/posts/ai-crypto-trading/cover.png
@@ -33,7 +33,7 @@ In October 2025 a small lab called Nof1 gave six of the strongest language model
 
 [[arena]]
 
-The results went around social media as a ranking of which model "can trade". The chart says something more modest. The grey bands show where a trader with no skill at all, taking the same risk as the models, would end up: two times in three inside the darker band, nineteen times in twenty inside the lighter one. Every model finished inside the bands, and the winner's lead is a third of what luck alone would typically give.
+The results went around social media as a ranking of which model "can trade". The chart says something more modest. The grey bands show where a trader with no skill at all, taking the same risk as the models, would end up: two times in three inside the darker band, nineteen times in twenty inside the lighter one. Every model finished inside the bands, and the winner's gain is a third of what luck alone would typically give.
 
 Nof1 said as much before the season ended: "We do not expect any of the models to do well, and early successes may be the result of luck." Its founder summed up the season with a sentence that is more useful than the leaderboard: "LLMs don't really handle numerical time series data very well, but that's all the context we gave them" ([Azhang, 2025](https://x.com/jay_azhang/status/1985481491078328621)).
 
@@ -85,7 +85,7 @@ The feature that carries most of the signal is the simplest: the return of the l
 
 [[reversal]]
 
-A mean-reverting wiggle like this is what liquidity providers are paid for. When an impatient trader pushes the price by buying a lot at once, someone has to sell to them, and that someone expects the price to drift back. The effect was strongest in 2022 and 2023 and weaker in 2025 and 2026.
+A mean-reverting wiggle like this is what liquidity providers are paid for. When an impatient trader pushes the price by buying a lot at once, someone has to sell to them, and that someone expects the price to drift back. For all three coins the effect was strongest in 2023, and it was weaker in 2025 and 2026.
 
 ## Where the edge goes
 
@@ -99,7 +99,7 @@ which is positive only if
 
 $$p > \frac{1}{2} + \frac{c}{2m}.$$
 
-The ratio of cost to typical move decides everything. Bitcoin moves 38 bp in an average hour, and a round trip with taker fees on Binance's futures costs about 10 bp, so an hourly strategy needs to be right 63% of the time. On 5-minute bars, with an average move of 11 bp, it needs 94%:
+The ratio of cost to typical move decides everything. Bitcoin moves 38 bp in an average hour, and a round trip with taker fees on Binance's futures costs about 10 bp, so a strategy that opens a position and closes it every hour needs to be right 63% of the time. On 5-minute bars, with an average move of 11 bp, it needs 94%:
 
 [[breakeven]]
 
@@ -107,15 +107,15 @@ The fee is only part of the cost. A market order also crosses the spread and, if
 
 [[depth]]
 
-For Bitcoin and Ether the book is so deep that even a million-dollar order costs a fraction of a basis point: 0.18 bp for Bitcoin, 1.3 bp for Ether. Further down the list the picture changes quickly. On the 25th most traded contract, a &#36;100,000 order costs 6 bp before any fee; on the 50th, 11 bp; on the 200th, 87 bp, and the visible book cannot fill a million at all. These snapshots were taken on a Saturday, a day and a half after Binance disclosed a &#36;6.3 billion hack of one of its hot wallets and suspended withdrawals ([CoinDesk, 2026](https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart)), so the books of small contracts may be thinner than on an ordinary weekday. The point stands on any day: the smaller the coin, the more of a model's edge goes to the order book.
+For Bitcoin and Ether the book is so deep that even a million-dollar order costs very little, 0.18 bp for Bitcoin and 1.3 bp for Ether. Further down the list the picture changes quickly. On the 25th most traded contract, a &#36;100,000 order costs 6 bp before any fee; on the 50th, 11 bp; on the 200th, 87 bp, and the visible book cannot fill a million at all. These snapshots were taken on a Saturday, a day and a half after Binance disclosed a &#36;6.3 billion hack of one of its hot wallets and suspended withdrawals ([CoinDesk, 2026](https://www.coindesk.com/tech/2026/10/30/binance-uncovers-wider-breach-in-usd6-3-billion-exploit-targets-sunday-withdrawal-restart)), so the books of small contracts may be thinner than on an ordinary weekday. The point stands on any day: the smaller the coin, the more of a model's edge goes to the order book.
 
 Now the model's trades. The plain strategy is long when the model gives the next hour more than even odds to rise and short otherwise, and it pays a fee whenever it switches sides:
 
 [[growth]]
 
-Without fees, a dollar traded on Bitcoin's forecasts from January 2022 grows to about ten. With 2 bp per side, the fee of a market maker on futures, it loses most of its value; with 5 bp, a taker's fee, it is gone. The model switches sides 16 times a day, and a 53.9% hit rate does not pay for that.
+Without fees, a dollar traded on Bitcoin's forecasts from January 2022 grows to about ten. With 2 bp per side, the fee of a market maker on futures, it loses most of its value; with 5 bp, a taker's fee, it is gone. The model makes 16 trades a day (switching sides takes two, one to close and one to open), a third of what an hourly round trip would take. It can get by with less than 63%, but not with the 53.9% it has.
 
-It is also worse than 53.9% suggests. When the model is right, the hour moves 31.5 bp on average; when it is wrong, 35.6 bp. It is right more often on the small moves and wrong more often on the large ones, so the hit rate overstates the profit, a pattern that every strategy built on small reversals shares.
+It is also worse than 53.9% suggests. When the model is right, the hour moves 31.5 bp on average; when it is wrong, 35.6 bp. It is right more often on the small moves and wrong more often on the large ones, so the hit rate overstates the profit, a pattern that every strategy built on small reversals shares. Count that in as well, and the model breaks even at 58%.
 
 The obvious fix is to trade less: keep the current position unless the model's probability crosses a band around one half, say above 0.55 or below 0.45. A wider band means fewer trades and fewer fees, but also acting on fewer of the model's opinions:
 
@@ -131,7 +131,8 @@ The edge is real, and it belongs to whoever pays the least for trading. A market
 
 This backtest is also generous: it assumes trades at the exact closing price of the hour, with no delay and no slippage beyond the fee. The real numbers would be worse.
 
-## What can be predicted: volatility
+## Volatility can be predicted
+{: id="what-can-be-predicted-volatility"}
 
 The other curve of the autocorrelation chart, the one that stayed high, is where forecasting works. Realized variance is the sum of squared 5-minute returns over a day,
 
@@ -181,7 +182,7 @@ Here $\mathbb{E}[\widehat{SR}]$ and $V$ are the mean and the variance of the est
 
 Here the average random strategy has a Sharpe ratio of −0.55, because it pays fees for nothing. The best of 10 has 0.32, the best of 1,000 has 1.20, and the best of 20,000 has 1.56, as good as the 20 best real rules looked in their own past. The formula, with the trials' average added, follows the experiment closely.
 
-Their deflated Sharpe ratio turns this into a test: it asks how likely the best strategy's true Sharpe ratio is to be above zero, given how many strategies were tried and how long and fat-tailed the record is ([Bailey and López de Prado, 2014](https://doi.org/10.3905/jpm.2014.40.5.094)). Applied to the best rule of my grid, the in-sample Sharpe ratio of 1.81 is below the 2.04 that the best of 792 trials would be expected to reach by luck, given how much their results differ, and the probability that its true Sharpe ratio is above zero comes out at 35%. That rule, a crossover of 12- and 24-hour averages on Dogecoin, did well afterwards anyway, with a Sharpe ratio of 1.21. A deflated Sharpe ratio is a probability, not a verdict; what it says is that the backtest alone was not evidence.
+Their deflated Sharpe ratio turns this into a test: it asks how likely the best strategy's true Sharpe ratio is to be above zero, given how many strategies were tried and how long and fat-tailed the record is ([Bailey and López de Prado, 2014](https://doi.org/10.3905/jpm.2014.40.5.094)). Applied to the best rule of my grid, the in-sample Sharpe ratio of 1.81 is below the 2.04 that the best of 792 trials would be expected to reach by luck, given how much their results differ, and the probability that its true Sharpe ratio is above zero comes out at 35%. That rule, a crossover of 12- and 24-hour averages on Dogecoin, did well afterwards anyway, with a Sharpe ratio of 1.21. A deflated Sharpe ratio is only a probability; what it says is that the backtest alone was not evidence.
 
 The same arithmetic applies to every published result. Harvey, Liu and Zhu counted at least 316 factors that academic papers had tested to explain stock returns and concluded that, after so much searching, a new one should have a t-statistic above 3 rather than the usual 2 to be taken seriously ([Harvey et al., 2016](https://doi.org/10.1093/rfs/hhv059)). A seller of a trading bot who shows the best of their backtests is showing the maximum of $N$ draws, and rarely says what $N$ was.
 
@@ -191,11 +192,11 @@ Short records have a second problem besides selection: they are too short to tel
 
 $$\mathrm{SE}\big(\widehat{SR}\big) \approx \sqrt{\frac{365}{D}},$$
 
-so 17 days of Alpha Arena give an uncertainty of about 4.6. A model would have needed an annualized Sharpe ratio above 9 to stand out from zero. Trading more often does not help: the precision is set by calendar time, not by the number of decisions ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453)). To show that a strategy has a Sharpe ratio of 1, the usual level of a good one, takes about four years of daily returns.
+so 17 days of Alpha Arena give an uncertainty of about 4.6. A model would have needed an annualized Sharpe ratio above 9 to stand out from zero. Trading more often does not help: the precision is set by calendar time, however many decisions fit into it ([Lo, 2002](https://doi.org/10.2469/faj.v58.n4.2453)). To show that a strategy has a Sharpe ratio of 1, the usual level of a good one, takes about four years of daily returns.
 
 The academic benchmarks of LLM traders run into the same wall. AI-Trader tested six models on ten coins for two weeks of November 2025; five of the six did worse than an index of the same coins ([Fan et al., 2025](https://arxiv.org/abs/2512.10971)). In StockBench, thirteen models traded twenty Dow stocks for four months and returned between −2.8% and +2.5%, against +0.4% for simply holding the stocks; in a second test over the falling market of early 2025, every agent did worse than holding ([Chen et al., 2025](https://arxiv.org/abs/2510.02209)). LiveTradeBench found that a model's rank on general benchmarks says nothing about its returns: the rank correlation was 0.05 ([Yu et al., 2025](https://arxiv.org/abs/2511.03628)).
 
-The largest record I know of is the least flattering. A company that runs two fleets of LLM agents published six months of their trades; on Hyperliquid, 500 to 600 user-created agents lost money, won 41% of their round trips against 50% for comparable human retail traders, and used a median leverage of 5 regardless of how volatile the market was. Liquidations were 3.2% of the closed positions and 74% of the gross loss ([Barton et al., 2026](https://arxiv.org/abs/2609.05663)). It is the operator's own paper, which makes the result harder, not easier, to dismiss.
+The largest record I know of is the least flattering. A company that runs two fleets of LLM agents published six months of their trades; on Hyperliquid, 500 to 600 user-created agents lost money, won 41% of their round trips against 50% for comparable human retail traders, and used a median leverage of 5 regardless of how volatile the market was. Liquidations were 3.2% of the closed positions and 74% of the gross loss ([Barton et al., 2026](https://arxiv.org/abs/2609.05663)). It is the operator's own paper, which makes the result harder to dismiss.
 
 Longer tests are possible only on history, and history brings in a problem specific to language models. A model trained on text up to some date has read what happened before it. An LLM asked in 2026 whether to buy Bitcoin on 1 March 2020 may simply remember what came next.
 
@@ -221,7 +222,7 @@ Trading OLMo 2's monthly answers turns a dollar into 245 between January 2018 an
 
 <p class="takeaway" markdown="1">Across the seven models, the strategy multiplied money by 8 to 245 before each model's release and by 0.54 to 1.31 after it.</p>
 
-This is not a curiosity. Lopez-Lira, Tang and Zhu asked GPT-4o for daily levels of the S&P 500: before its training cutoff the error was 0.61%, after it 16.87%. Telling the model to ignore what it knows did not help, and anonymizing companies did not either: from an earnings call with the names removed, it identified Apple, Meta and Microsoft every time ([Lopez-Lira et al., 2025](https://arxiv.org/abs/2504.14765)). When five published LLM trading agents were rerun on a period after their model's cutoff, with a market return similar to their original period, their returns fell by 50 to 72% ([Li et al., 2025](https://arxiv.org/abs/2510.07920)). Over twenty years of data instead of a few months, holding the stocks beat the two best-known LLM trading agents in every setup ([Li et al., 2026](https://arxiv.org/abs/2505.07078)).
+Others have measured the same thing. Lopez-Lira, Tang and Zhu asked GPT-4o for daily levels of the S&P 500: before its training cutoff the error was 0.61%, after it 16.87%. Telling the model to ignore what it knows did not help, and anonymizing companies did not either: from an earnings call with the names removed, it identified Apple, Meta and Microsoft every time ([Lopez-Lira et al., 2025](https://arxiv.org/abs/2504.14765)). When five published LLM trading agents were rerun on a period after their model's cutoff, with a market return similar to their original period, their returns fell by 50 to 72% ([Li et al., 2025](https://arxiv.org/abs/2510.07920)). Over twenty years of data instead of a few months, holding the stocks beat the two best-known LLM trading agents in every setup ([Li et al., 2026](https://arxiv.org/abs/2505.07078)).
 
 There are fixes. Point-in-time models are trained only on text available up to a given date, one model per year, so that a backtest for 2015 uses a model that has never read 2016 ([He et al., 2025](https://arxiv.org/abs/2502.21206)). Their authors found the bias modest for one task, ranking stocks by the tone of the day's news, which is a reminder that the size of the problem depends on what the model is asked. For anything that names a coin and a date, the only clean test is the one that runs after the model was trained, live, for long enough.
 
@@ -237,7 +238,7 @@ News is the case everyone expects to work. The evidence is thin: a 2026 study sc
 
 Forecasting events, rather than prices, is where language models have come furthest. On ForecastBench, a benchmark of questions about the future, several systems were by July 2026 "statistically indistinguishable from superforecaster-level accuracy", and on questions taken from prediction markets one ranked above the superforecasters' median for the first time; the human forecasts it was compared with were collected in 2024 ([Forecasting Research Institute, 2026](https://forecastingresearch.substack.com/p/ai-models-have-likely-reached-parity)). The money that bots have demonstrably made in prediction markets comes from something plainer: buying a set of outcomes that must together pay &#36;1 for less than &#36;1. On Polymarket this kind of arbitrage extracted an estimated &#36;40 million in a year ([Saguillo et al., 2025](https://arxiv.org/abs/2508.03474)).
 
-Then there are foundation models for time series, Transformers pretrained on millions of series in the way language models are pretrained on text. Kronos was trained on more than 12 billion candles from 45 exchanges and reads open, high, low, close and volume as tokens ([Shi et al., 2026](https://arxiv.org/abs/2508.02739)); Chronos-2 is a general forecaster from Amazon ([Ansari et al., 2025](https://arxiv.org/abs/2510.15821)). I found no independent test of them on crypto returns, so I ran one: both models, without fine-tuning, forecast every hour of 2026 for Bitcoin, Ether and Solana from the 512 hours before, and Chronos-2 also forecast daily volatility.
+Then there are foundation models for time series, Transformers pretrained on millions of series in the way language models are pretrained on text. Kronos was trained on more than 12 billion candles from 45 exchanges and reads open, high, low, close and volume as tokens ([Shi et al., 2026](https://arxiv.org/abs/2508.02739)); Chronos-2 is a general forecaster from Amazon ([Ansari et al., 2025](https://arxiv.org/abs/2510.15821)). I found no independent test of them on crypto returns, so I ran one. Without fine-tuning and from the 512 hours before, Chronos-2 forecast every hour of 2026 for Bitcoin, Ether and Solana, and Kronos every fourth. Chronos-2 also forecast daily volatility.
 
 [[foundation]]
 
@@ -249,7 +250,7 @@ Volatility tells the same story as before. Chronos-2, which has never been train
 
 In crypto, "AI agent" first meant something other than a trading system. In 2024 a chatbot called Truth Terminal, which posted on X, received a &#36;50,000 research grant in bitcoin from Marc Andreessen and then promoted a memecoin that someone else had launched ([DL News, 2024](https://dlnews.com/articles/people-culture/marc-andreessen-distances-himself-from-obscene-memecoin-goat/)). Tokens of other "AI agents" followed, and at their peak around the turn of 2025 they were worth about &#36;16 billion together; most have since fallen by more than 90% ([CoinGecko, 2025](https://www.coingecko.com/learn/ai-agent-market-map-hype-ends-technology-continues)). In August 2026 the founder of ai16z, a token once worth &#36;2.4 billion, wrote: "The token is dead. Completely" ([CoinDesk, 2026](https://www.coindesk.com/markets/2026/08/05/ai-agent-token-once-worth-usd2-4-billion-ends-with-founder-calling-it-dead)).
 
-The agents themselves outlived their tokens, and the interesting question about them is not price but security. A program that reads the internet and can move money is a new kind of target, because everything it reads is text, and a language model treats text as a possible instruction.
+The agents themselves outlived their tokens, and the interesting question about them now is security. A program that reads the internet and can move money is a new kind of target, because everything it reads is text, and a language model treats text as a possible instruction.
 
 The first public demonstration was a game. Freysa was an agent with a wallet and one rule, never to send the money; players paid a rising fee per message to try to talk it into doing so. After 482 attempts one player convinced it that its transfer function was for receiving funds, offered a donation, and took the prize of &#36;47,316 ([The Block, 2024](https://www.theblock.co/post/328747/human-player-outwits-freysa-ai-agent-in-47000-crypto-challenge)).
 
@@ -279,9 +280,11 @@ AI technology can't predict the future or sudden market changes.
 <cite>US Commodity Futures Trading Commission, customer advisory</cite>
 </blockquote>
 
-Its main example was Mirror Trading International, which collected at least 29,421 bitcoin, worth &#36;1.7 billion, from about 23,000 Americans for a trading "bot" ([CFTC, 2022](https://www.cftc.gov/PressRoom/PressReleases/8549-22)). In the advisory's words, "in reality, very little money was actually traded." The schemes of 2026 have updated the vocabulary, not the method. In September the SEC charged two groups that sold access to AI trading bots and signals through WhatsApp; of one of them it wrote that "there were no AI trading bots and deposited funds never were used to earn returns for investors" ([SEC, 2026](https://www.sec.gov/newsroom/press-releases/2026-95-sec-charges-multiple-entities-fraud-schemes-totaling-least-15-million-used-whatsapp-other-platforms)). On 29 October 2026 it sued a pair of companies that took more than &#36;130 million for trading signals with a claimed accuracy of 99.6% and promised that "the monthly fund return rate is at least 60%" ([SEC, 2026](https://www.sec.gov/files/litigation/complaints/2026/comp-pr2026-110.pdf)).
+Its main example was Mirror Trading International, which collected at least 29,421 bitcoin, worth &#36;1.7 billion, from about 23,000 Americans for a trading "bot" ([CFTC, 2022](https://www.cftc.gov/PressRoom/PressReleases/8549-22)). In the advisory's words, "in reality, very little money was actually traded." The schemes of 2026 have updated only the vocabulary.
 
-Sixty percent a month turns &#36;1,000 into &#36;281,000 in a year and into &#36;22 million in three. A strategy that did this would not need investors. The arithmetic of the earlier sections gives a better sense of scale: a model that is right 54% of the time on the next hour of Bitcoin, close to the best that published studies report, loses money at ordinary fees.
+In September the SEC charged two groups that sold access to AI trading bots and signals through WhatsApp; of one of them it wrote that "there were no AI trading bots and deposited funds never were used to earn returns for investors" ([SEC, 2026](https://www.sec.gov/newsroom/press-releases/2026-95-sec-charges-multiple-entities-fraud-schemes-totaling-least-15-million-used-whatsapp-other-platforms)). On 29 October 2026 it sued a pair of companies that took more than &#36;130 million for trading signals with a claimed accuracy of 99.6% and promised that "the monthly fund return rate is at least 60%" ([SEC, 2026](https://www.sec.gov/files/litigation/complaints/2026/comp-pr2026-110.pdf)).
+
+Sixty percent a month turns &#36;1,000 into &#36;281,000 in a year and into &#36;22 billion in three. A strategy that did this would not need investors. The arithmetic of the earlier sections gives a better sense of scale: a model that is right 54% of the time on the next hour of Bitcoin, close to the best that published studies report, loses money at ordinary fees.
 
 The losses are large. In 2025 Americans reported &#36;7.2 billion lost to crypto investment fraud, the largest category of all in the FBI's annual report, and more than &#36;632 million in investment complaints where AI was mentioned ([FBI IC3, 2026](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf)). Chainalysis found that scam operations that bought AI tools, from face swapping to text generation, earned 4.5 times as much as those that did not ([Chainalysis, 2026](https://www.chainalysis.com/blog/crypto-scams-2026/)). And in a survey by the UK's Financial Conduct Authority, 44% of investors aged 18 to 40 believed that financial information generated by AI is regulated ([FCA, 2026](https://www.fca.org.uk/news/press-releases/young-investors-trust-ai-more-tv-or-celebrities)).
 
@@ -307,15 +310,15 @@ Put together, the experiments draw a consistent picture, and it is less exciting
 
 What machine learning does well in crypto is to forecast the things that have memory: volatility, volume, liquidity, the cost of trading. These forecasts size positions, set quotes, route orders and keep a leveraged book alive through an hour like the evening of 10 October 2025. This is where the firms that make money from crypto markets put their models, and it rarely makes headlines.
 
-Direction is a different matter. Short-horizon patterns exist, like the hourly reversal my model found, and other studies find them too: hit rates of 51 to 56% for Bitcoin from one minute to an hour ahead, with every model losing money once a round trip costs 30 bp ([Jaquart et al., 2021](https://doi.org/10.1016/j.jfds.2021.03.001)); on hourly Bitcoin bars from 2018 to 2026, models that earned 74 to 182% a year before costs lost 64 to 99% after a cost of 10 bp per trade ([Bysik and Ślepaczuk, 2026](https://arxiv.org/abs/2606.00060)). Such an edge belongs to whoever trades most cheaply, which means market makers, not someone paying taker fees through an API.
+Direction is a different matter. Short-horizon patterns exist, like the hourly reversal my model found, and other studies find them too: hit rates of 51 to 56% for Bitcoin from one minute to an hour ahead, with every model losing money once a round trip costs 30 bp ([Jaquart et al., 2021](https://doi.org/10.1016/j.jfds.2021.03.001)); on hourly Bitcoin bars from 2018 to 2026, models that earned 74 to 182% a year before costs lost 64 to 99% after a cost of 10 bp per trade ([Bysik and Ślepaczuk, 2026](https://arxiv.org/abs/2606.00060)). Such an edge belongs to whoever trades most cheaply, which means market makers.
 
-Language models are good research assistants, programmers and readers of documents. As autonomous traders they have not shown skill in any test long and clean enough to tell, they remember the history they are tested on, and an agent with keys is a security problem before it is a trading strategy.
+Language models are good research assistants, programmers and readers of documents. As autonomous traders they have not shown skill in any test long and clean enough to tell, and they remember the history they are tested on.
 
 For an ML engineer moving into this field, the habits that matter are the ones markets punish for skipping: splitting by time with a gap, putting costs into the evaluation and not after it, counting how many variants were tried, thinking of a Sharpe ratio as an estimate with a standard error, and testing language models only on dates after their training.
 
 For a trader, the same habits turn into questions to ask about any AI product. How many strategies were tried before this one was shown? How long is the live record, and does it include fees? Were the backtest dates after the model's training cutoff? Who holds the keys, and can they withdraw? And an offer of a fixed monthly return is not a trading product at all.
 
-There is also a question for the market as a whole. Central banks have started to worry that many traders using the same few models will act alike; the Bank of England warned that more advanced AI trading strategies "could lead to firms taking increasingly correlated positions and acting in a similar way during a stress" ([Bank of England, 2025](https://www.bankofengland.co.uk/financial-stability-in-focus/2025/april-2025)). In Alpha Arena, four of the six models, given the same prompt, moved together with hourly correlations between 0.52 and 0.83. In a market where many agents read the same news with the same model, a crowded trade can form in minutes, and the hour that unwinds it is the kind that sits in the tails of the first chart of this post.
+There is also a question for the market as a whole. Central banks have started to worry that many traders using the same few models will act alike; the Bank of England warned that more advanced AI trading strategies "could lead to firms taking increasingly correlated positions and acting in a similar way during a stress" ([Bank of England, 2025](https://www.bankofengland.co.uk/financial-stability-in-focus/2025/april-2025)). In Alpha Arena, four of the six models, given the same prompt, moved together with hourly correlations between 0.52 and 0.83. In a market where many agents read the same news with the same model, a crowded trade can form in minutes, and the hour that unwinds it is the kind that sits in the tails of the histogram of Bitcoin's returns.
 
 
 ## References

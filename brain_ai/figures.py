@@ -569,7 +569,7 @@ def chart_alts():
         "drive": "Bars of the language network's response in new people. Sentences a GPT-based encoding model chose "
         "to drive it, such as People on Insta Be Like, Gross, and Turin loves me not, nor will, raised it by 85.7% "
         "over ordinary sentences. Sentences chosen to silence it, such as We were sitting on the couch, lowered it by "
-        "97.5%, on a standardised scale",
+        "97.5%",
         "ventral": "The left hemisphere seen from the side, from the middle and from below, with the ventral visual "
         "stream in three shades: early visual cortex at the back of the head and along the calcarine sulcus, middle "
         "stages on the lateral occipital surface, and late stages in the fusiform and inferior temporal gyri on the "

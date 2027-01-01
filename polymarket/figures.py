@@ -402,7 +402,7 @@ def chart_spread(theme):
     ax.set_xlabel("price of the contract")
     ax.set_ylabel("cost of buying at the ask, %")
     taken = datetime.fromisoformat(b["taken"])
-    _caption(fig, "What crossing the spread costs, as a share of the price paid",
+    _caption(fig, "What crossing the spread costs, as a share of the middle price",
              f"half the bid-ask spread of {b['with_two_sided_book']:,} open markets on {taken:%-d %B %Y}; "
              "medians, with quartiles; log scale", c)
     return fig
@@ -685,7 +685,7 @@ def chart_alts():
     alts["population"] = (
         "Stacked bars of resolved Polymarket markets by the year they closed and topic: "
         + ", ".join(f"{y}: {sum(pop['counts'][y].values()):,}" for y in years)
-        + f". {pct(pop['share_yes'])} of all of them resolved Yes"
+        + f". The first of the two outcomes won on {pct(pop['share_yes'])} of them"
     )
     w = h["1 week"]
     alts["calibration"] = (
@@ -716,7 +716,7 @@ def chart_alts():
     )
     b = a["book"]
     alts["spread"] = (
-        "Median cost of buying at the ask instead of the middle of the book, as a share of the price, by contract "
+        "Median cost of buying at the ask instead of the middle of the book, as a share of the middle, by contract "
         "price: " + "; ".join(f"{band_label(r['low_edge'], r['high_edge'])} {100 * r['median_cost']:.1f}%"
                               for r in b["by_price"])
     )

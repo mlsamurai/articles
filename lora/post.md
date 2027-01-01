@@ -22,7 +22,7 @@ LoRA freezes a weight matrix and trains its change as the product of two thin ma
 
 <div class="stats">
 <div class="stat"><span class="stat-value">6,144×</span><span class="stat-label">fewer numbers in a rank-1 update of a GPT-3 query matrix than in a full one</span></div>
-<div class="stat"><span class="stat-value">15×</span><span class="stat-label">smaller update at rank 256 than at rank 1 after ten steps under α/r</span></div>
+<div class="stat"><span class="stat-value">14×</span><span class="stat-label">smaller update at rank 256 than at rank 1 after ten steps under α/r</span></div>
 <div class="stat"><span class="stat-value">193</span><span class="stat-label">directions that hold 90% of the energy of BERT's full fine-tuning update</span></div>
 </div>
 </aside>
@@ -35,7 +35,7 @@ Two years later Damjan Kalajdzievski argued that the table proves less than it s
 
 So is a fine-tuning update low-rank or not? This post works through the linear algebra LoRA rests on: rank, the singular value decomposition, and the theorem that says how well a low-rank matrix can stand in for a full one. Then through LoRA itself: why it starts the way it does, what its gradients see, and why a constant that looks like bookkeeping, the scale $\alpha / r$, decides what a higher rank can do.
 
-Every formula is checked, by a few lines of code or on a real model: bert-base fine-tuned on SST-2 48 times, with ranks from 1 to 256, two scaling rules, two learning-rate ratios and one factor frozen at a time. (If the transformer itself needs a refresher, the course [Transformers: from scratch to production](/teaching/) builds one; the [adapters post](/blog/2025/adapters/) puts LoRA among its relatives.)
+Every formula is checked, by a few lines of code or on a real model: bert-base fine-tuned on SST-2 48 times, with ranks from 1 to 256, two scaling rules, two learning-rate ratios and one factor frozen at a time. (If the transformer itself needs a refresher, the course [Transformers from scratch to production](/teaching/transformers-from-scratch/) builds one; the [adapters post](/blog/2025/adapters/) puts LoRA among its relatives.)
 
 ## What a matrix does
 
@@ -57,9 +57,12 @@ The *rank* of $W$ is the number of singular values that are not zero: the number
 
 The rank is also the dimension of the space spanned by the columns of $W$, and, less obviously, of the space spanned by its rows. The SVD shows why the two agree: the columns are combinations of $u_1, \dots, u_r$ and the rows are combinations of $v_1, \dots, v_r$, the same number $r$ of vectors in both cases.
 
-The middle panel matters most for what follows. Its rank is 2, but $\sigma_2 = 0.03$: it is a rank-one map plus a correction too small to see. Rank is a cliff, singular values are a slope. Matrices that come out of training are almost never exactly low-rank, but they are often close to it, and the singular values say how close.
+The middle panel matters most for what follows. Its rank is 2, but $\sigma_2 = 0.03$: it is a rank-one map plus a correction too small to see.
 
-### Rank one: read one direction, write one direction
+Matrices that come out of training are almost never exactly low-rank, but they are often close to it, and the singular values say how close.
+
+### A rank-one matrix reads one direction and writes one
+{: id="rank-one-read-one-direction-write-one-direction"}
 
 The simplest nonzero matrix is the product of a column and a row, $u v^\top$. Applied to $x$ it gives
 
@@ -107,7 +110,7 @@ The squares matter. The plain sum $\sigma_{k+1} + \sigma_{k+2} + \dots$ is the e
 
 [[eckart-young]]
 
-The dots are errors measured by subtracting $M_k$ from the photograph; the line is computed from the singular values alone, without looking at the approximation. They coincide, as the theorem says. The squares show what is lost by choosing the directions badly: keep 64 random directions instead of the best 64, and the error is 93%, not 7%.
+The dots are errors measured by subtracting $M_k$ from the photograph; the line is computed from the singular values alone, without looking at the approximation. They coincide, as the theorem says. The squares show what is lost by choosing the directions badly: keep 64 random directions instead of the best 64, and the error grows from 7% to 93%.
 
 <div class="callout callout-key" markdown="1">
 <p class="callout-label">Key point</p>
@@ -250,18 +253,14 @@ It also explains a remark of Hu et al.: "When optimizing with Adam, tuning α is
 
 All of this can be checked on a real model. I fine-tuned `bert-base-uncased` on SST-2, sentences from film reviews labelled positive or negative ([Socher et al., 2013](https://aclanthology.org/D13-1170/)), with LoRA on the query and value projections of all 12 layers. For reference, full fine-tuning of all 110 million parameters reaches 91.4%.
 
-The runs differ only in the algebra:
-
-- the rank, from 1 to 256;
-- the scale, $\alpha / r$ with $\alpha = 16$ as in the paper, or $\alpha' / \sqrt{r}$ with $\alpha'$ chosen so that the two agree at $r = 8$;
-- which factor learns, and how fast.
+The runs differ only in the algebra. I vary the rank, from 1 to 256; the scale, $\alpha / r$ with $\alpha = 16$ as in the paper, or $\alpha' / \sqrt{r}$ with $\alpha'$ chosen so that the two agree at $r = 8$; and which factor learns, and how fast.
 
 <details class="method" markdown="1">
 <summary>The training setup: data, optimizer, seeds and the code</summary>
 
 The setting is that of the adapters post: 10,000 training sentences, three epochs, AdamW at a learning rate of $5 \times 10^{-4}$, batches of 32, three seeds per configuration, accuracy on the 872 validation sentences.
 
-The 48 runs took 40 minutes of training on a Kaggle T4 ([experiment.py](https://github.com/xmarva/transformers-from-scratch/blob/main/articles/lora/experiment.py)).
+The 48 runs took 40 minutes of training on a Kaggle T4 ([experiment.py](https://github.com/mlsamurai/articles/tree/main/lora/experiment.py)).
 </details>
 
 ### Rank under the two scales
@@ -270,15 +269,15 @@ First, the size of the update, $\lVert \Delta W \rVert_F$ averaged over the 24 a
 
 [[scale]]
 
-At step 10 the prediction holds almost to the digit. Under $\alpha / r$ the update of rank 1 has size 0.045 and that of rank 256 has 0.003, fifteen times smaller; the $\gamma \sqrt{r}$ rule predicts $\sqrt{256} = 16$. Under $\alpha' / \sqrt{r}$ all six ranks start between 0.016 and 0.018.
+At step 10 the prediction holds almost to the digit. Under $\alpha / r$ the update of rank 1 has size 0.045 and that of rank 256 has 0.0032, fourteen times smaller; the $\gamma \sqrt{r}$ rule predicts $\sqrt{256} = 16$. Under $\alpha' / \sqrt{r}$ all six ranks start between 0.016 and 0.018.
 
 Later the two pictures turn upside down. Under $\alpha / r$ the lowest rank stays ahead all the way; under $\alpha' / \sqrt{r}$ the highest ranks pull ahead, because they have more directions to grow in. What does that do to learning?
 
 [[ranks]]
 
-On the training set the two rules tell opposite stories. Under $\alpha / r$ the loss at the end is the same for every rank from 4 to 256, 0.19: more rank buys nothing, the flat shape of Hu et al.'s table. Under $\alpha' / \sqrt{r}$ the loss keeps falling with rank, from 0.23 at $r = 1$ to 0.12 at $r = 256$: the extra directions are used.
+On the training set the two rules tell opposite stories. Under $\alpha / r$ the loss at the end is almost the same for every rank from 4 to 256, about 0.19: more rank buys nothing, the flat shape of Hu et al.'s table. Under $\alpha' / \sqrt{r}$ the loss keeps falling with rank, from 0.23 at $r = 1$ to 0.12 at $r = 256$: the extra directions are used.
 
-On held-out sentences the effect is smaller, because SST-2 is easy for BERT and a few directions are enough to tell praise from complaint. Under $\alpha / r$ accuracy stays between 90.3% and 90.9% at every rank, about half a point under full fine-tuning. Under $\alpha' / \sqrt{r}$ it climbs to 91.4% at ranks 64 and 256, level with full fine-tuning.
+On held-out sentences the effect is smaller, because SST-2 is easy for BERT and a few directions are enough to tell praise from complaint. Under $\alpha / r$ accuracy stays between 90.3% and 90.9% at every rank, half a point to just over one point under full fine-tuning. Under $\alpha' / \sqrt{r}$ it climbs to 91.4% at ranks 64 and 256, level with full fine-tuning.
 
 The gap is small: three seeds per point, and a single validation sentence is worth 0.11%. But compared seed by seed at ranks 64 and 256, the rank-stabilized run is ahead five times out of six, and the sixth is a tie.
 
@@ -331,15 +330,15 @@ where $U_i$ holds the top $i$ right singular vectors of one $A$ and $U_j'$ the t
 
 The result repeats theirs. The single strongest direction of the rank-8 run lies largely inside the rank-64 run: the median $\varphi(1, 1)$ over the 24 matrices is 0.54, where Hu et al. report "> 0.5" for GPT-3.
 
-The agreement fades quickly after it. By $i = 8$ it is 0.13, more than ten times the 0.01 that random directions would give but far from 1. Two rank-64 runs with different seeds share less, 0.33 for the top direction. Hu et al. read the pattern as a sign that the top directions carry the adaptation, while the others "potentially contain mostly random noises accumulated during training".
+The agreement fades quickly after it. By $i = 8$ it is 0.125, more than ten times the 0.01 that random directions would give but far from 1. Two rank-64 runs with different seeds share less, 0.33 for the top direction. Hu et al. read the pattern as a sign that the top directions carry the adaptation, while the others "potentially contain mostly random noises accumulated during training".
 
 For the second question, project $W$ onto the update's top $r$ directions, $\lVert U^\top W V \rVert_F$ with $U, V$ the update's singular vectors, and compare it with $\lVert \Delta W \rVert_F$. Hu et al. call the ratio the amplification factor: a large one means the update makes a big change in directions where $W$ itself is weak.
 
 [[amplification]]
 
-The shape again matches theirs, at a smaller scale. The rank-8 update's directions are barely more aligned with $W$ than random ones (1.2 times, while $W$'s own top 8 directions carry 28 times more), so the update does not reinforce what $W$ already does strongly. In those directions it is about five times larger than $W$: the median factor is 4.9, where Hu et al. measured 21.5 for rank 4 on GPT-3.
+The shape again matches theirs, at a smaller scale. The rank-8 update's directions are barely more aligned with $W$ than random ones (1.2 times, while $W$'s own top 8 directions carry 30 times more), so the update does not reinforce what $W$ already does strongly. In those directions it is about five times larger than $W$: the median factor is 4.9, where Hu et al. measured 21.5 for rank 4 on GPT-3.
 
-At rank 64 the factor drops below 1, as in their paper it dropped to about 2. Full fine-tuning behaves differently: its top 8 directions are more aligned with $W$ (2.3 times random), and the update in them is small, a third of $W$ there.
+At rank 64 the factor drops below 1, as in their paper it dropped to about 2. Full fine-tuning behaves differently: its top 8 directions are more aligned with $W$ (2.3 times random), and the update in them is small, 0.29 of $W$ there.
 
 Finally, the singular values, where the rank inequality from the beginning becomes visible:
 
@@ -353,7 +352,8 @@ These are the same numbers as in the adapters post's separate run. The full upda
 
 And the two updates mostly point to different places: only 16% of full fine-tuning's update (by norm) lies in the subspaces the rank-8 LoRA chose, against 1% for random subspaces of that size. Biderman et al. draw the same line between the two questions: "the rank needed to reconstruct the weight matrix is higher than the rank needed for a downstream task."
 
-## After training: merge, swap, add
+## Merging, swapping and adding updates
+{: id="after-training-merge-swap-add"}
 
 When training ends, $\gamma BA$ is just a matrix of the same shape as $W_0$. Adding it in, $W = W_0 + \gamma BA$, gives an ordinary model with no extra layers and no extra cost at inference: "no inference latency … by construction", in the paper's words.
 
@@ -375,9 +375,11 @@ $$
 
 so "stacking" adapters adds nothing a larger rank could not do. The algebra of the sum is exact; whether the sum *works* is a different question.
 
-- Gabriel Ilharco and colleagues added whole fine-tuning updates ("task vectors") for different image tasks. They found the updates "typically close to orthogonal", and speculated that this is what lets them be added "with minimal interference" ([Ilharco et al., 2023](https://arxiv.org/abs/2212.04089)).
-- When updates do overlap, they fight. TIES-Merging traces the losses to redundant changes and to disagreements in sign ([Yadav et al., 2023](https://arxiv.org/abs/2306.01708)).
-- LoraHub learns weights for combining LoRA modules from a few examples, and mixes the factors, $(\sum_i w_i B_i)(\sum_j w_j A_j)$ ([Huang et al., 2023](https://arxiv.org/abs/2307.13269)). That is not the same as mixing the updates: the product expands into $\sum_i w_i^2 B_i A_i$ plus cross terms $w_i w_j B_i A_j$ that belong to neither adapter.
+Gabriel Ilharco and colleagues added whole fine-tuning updates ("task vectors") for different image tasks. They found the updates "typically close to orthogonal", and speculated that this is what lets them be added "with minimal interference" ([Ilharco et al., 2023](https://arxiv.org/abs/2212.04089)).
+
+When updates do overlap, they fight. TIES-Merging traces the losses to redundant changes and to disagreements in sign ([Yadav et al., 2023](https://arxiv.org/abs/2306.01708)).
+
+LoraHub learns weights for combining LoRA modules from a few examples, and mixes the factors, $(\sum_i w_i B_i)(\sum_j w_j A_j)$ ([Huang et al., 2023](https://arxiv.org/abs/2307.13269)). That is not the same as mixing the updates: the product expands into $\sum_i w_i^2 B_i A_i$ plus cross terms $w_i w_j B_i A_j$ that belong to neither adapter.
 
 ## The family
 
@@ -387,11 +389,11 @@ Most of LoRA's many descendants change one piece of the algebra above. A short m
 |---|---|---|
 | rsLoRA ([2023](https://arxiv.org/abs/2312.03732)) | the scale | $\frac{\alpha}{\sqrt{r}} BA$ |
 | LoRA+ ([2024](https://arxiv.org/abs/2402.12354)) | the learning rates | $B$ learns $\lambda$ times faster than $A$ |
-| AdaLoRA ([2023](https://arxiv.org/abs/2303.10512)) | the rank, per matrix, during training | $P \Lambda Q$, entries of $\Lambda$ pruned by importance |
-| DoRA ([2024](https://arxiv.org/abs/2402.09353)) | length and direction, separately | $m \, \frac{W_0 + BA}{\lVert W_0 + BA \rVert_c}$ |
-| VeRA ([2024](https://arxiv.org/abs/2310.11454)) | which factors are trained | $\Lambda_b B \Lambda_d A$, with $B, A$ random, frozen and shared |
-| PiSSA ([2024](https://arxiv.org/abs/2404.02948)) | the initialization | $BA$ starts as the top-$r$ SVD of $W_0$ |
-| QLoRA ([2023](https://arxiv.org/abs/2305.14314)) | the frozen part | $W_0$ stored in 4 bits |
+| AdaLoRA ([Zhang et al., 2023](https://arxiv.org/abs/2303.10512)) | the rank, per matrix, during training | $P \Lambda Q$, entries of $\Lambda$ pruned by importance |
+| DoRA ([Liu et al., 2024](https://arxiv.org/abs/2402.09353)) | length and direction, separately | $m \, \frac{W_0 + BA}{\lVert W_0 + BA \rVert_c}$ |
+| VeRA ([Kopiczko et al., 2024](https://arxiv.org/abs/2310.11454)) | which factors are trained | $\Lambda_b B \Lambda_d A$, with $B, A$ random, frozen and shared |
+| PiSSA ([Meng et al., 2024](https://arxiv.org/abs/2404.02948)) | the initialization | $BA$ starts as the top-$r$ SVD of $W_0$ |
+| QLoRA ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)) | the frozen part | $W_0$ stored in 4 bits |
 
 The first two were measured above. The others, in a few words each.
 
@@ -405,13 +407,10 @@ The first two were measured above. The others, in a few words each.
 
 *QLoRA* leaves the algebra alone and changes the storage: the frozen $W_0$ is kept in 4 bits, the factors in 16, so a 65-billion-parameter model can be fine-tuned on one 48 GB GPU ([Dettmers et al., 2023](https://arxiv.org/abs/2305.14314)).
 
-## Summing up
+## What the measurements say
+{: id="summing-up"}
 
-LoRA rests on one inequality, $\operatorname{rank}(BA) \le r$, and one theorem, Eckart and Young's, which says what a matrix of rank $r$ can and cannot hold.
-
-The rest follows from writing the update as a product: gradients that see the full gradient through two narrow windows, a start that must set one factor to zero and not both, and a scale that quietly decides how fast each rank learns.
-
-On BERT and SST-2 the measurements side with both camps. A rank between 1 and 8 gets within a point of full fine-tuning, as Hu et al. found on GPT-3. And the original $\alpha / r$ makes higher ranks look useless when, scaled by $\alpha / \sqrt{r}$, they keep improving.
+On BERT and SST-2 the measurements side with both camps. A rank between 1 and 8 gets within little more than a point of full fine-tuning, as Hu et al. found on GPT-3. And the original $\alpha / r$ makes higher ranks look useless when, scaled by $\alpha / \sqrt{r}$, they keep improving.
 
 The change full fine-tuning makes is not low-rank. The change a task needs is often close to it, and how close depends on the task: Hu et al. themselves warn that "we do not expect a small r to work for every task or dataset".
 {% endraw %}

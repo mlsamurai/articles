@@ -95,7 +95,7 @@ def greedy() -> Figure:
         fig.text(x, y + 50, f"{p:.0%}", kind="count_hot")
         for m, (other, q) in enumerate(others):
             fig.text(x, y + 72 + 18 * m, f"{shown(other)} {q:.0%}", kind="small")
-        if j < per_row - 1 and k < len(steps) - 1:
+        if j < per_row - 1 and k < len(steps) - 1 and w < col - 22:  # a wide chip leaves no room for an arrow
             fig.arrow((x + w + 6, y + 15), (x + col - 8, y + 15), width=1.2)
     fig.text(14, 356, "↵ a line break, · a leading space. The second time round the model is surer: 83% for ·Can",
              kind="note")
@@ -419,7 +419,7 @@ def compute():
 
 
 COMPUTE_LABELS = {  # Epoch's model name: label in the chart, offset of the label in points
-    "Transformer": ("Transformer", (-6, 6)),
+    "Transformer": ("Transformer", (5, -8)),
     "BERT-Large": ("BERT", (-6, 6)),
     "GPT-2 (1.5B)": ("GPT-2", (-6, 6)),
     "GPT-3 175B (davinci)": ("GPT-3", (-6, 6)),

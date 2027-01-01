@@ -172,7 +172,7 @@ def zombie() -> Figure:
              "3  so physics doesn't fix experience"]
     for k, s in enumerate(steps):
         fig.text(420, 122 + k * 22, s, kind="body")
-    fig.text(420, 210, "where physicalists get off (2020 survey)", kind="subtitle")
+    fig.text(420, 210, "what philosophers answer (2020 survey)", kind="subtitle")
     answers = [("inconceivable", "A", 16), ("conceivable, not possible", "B", 37), ("possible", "", 24)]
     for k, (a, kind, share) in enumerate(answers):
         y = 224 + k * 34
@@ -369,8 +369,8 @@ def chart_patients(theme):
         ax.set_aspect("equal")
         ax.axis("off")
         ax.set_title(f"{name}: {did} of {total}", fontsize=9.5, loc="left")
-    _caption(fig, "Who performed mental tasks in the scanner, by bedside behaviour",
-             "in violet those who imagined playing tennis, moving a hand and so on, on fMRI or EEG; "
+    _caption(fig, "Who performed mental tasks on fMRI or EEG, by bedside behaviour",
+             "in violet those who imagined playing tennis, moving a hand and so on; "
              "Bodien et al. (2024)", c)
     return fig
 
@@ -386,7 +386,7 @@ def chart_alts():
         "Higher-order theory: dorsolateral prefrontal cortex. Recurrent processing theory: visual cortex by itself",
         "patients": "Two grids of squares. Of 241 patients with no response to commands at the bedside, 60 performed "
         "the mental imagery tasks on fMRI or EEG. Of 112 patients who did follow commands at the bedside, only 43 "
-        "showed it on the scanner tests",
+        "showed it on those tests",
     }
 
 

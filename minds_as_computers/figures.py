@@ -395,7 +395,8 @@ def chart_alts():
         f"{d['model'].split('/')[1]} at layer {d['layer']}, rotated and scaled onto CIELAB. Blues, purples and reds "
         f"keep their neighbourhoods; the agreement of the two sets of distances is Spearman's rho = {d['rho']:.2f}",
         "color-layers": f"Spearman's rho between the model's distances and CIELAB distances, by layer: about 0.1 at "
-        f"the embedding, between 0.3 and 0.4 from layer 6 on, against {d['null_99']:.2f} for shuffled words",
+        f"the embedding, between 0.3 and 0.4 from layer 6 on, falling to 0.18 at the last, "
+        f"against {d['null_99']:.2f} for shuffled words",
     }
 
 
